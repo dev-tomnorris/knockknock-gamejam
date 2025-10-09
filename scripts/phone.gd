@@ -76,8 +76,6 @@ func _ready():
 	if GlobalTimeManager:
 		GlobalTimeManager.clock_updated.connect(_on_time_updated)
 	
-	call_deferred("find_player")
-	
 	# Hide UI initially
 	if interaction_prompt:
 		interaction_prompt.visible = false
@@ -193,7 +191,7 @@ func _handle_answered_state():
 			# Skip pause and go to next message
 			next_message()
 
-func _on_time_updated(time_text: String, progress: float):
+func _on_time_updated(time_text: String, _progress: float):
 	var all_calls = PhoneCalls.get_all_calls()
 	for i in range(all_calls.size()):
 		if not calls_received[i] and PhoneCalls.should_trigger_call(all_calls[i].trigger_time, time_text):
