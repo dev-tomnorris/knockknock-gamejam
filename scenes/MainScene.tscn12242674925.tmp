@@ -1,5 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=16 format=3 uid="uid://d3rcvd5owxb7w"]
 
+[ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
 [ext_resource type="PackedScene" uid="uid://dfc0ckgmmyv12" path="res://models/Furniture/TV/tv_mp_1_1.glb" id="1_yvb8b"]
 [ext_resource type="PackedScene" uid="uid://d3ykd078a7g6j" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_2.glb" id="2_rf2cd"]
@@ -12,11 +13,13 @@
 [ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
 [ext_resource type="PackedScene" uid="uid://er4gb8gyw126" path="res://models/Furniture/Table/tv_table_1_2.glb" id="11_8s4c3"]
 [ext_resource type="PackedScene" uid="uid://bwnpvs3yld4ua" path="res://models/Furniture/Sofa/sofa_1_3.glb" id="12_3slyh"]
+[ext_resource type="PackedScene" uid="uid://jyncanbkjjnq" path="res://player/player.tscn" id="13_kp0ql"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
 
 [node name="Node3D" type="Node3D"]
+script = ExtResource("1_kp0ql")
 
 [node name="Television" parent="." instance=ExtResource("1_yvb8b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4655151, 0.74572754, 0.20080566)
@@ -234,5 +237,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4274902, 0, 0.42736816)
 [node name="Sofa" parent="Furniture" instance=ExtResource("12_3slyh")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2919312, 0, 3.848999)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3652496, 0, 6.1574836)
+light_energy = 4.728
+light_volumetric_fog_energy = 4.262
+omni_range = 24.870836
+
+[node name="Player" parent="." instance=ExtResource("13_kp0ql")]
+
 [editable path="Television"]
 [editable path="Doors/FrontDoor"]
+[editable path="Player"]
