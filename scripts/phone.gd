@@ -13,11 +13,6 @@ enum MessageState {
 	DONE
 }
 
-# Signals
-signal phone_answered()
-signal phone_call_ended()
-signal phone_started_ringing()
-
 # Configuration
 @export var shake_intensity: float = 0.02
 @export var shake_frequency: float = 25.0
@@ -143,7 +138,11 @@ func _on_message_complete():
 
 func _update_call_text():
 	if call_text:
-		call_text.text = "📞 " + current_caller_name + "\n\n" + displayed_text
+		call_text.text = current_caller_name + "\n\n" + displayed_text
+		await get_tree().process_frame
+		if message_display:
+			var text_size = call_text.size
+			message_display.custom_minimum_size = text_size + Vector2(40, 40)
 
 func next_message():
 	current_message_index += 1
@@ -215,8 +214,6 @@ func start_phone_call(call_data: Dictionary):
 	if audio_player:
 		audio_player.stream = preload("res://audio/iphone_opening_erica.mp3")
 		audio_player.play()
-	
-	emit_signal("phone_started_ringing")
 
 func answer_phone():
 	if current_state != PhoneState.RINGING:
@@ -235,7 +232,6 @@ func answer_phone():
 		interaction_prompt.visible = false
 	
 	start_message_sequence()
-	emit_signal("phone_answered")
 
 func start_message_sequence():
 	if message_display and call_text and current_messages.size() > 0:
@@ -246,7 +242,7 @@ func start_message_sequence():
 		message_state = MessageState.TYPING
 		typewriter_timer = 0.0
 		
-		call_text.text = "📞 " + current_caller_name + "\n\n"
+		call_text.text = current_caller_name + "\n\n"
 		message_display.visible = true
 		
 		if hangup_text:
@@ -272,8 +268,6 @@ func end_call():
 		interaction_prompt.visible = false
 	if message_display:
 		message_display.visible = false
-	
-	emit_signal("phone_call_ended")
 
 func _on_player_entered_area(body):
 	if body.name.to_lower().contains("player"):
