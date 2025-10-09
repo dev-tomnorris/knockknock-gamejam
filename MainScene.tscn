@@ -1,0 +1,238 @@
+[gd_scene load_steps=14 format=3 uid="uid://d3rcvd5owxb7w"]
+
+[ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
+[ext_resource type="PackedScene" uid="uid://dfc0ckgmmyv12" path="res://models/Furniture/TV/tv_mp_1_1.glb" id="1_yvb8b"]
+[ext_resource type="PackedScene" uid="uid://d3ykd078a7g6j" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_2.glb" id="2_rf2cd"]
+[ext_resource type="PackedScene" uid="uid://cn6pv2ga7agru" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_1.glb" id="3_a814b"]
+[ext_resource type="PackedScene" uid="uid://cclvpsi8bqrhv" path="res://models/BuildingParts/Doorways/Doorway_mp_1/doorway_door_mp_1.glb" id="4_5crlr"]
+[ext_resource type="PackedScene" uid="uid://d0r2n1yutvtjq" path="res://models/BuildingParts/Walls/Wall/wall_2_1.glb" id="5_3hf6u"]
+[ext_resource type="PackedScene" uid="uid://bjatu4olhukm1" path="res://models/BuildingParts/Walls/Arc Walls/arc_2_wall_2_1.glb" id="6_4mcbk"]
+[ext_resource type="PackedScene" uid="uid://cddevirk8uc11" path="res://models/Furniture/Bed/bed_3_a_3_made.glb" id="8_mctxq"]
+[ext_resource type="PackedScene" uid="uid://dc1vjad353tq4" path="res://models/Furniture/End Table/bedside_table_1_3.glb" id="9_nm5af"]
+[ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
+[ext_resource type="PackedScene" uid="uid://er4gb8gyw126" path="res://models/Furniture/Table/tv_table_1_2.glb" id="11_8s4c3"]
+[ext_resource type="PackedScene" uid="uid://bwnpvs3yld4ua" path="res://models/Furniture/Sofa/sofa_1_3.glb" id="12_3slyh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
+size = Vector3(35.87903, 0.068847656, 21.763916)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Television" parent="." instance=ExtResource("1_yvb8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4655151, 0.74572754, 0.20080566)
+
+[node name="HouseParts" type="Node3D" parent="."]
+
+[node name="Floor" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="Floor2" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="Floor3" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 2)
+
+[node name="Floor4" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 6)
+
+[node name="Floor5" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="Floor6" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 6)
+
+[node name="Floor7" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+
+[node name="Floor8" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 10)
+
+[node name="Floor9" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[node name="Floor10" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 6)
+
+[node name="Floor11" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 6)
+
+[node name="Floor12" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 10)
+
+[node name="Floor13" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 2)
+
+[node name="Floor14" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 2)
+
+[node name="Floor15" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 6)
+
+[node name="Floor16" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 10)
+
+[node name="Floor17" parent="HouseParts" instance=ExtResource("1_uxrcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 10)
+
+[node name="KitchenFloor" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
+
+[node name="KitchenFloor2" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="KitchenFloor3" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="KitchenFloor4" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 2)
+
+[node name="KitchenFloor5" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+
+[node name="KitchenFloor6" parent="HouseParts" instance=ExtResource("2_rf2cd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+
+[node name="BathroomFloor" parent="HouseParts" instance=ExtResource("3_a814b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 14)
+
+[node name="BathroomFloor2" parent="HouseParts" instance=ExtResource("3_a814b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 14)
+
+[node name="wall_2_12" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="wall_2_13" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="wall_2_14" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 4)
+
+[node name="wall_2_15" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="wall_2_16" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+
+[node name="wall_2_17" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 8)
+
+[node name="wall_2_18" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 12)
+
+[node name="wall_2_19" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 12)
+
+[node name="wall_2_20" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 12)
+
+[node name="wall_2_21" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 12)
+
+[node name="wall_2_22" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 16)
+
+[node name="wall_2_23" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 16)
+
+[node name="wall_2_24" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
+
+[node name="wall_2_25" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 8)
+
+[node name="wall_2_26" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+
+[node name="wall_2_27" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[node name="wall_2_28" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="wall_2_29" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="wall_2_30" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12, 0, 2)
+
+[node name="wall_2_31" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12, 0, 6)
+
+[node name="wall_2_32" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 2)
+
+[node name="wall_2_33" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 2)
+
+[node name="wall_2_34" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12, 0, 2)
+
+[node name="wall_2_35" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -16, 0, 2)
+
+[node name="wall_2_36" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0, 2)
+
+[node name="wall_2_37" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0, 6)
+
+[node name="wall_2_38" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0, 10)
+
+[node name="wall_2_39" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -16, 0, 10)
+
+[node name="wall_2_40" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12, 0, 10)
+
+[node name="wall_2_41" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, 14)
+
+[node name="wall_2_42" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 14)
+
+[node name="wall_2_43" parent="HouseParts" instance=ExtResource("5_3hf6u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 10)
+
+[node name="arc_2_wall_2_12" parent="HouseParts" instance=ExtResource("6_4mcbk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, -12, 0, 8)
+
+[node name="arc_2_wall_2_14" parent="HouseParts" instance=ExtResource("6_4mcbk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, -16, 0, 8)
+
+[node name="arc_2_wall_2_13" parent="HouseParts" instance=ExtResource("6_4mcbk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3, 0, 0, 8)
+
+[node name="FloorCollision_StaticBody3D" type="StaticBody3D" parent="HouseParts"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseParts/FloorCollision_StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0653076, 0.009521484, 5.244507)
+shape = SubResource("BoxShape3D_yvb8b")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="FrontDoor" parent="Doors" instance=ExtResource("4_5crlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="BathroomDoor" parent="Doors" instance=ExtResource("4_5crlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="Bed" parent="Furniture" instance=ExtResource("8_mctxq")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -22, 0, 11)
+
+[node name="Nightstand" parent="Furniture" instance=ExtResource("9_nm5af")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -23.186462, 0, 9.784637)
+
+[node name="KitchenTable" parent="Furniture" instance=ExtResource("10_x0cd2")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11, 0, 7.468567)
+
+[node name="TV_Table" parent="Furniture" instance=ExtResource("11_8s4c3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4274902, 0, 0.42736816)
+
+[node name="Sofa" parent="Furniture" instance=ExtResource("12_3slyh")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2919312, 0, 3.848999)
+
+[editable path="Television"]
+[editable path="Doors/FrontDoor"]
