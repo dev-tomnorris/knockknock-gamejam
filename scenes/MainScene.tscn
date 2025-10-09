@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=18 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -14,9 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://er4gb8gyw126" path="res://models/Furniture/Table/tv_table_1_2.glb" id="11_8s4c3"]
 [ext_resource type="PackedScene" uid="uid://bwnpvs3yld4ua" path="res://models/Furniture/Sofa/sofa_1_3.glb" id="12_3slyh"]
 [ext_resource type="PackedScene" uid="uid://jyncanbkjjnq" path="res://player/player.tscn" id="13_kp0ql"]
+[ext_resource type="Script" uid="uid://bo861h1j1nff" path="res://scripts/peephole.gd" id="15_0cxu4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0cxu4"]
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_kp0ql")
@@ -249,8 +252,22 @@ light_energy = 4.728
 light_volumetric_fog_energy = 4.262
 omni_range = 24.870836
 
-[node name="Player" parent="." instance=ExtResource("13_kp0ql")]
+[node name="Player" parent="." groups=["player"] instance=ExtResource("13_kp0ql")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7087946, 0, 4.034916)
+
+[node name="Peephole" type="Node3D" parent="."]
+script = ExtResource("15_0cxu4")
+
+[node name="PeepholeCamera" type="Camera3D" parent="Peephole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0059223, 1.5929824, 0.01770389)
+
+[node name="UI" type="CanvasLayer" parent="Peephole"]
+
+[node name="InteractionArea" type="Area3D" parent="Peephole"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Peephole/InteractionArea"]
+transform = Transform3D(1.66, 0, 0, 0, 1.66, 0, 0, 0, 1.66, -6.0014477, 1.4252377, 0.07411337)
+shape = SubResource("SphereShape3D_0cxu4")
 
 [editable path="Television"]
 [editable path="Doors/FrontDoor"]
