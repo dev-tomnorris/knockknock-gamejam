@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=56 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://dwk0kfoinyocl" path="res://models/Furniture/TV/tv_mp_1.glb" id="17_25dfr"]
 [ext_resource type="Script" uid="uid://cgw4156jh6776" path="res://scripts/testWinLose.gd" id="18_kjvyo"]
 [ext_resource type="PackedScene" uid="uid://8vt4ttq20evr" path="res://models/Furniture/TV/tv_mp_1_2.glb" id="19_2phbr"]
+[ext_resource type="Texture2D" uid="uid://cafl4uni2jw1q" path="res://icons/brain.png" id="20_kjvyo"]
+[ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="21_2phbr"]
+[ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -759,6 +762,80 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.475906, 0.04394561, 0.19960
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="winlose/death/DeathArea"]
 shape = SubResource("SphereShape3D_1ns3k")
+
+[node name="ResourceUI" type="CanvasLayer" parent="."]
+
+[node name="SanityDisplay" type="Control" parent="ResourceUI"]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.83496
+offset_right = -44.83496
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ResourceUI/SanityDisplay"]
+layout_mode = 0
+offset_left = -175.0
+offset_top = -130.0
+offset_right = 505.0
+offset_bottom = 270.0
+scale = Vector2(0.3, 0.3)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="SanityIcon" type="TextureRect" parent="ResourceUI/SanityDisplay/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("20_kjvyo")
+
+[node name="SanityBar" type="ProgressBar" parent="ResourceUI/SanityDisplay/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 64
+
+[node name="CandyDisplay" type="Control" parent="ResourceUI"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ResourceUI/CandyDisplay"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -92.255
+offset_right = 684.0
+offset_bottom = 307.745
+scale = Vector2(0.3, 0.3)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CandyCount" type="Label" parent="ResourceUI/CandyDisplay/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+
+[node name="CandyIcon" type="TextureRect" parent="ResourceUI/CandyDisplay"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -132.0
+offset_right = 673.0
+offset_bottom = 228.0
+rotation = 0.36651915
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("22_mkg2b")
 
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]
