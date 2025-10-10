@@ -7,12 +7,17 @@ extends Node3D
 var vignette_overlay: ColorRect = null
 var is_viewing_peephole: bool = false
 var player_in_range: bool = false
+var sanity_drain_rate: float = 10.0
 
 func _ready():
 	peephole_camera.current = false
 	if interaction_area:
 		interaction_area.body_entered.connect(_on_player_entered_area)
 		interaction_area.body_exited.connect(_on_player_exited_area)
+		
+func _process(delta):
+	if is_viewing_peephole:
+		GlobalEvents.decrease_sanity(sanity_drain_rate * delta)
 
 func _input(_event):
 	if Input.is_action_just_pressed("interact") and player_in_range:

@@ -5,6 +5,7 @@ func _ready() -> void:
 
 func _on_start_pressed() -> void:
 	GlobalTimeManager.start_timer()
+	GlobalEvents.reset_sanity()
 	get_tree().change_scene_to_file("res://scenes/MainScene.tscn")
 
 func _on_quit_pressed() -> void:
