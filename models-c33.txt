@@ -1,0 +1,4 @@
+models/phone/cell_phone_2.glb
+models/phone/cell_phone_2.glb.import
+models/phone/cell_phone_2_cell_phone_2.png
+models/phone/cell_phone_2_cell_phone_2.png.import
