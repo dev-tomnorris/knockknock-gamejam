@@ -14,6 +14,7 @@
 [node name="IneractionArea" type="Area3D" parent="cell_phone_22"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cell_phone_22/IneractionArea"]
+transform = Transform3D(1.2456574, 0, 0, 0, 1, 0, 0, 0, 1.5676403, 0, 0, 0)
 shape = SubResource("SphereShape3D_8nsb0")
 
 [node name="PhoneUI" type="CanvasLayer" parent="."]
