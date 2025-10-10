@@ -25,7 +25,7 @@ static var phone_calls: Array[Dictionary] = [
 			"I'm worried about you.",
 			"I heard that the monsters knock a lot harder than the kids do..."
 		],
-		"trigger_time": "6:30 PM"
+		"trigger_time": "6:10 PM"
 	},
 	{
 		"caller": "911 Emergency",
@@ -134,19 +134,3 @@ static func get_all_calls() -> Array[Dictionary]:
 # Time matching function moved from phone.gd
 static func should_trigger_call(trigger_time: String, current_time: String) -> bool:
 	return current_time == trigger_time
-
-# Helper function to get calls by time range (for future features)
-static func get_calls_between_times(start_time: String, end_time: String) -> Array[Dictionary]:
-	var filtered_calls: Array[Dictionary] = []
-	for call in phone_calls:
-		# Simple string comparison - could be enhanced with proper time parsing
-		if call.trigger_time >= start_time and call.trigger_time <= end_time:
-			filtered_calls.append(call)
-	return filtered_calls
-
-# Helper function to get call by caller name (for scripted events)
-static func get_call_by_caller(caller_name: String) -> Dictionary:
-	for call in phone_calls:
-		if call.caller == caller_name:
-			return call
-	return {}  # Empty dictionary if not found

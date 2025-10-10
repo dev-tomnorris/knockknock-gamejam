@@ -1,8 +1,12 @@
+<<<<<<< HEAD:MainScene.tscn
 <<<<<<< Updated upstream:MainScene.tscn
 [gd_scene load_steps=14 format=3 uid="uid://d3rcvd5owxb7w"]
 =======
 [gd_scene load_steps=48 format=3 uid="uid://d3rcvd5owxb7w"]
 >>>>>>> Stashed changes:scenes/MainScene.tscn
+=======
+[gd_scene load_steps=15 format=3 uid="uid://d3rcvd5owxb7w"]
+>>>>>>> restore-env:scenes/MainScene.tscn11166457328.tmp
 
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
 [ext_resource type="PackedScene" uid="uid://dfc0ckgmmyv12" path="res://models/Furniture/TV/tv_mp_1_1.glb" id="1_yvb8b"]
@@ -16,12 +20,16 @@
 [ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
 [ext_resource type="PackedScene" uid="uid://er4gb8gyw126" path="res://models/Furniture/Table/tv_table_1_2.glb" id="11_8s4c3"]
 [ext_resource type="PackedScene" uid="uid://bwnpvs3yld4ua" path="res://models/Furniture/Sofa/sofa_1_3.glb" id="12_3slyh"]
+<<<<<<< HEAD:MainScene.tscn
 <<<<<<< Updated upstream:MainScene.tscn
 =======
 [ext_resource type="PackedScene" uid="uid://jyncanbkjjnq" path="res://player/player.tscn" id="13_kp0ql"]
 [ext_resource type="Script" uid="uid://bo861h1j1nff" path="res://scripts/peephole.gd" id="15_0cxu4"]
 [ext_resource type="PackedScene" uid="uid://bhoam0eak7kp3" path="res://models/Lighting/ceiling_lamp_mp_1_on.glb" id="16_xnxdc"]
 >>>>>>> Stashed changes:scenes/MainScene.tscn
+=======
+[ext_resource type="PackedScene" uid="uid://jyncanbkjjnq" path="res://player/player.tscn" id="13_kp0ql"]
+>>>>>>> restore-env:scenes/MainScene.tscn11166457328.tmp
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -582,7 +590,13 @@ shape = SubResource("BoxShape3D_wsqty")
 [node name="Sofa" parent="Furniture" instance=ExtResource("12_3slyh")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2919312, 0, 3.848999)
 
+<<<<<<< HEAD:MainScene.tscn
 <<<<<<< Updated upstream:MainScene.tscn
+=======
+[node name="Player" parent="." instance=ExtResource("13_kp0ql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2560205, 0, 5)
+
+>>>>>>> restore-env:scenes/MainScene.tscn11166457328.tmp
 [editable path="Television"]
 [editable path="Doors/FrontDoor"]
 =======
