@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=57 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
 [ext_resource type="PackedScene" uid="uid://bmidfu5vpn2ux" path="res://Visitors/Visitor Scenes/doll_1_godot.tscn" id="23_1ns3k"]
 [ext_resource type="PackedScene" uid="uid://dn5upegmhkl74" path="res://Visitors/Visitor Scenes/doll_2_godot.tscn" id="24_a7pbh"]
+[ext_resource type="AudioStream" uid="uid://c2od0favxlyx4" path="res://audio/Ambience_Office.ogg" id="23_1ns3k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -844,6 +845,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1482897, 0.043945313, 4.70
 
 [node name="doll2godot" parent="." instance=ExtResource("24_a7pbh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.426576, 0.043945454, 5.8520784)
+[node name="KnockTimer" type="Timer" parent="."]
+wait_time = 20.0
+
+[node name="KnockUI" type="CanvasLayer" parent="."]
+
+[node name="KnockLabel" type="Label" parent="KnockUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -27.5
+offset_right = 186.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6862745, 0.08235294, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 48
+text = "KNOCK KNOCK"
+
+[node name="AmbientNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_1ns3k")
+volume_db = -9.5
+autoplay = true
 
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]
