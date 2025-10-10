@@ -101,9 +101,10 @@ void fragment() {
 	vec3 fisheye_col = texture(SCREEN_TEXTURE, uv).rgb;
 	
 	// VIGNETTE EFFECT
-	float x = abs(UV.r-.5)*2.0;
-	float y = abs(UV.g-.5)*2.0;
-	float q = 1.0-(1.0-sqrt(x*x+y*y)/outer_radius)/(1.0-inner_radius);
+	vec2 centered_uv = UV - 0.5;
+	centered_uv.x *= prop;
+	float dist = length(centered_uv);
+	float q = 1.0-(1.0-dist/outer_radius)/(1.0-inner_radius);
 	
 	// COMBINE: Apply vignette to fisheye result
 	vec4 final_color = vec4(fisheye_col, 1.0);
