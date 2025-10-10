@@ -7,7 +7,7 @@ var real_seconds_duration: float = 600.0  # 10 minutes in real seconds
 var game_hours_to_simulate: float = 6.0  # 6 PM to midnight = 6 hours
 
 var elapsed_real_time: float = 0.0
-var is_time_active: bool = true
+var is_time_active: bool = false
 var last_emitted_minute: int = -1 #track when last emitted
 
 func _ready():
@@ -67,3 +67,8 @@ func get_progress() -> float:
 	if real_seconds_duration <= 0:
 		return 0.0
 	return elapsed_real_time / real_seconds_duration
+	
+func start_timer():
+	elapsed_real_time = 0.0
+	last_emitted_minute = -1
+	is_time_active = true
