@@ -24,4 +24,4 @@ func _on_sanity_changed(new_sanity):
 	sanity_display.value = new_sanity
 
 func _on_candy_changed(new_count):
-	candy_display.text = str(GlobalEvents.get_candy_count())
+	candy_display.text = str(new_count)
