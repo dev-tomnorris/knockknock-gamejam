@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmidfu5vpn2ux"]
+
+[ext_resource type="PackedScene" uid="uid://b22yty7j08rlp" path="res://Visitors/1/doll1godot.glb" id="1_c28su"]
+[ext_resource type="AnimationLibrary" uid="uid://byxg7ocp6va7y" path="res://Visitors/animations/Visitor_Anims.tres" id="2_cki7y"]
+
+[node name="doll1godot" instance=ExtResource("1_c28su")]
+
+[node name="Skeleton" parent="Armature" index="0"]
+bones/0/position = Vector3(-0.021837847, -0.011084326, 0.15088634)
+bones/0/rotation = Quaternion(-0.16966033, -0.059953004, -0.0067131873, 0.9836544)
+bones/1/position = Vector3(5.6128076e-14, 0.44268817, -1.7813754e-07)
+bones/1/rotation = Quaternion(4.7683716e-07, -1.3500162e-08, 8.890351e-09, 1)
+bones/3/rotation = Quaternion(0.14900431, 0.04466245, 0.9692501, -0.19067597)
+bones/4/rotation = Quaternion(-0.04109624, 0.94065875, -0.33563292, 0.028685302)
+bones/5/rotation = Quaternion(-0.104736336, 0.63653594, -0.754816, 0.11876511)
+bones/7/rotation = Quaternion(1.3697726e-07, 1, 5.9604645e-07, -2.8449122e-07)
+bones/8/rotation = Quaternion(-0.30839628, 0.029499058, -0.09405489, 0.9461371)
+bones/9/rotation = Quaternion(-0.35102713, 0.050820734, -0.07307633, 0.93212503)
+bones/11/rotation = Quaternion(0.30158257, -0.044510193, 0.04718613, -0.951231)
+bones/12/rotation = Quaternion(0.14259027, 0.008817283, 0.041562304, -0.9888695)
+bones/14/rotation = Quaternion(0.5294415, -0.46779013, -0.5234587, 0.47629303)
+bones/15/rotation = Quaternion(-0.0072244355, 0.9991211, 0.04128409, -0.0006536659)
+bones/18/rotation = Quaternion(-0.1061539, 0.10662324, 0.98257285, 0.10914924)
+bones/21/rotation = Quaternion(0.09396861, 0.9199223, -0.3801173, 0.020590195)
+bones/22/rotation = Quaternion(0.07874763, 0.6263928, -0.7705153, -0.08796121)
+bones/24/rotation = Quaternion(0.30122513, 0.03245123, -0.06763683, -0.9505975)
+bones/30/rotation = Quaternion(0.009181603, 0.9990514, 0.042567473, 0.00048482112)
+bones/32/rotation = Quaternion(-0.47918266, -0.52038795, 0.46442875, 0.5328098)
+bones/33/rotation = Quaternion(0.16763918, -0.0012722762, 0.023349168, 0.9855711)
+bones/34/rotation = Quaternion(0.066843756, 0.00026941302, 0.004405529, 0.99775374)
+bones/35/rotation = Quaternion(0.06684438, 0.00017234684, 0.004405916, 0.99775374)
+bones/36/rotation = Quaternion(0.017647086, 0.005849689, -0.0060906103, 0.99980867)
+bones/37/rotation = Quaternion(0.03165387, -1.7277083e-05, -4.8056603e-07, 0.9994989)
+bones/38/rotation = Quaternion(0.01764977, 0.005849883, -0.006091386, 0.9998086)
+bones/40/rotation = Quaternion(0.008443585, 0.6944948, 0.71944827, 0.00017005207)
+bones/41/rotation = Quaternion(-0.4923443, -0.5134701, 0.49242684, 0.50145936)
+bones/42/rotation = Quaternion(-0.0061603654, -0.0057888986, 0.09504544, 0.9954371)
+bones/44/rotation = Quaternion(0.54116726, 0.45511916, 0.541256, 0.4550238)
+bones/49/rotation = Quaternion(0.40741032, 0.5149695, 0.6379444, -0.40230602)
+bones/50/rotation = Quaternion(-0.077281974, 0.88767064, -0.35810107, 0.27898416)
+bones/51/rotation = Quaternion(0.5508533, -0.47270793, 0.5313383, 0.4367922)
+bones/52/rotation = Quaternion(-0.02340683, 1.7822307e-06, -0.006014631, 0.99970794)
+bones/54/rotation = Quaternion(0.016545432, 0.0005480582, -0.029252838, 0.99943495)
+bones/55/rotation = Quaternion(6.5237575e-09, 0.7071068, -7.7769904e-08, 0.7071067)
+bones/57/rotation = Quaternion(0.49999923, 0.50000083, -0.49999923, 0.5000008)
+bones/58/rotation = Quaternion(0.37020442, -0.53340596, -0.65037173, -0.3942632)
+bones/59/rotation = Quaternion(0.05214785, 0.88218236, -0.3445633, -0.31671914)
+bones/61/rotation = Quaternion(-0.50112283, 0.501119, 0.49887773, 0.49887547)
+bones/62/rotation = Quaternion(0.5645494, 0.4723169, -0.5159207, 0.4382086)
+bones/63/rotation = Quaternion(-0.0017486423, 4.2003335e-06, -0.010498348, 0.9999434)
+bones/65/rotation = Quaternion(0.02421865, -0.00035977183, 0.04845987, 0.9985314)
+bones/66/rotation = Quaternion(1.7117555e-08, -0.7071069, 6.717614e-08, 0.70710665)
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"": ExtResource("2_cki7y")
+}
