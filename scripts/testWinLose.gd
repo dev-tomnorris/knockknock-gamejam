@@ -1,7 +1,7 @@
 extends Node3D
 
-@onready var win_area: Area3D = $WinArea
-@onready var death_area: Area3D = $DeathArea
+@onready var win_area: Area3D = $win/WinArea
+@onready var death_area: Area3D = $death/DeathArea
 
 var player_in_win_area: bool = false
 var player_in_death_area: bool = false
