@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dn5upegmhkl74"]
+
+[ext_resource type="PackedScene" uid="uid://dtp4plb50vs3q" path="res://Visitors/2/doll2godot.glb" id="1_hn0ta"]
+
+[node name="doll2godot" instance=ExtResource("1_hn0ta")]
