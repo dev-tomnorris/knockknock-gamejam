@@ -4,6 +4,7 @@ extends Node3D
 @onready var player: CharacterBody3D = get_node("../Player")
 @onready var interaction_area: Area3D = $InteractionArea  
 @onready var crosshair = player.get_node("Crosshair")
+@onready var knock_label = get_node("../KnockUI/KnockLabel")
 var vignette_overlay: ColorRect = null
 var is_viewing_peephole: bool = false
 var player_in_range: bool = false
@@ -28,6 +29,9 @@ func _input(_event):
 
 func enter_peephole():
 	is_viewing_peephole = true
+	#hide knock label
+	if knock_label:
+		knock_label.visible = false
 	# Switch camera
 	peephole_camera.current = true
 	# Disable player movement

@@ -837,6 +837,30 @@ rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
 
+[node name="KnockTimer" type="Timer" parent="."]
+wait_time = 20.0
+
+[node name="KnockUI" type="CanvasLayer" parent="."]
+
+[node name="KnockLabel" type="Label" parent="KnockUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -27.5
+offset_right = 186.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6862745, 0.08235294, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 48
+text = "KNOCK KNOCK"
+
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]
 [editable path="Furniture/Television"]
