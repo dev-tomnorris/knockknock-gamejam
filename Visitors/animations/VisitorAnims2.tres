@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3 uid="uid://bol1n5rt8s58l"]
+
+[ext_resource type="Animation" uid="uid://da81dhekra0c4" path="res://Visitors/animations/IdleAnim.res" id="1_dwubv"]
+[ext_resource type="Animation" uid="uid://w82fc5dxbqgl" path="res://Visitors/animations/WalkingAnim.res" id="2_maj2c"]
+
+[resource]
+_data = {
+&"IdleAnim": ExtResource("1_dwubv"),
+&"WalkingAnim": ExtResource("2_maj2c")
+}

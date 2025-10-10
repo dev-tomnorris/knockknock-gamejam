@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://bmidfu5vpn2ux"]
+[gd_scene load_steps=4 format=3 uid="uid://bmidfu5vpn2ux"]
 
 [ext_resource type="PackedScene" uid="uid://b22yty7j08rlp" path="res://Visitors/1/doll1godot.glb" id="1_c28su"]
+[ext_resource type="Script" uid="uid://dnctxppcaf1n6" path="res://Visitors/Visitor Scenes/doll_1_godot.gd" id="2_7rpi6"]
 [ext_resource type="AnimationLibrary" uid="uid://byxg7ocp6va7y" path="res://Visitors/animations/Visitor_Anims.tres" id="2_cki7y"]
 
 [node name="doll1godot" instance=ExtResource("1_c28su")]
+script = ExtResource("2_7rpi6")
 
 [node name="Skeleton" parent="Armature" index="0"]
 bones/0/position = Vector3(-0.021837847, -0.011084326, 0.15088634)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=58 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://cafl4uni2jw1q" path="res://icons/brain.png" id="20_kjvyo"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="21_2phbr"]
 [ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
+[ext_resource type="PackedScene" uid="uid://bmidfu5vpn2ux" path="res://Visitors/Visitor Scenes/doll_1_godot.tscn" id="23_1ns3k"]
+[ext_resource type="PackedScene" uid="uid://dn5upegmhkl74" path="res://Visitors/Visitor Scenes/doll_2_godot.tscn" id="24_a7pbh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -836,6 +838,12 @@ offset_bottom = 228.0
 rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
+
+[node name="doll1godot" parent="." instance=ExtResource("23_1ns3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1482897, 0.043945313, 4.7038593)
+
+[node name="doll2godot" parent="." instance=ExtResource("24_a7pbh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.426576, 0.043945454, 5.8520784)
 
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]
