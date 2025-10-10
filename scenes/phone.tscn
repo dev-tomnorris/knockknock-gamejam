@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="2_eud1m"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8nsb0"]
+radius = 0.5854044
 
 [node name="phone" type="Node3D"]
 
