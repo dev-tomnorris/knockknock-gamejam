@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://swbeut1w25e8"]
+[gd_scene load_steps=5 format=3 uid="uid://swbeut1w25e8"]
 
 [ext_resource type="Script" uid="uid://vt7nkecqavj8" path="res://scripts/menu.gd" id="1_cp7se"]
 [ext_resource type="Script" uid="uid://dgp3x4wea1evv" path="res://scripts/menu_knock.gd" id="2_fgoeh"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="3_kcs48"]
+[ext_resource type="AudioStream" uid="uid://c8lt7yk7f3k5a" path="res://audio/knock1.ogg" id="4_fgoeh"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -17,6 +18,9 @@ script = ExtResource("1_cp7se")
 
 [node name="Timer" type="Timer" parent="."]
 script = ExtResource("2_fgoeh")
+
+[node name="KnockingSound" type="AudioStreamPlayer" parent="Timer"]
+stream = ExtResource("4_fgoeh")
 
 [node name="Background" type="TextureRect" parent="."]
 z_index = -1
@@ -83,8 +87,6 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("3_kcs48")
 theme_override_font_sizes/font_size = 20
 text = "Quit"
-
-[node name="KnockingSound" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="RebelContainer/MenuContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="RebelContainer/MenuContainer/Quit" to="." method="_on_quit_pressed"]
