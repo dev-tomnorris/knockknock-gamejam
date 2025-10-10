@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3 uid="uid://spsuv12mnfv8"]
+
+[ext_resource type="Script" uid="uid://vt7nkecqavj8" path="res://scripts/menu.gd" id="1_q8i45"]
+[ext_resource type="Script" uid="uid://dgp3x4wea1evv" path="res://scripts/menu_knock.gd" id="2_jrum5"]
+[ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="3_f4f3g"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_q8i45")
+
+[node name="Timer" type="Timer" parent="."]
+script = ExtResource("2_jrum5")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15609556, 0.03511066, 0.035203896, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtersContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuContainer" type="VBoxContainer" parent="ButtersContainer"]
+z_index = 20
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="ButtersContainer/MenuContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 48
+text = "Congratulations"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="ButtersContainer/MenuContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 36
+text = "You survived"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="ButtersContainer/MenuContainer"]
+z_index = 20
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 20
+text = "New game"
+
+[node name="Options" type="Button" parent="ButtersContainer/MenuContainer"]
+z_index = 20
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 20
+text = "Options"
+
+[node name="Quit" type="Button" parent="ButtersContainer/MenuContainer"]
+z_index = 20
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 20
+text = "Quit"
+
+[connection signal="pressed" from="ButtersContainer/MenuContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ButtersContainer/MenuContainer/Quit" to="." method="_on_quit_pressed"]

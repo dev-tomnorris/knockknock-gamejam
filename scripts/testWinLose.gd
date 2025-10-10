@@ -21,10 +21,10 @@ func _input(_event):
 	if Input.is_action_just_pressed("interact"):
 		if player_in_win_area:
 			print("Going to win screen!")
-			get_tree().change_scene_to_file("res://WinScreen.tscn")
+			get_tree().change_scene_to_file("res://scenes/WinScreen.tscn")
 		elif player_in_death_area:
 			print("Going to lose screen!")
-			get_tree().change_scene_to_file("res://LoseScreen.tscn")
+			get_tree().change_scene_to_file("res://scenes/Gameover.tscn")
 
 func _on_win_area_entered(body):
 	if body.is_in_group("player"):
