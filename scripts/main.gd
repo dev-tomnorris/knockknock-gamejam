@@ -7,3 +7,4 @@ func _ready():
 	var phone_instance = phone_scene.instantiate()
 	table.add_child(phone_instance)
 	phone_instance.transform.origin = Vector3(0,1,0)
+	GlobalTimeManager.start_timer()
