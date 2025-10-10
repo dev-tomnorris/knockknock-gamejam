@@ -72,3 +72,9 @@ func start_timer():
 	elapsed_real_time = 0.0
 	last_emitted_minute = -1
 	is_time_active = true
+	
+func unpause():
+	is_time_active = true
+	
+func pause():
+	is_time_active = false
