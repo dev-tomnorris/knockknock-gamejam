@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ctbopaf01wbkm"
-path="res://.godot/imported/Walking.fbx-11d6b6ebaef0b2628da3bb8084e02a23.scn"
+uid="uid://yq2s00ikbkx8"
+path="res://.godot/imported/Dwarf Walk.fbx-1901ed22e9bdd38cba718bdae102592e.scn"
 
 [deps]
 
-source_file="res://Visitors/animations/Walking.fbx"
-dest_files=["res://.godot/imported/Walking.fbx-11d6b6ebaef0b2628da3bb8084e02a23.scn"]
+source_file="res://Visitors/animations/Dwarf Walk.fbx"
+dest_files=["res://.godot/imported/Dwarf Walk.fbx-1901ed22e9bdd38cba718bdae102592e.scn"]
 
 [params]
 
@@ -43,7 +43,7 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Visitors/animations/WalkingAnim.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://w82fc5dxbqgl",
+"save_to_file/path": "uid://bc0by41ndiou4",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
