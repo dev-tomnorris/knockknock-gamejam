@@ -643,6 +643,33 @@ transform = Transform3D(1, 0, 0, 0, 0.8406328, 0.5416055, 0, -0.5416055, 0.84063
 
 [node name="UI" type="CanvasLayer" parent="Peephole"]
 
+[node name="PeepholePrompts" type="Control" parent="Peephole/UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="Peephole/UI/PeepholePrompts"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -134.5
+offset_top = -40.0
+offset_right = 134.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PeepholePrompt" type="Label" parent="Peephole/UI/PeepholePrompts/BoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 20
+text = "Press \"E\" to look through peephole"
+
 [node name="InteractionArea" type="Area3D" parent="Peephole"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Peephole/InteractionArea"]
@@ -874,6 +901,8 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 23.0
 grow_horizontal = 0
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 32
 
 [node name="KnockTimer" type="Timer" parent="."]
 wait_time = 20.0
@@ -902,6 +931,8 @@ text = "KNOCK KNOCK"
 [node name="TimerDisplay" type="Label" parent="KnockUI"]
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 32
 
 [node name="AmbientNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_1ns3k")
@@ -938,11 +969,15 @@ vertical = true
 
 [node name="CrackDoorPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 20
 text = "Press \"F\" to give candy"
 
 [node name="SendAwayPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
 layout_mode = 2
-text = "Press \"R\" to send them away"
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 20
+text = "Press \"R\" to send away"
 
 [node name="PauseMenu" type="CanvasLayer" parent="."]
 
@@ -970,16 +1005,25 @@ grow_vertical = 2
 vertical = true
 metadata/_edit_use_anchors_ = true
 
+[node name="Label" type="Label" parent="PauseMenu/Panel/MenuBar"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
+theme_override_font_sizes/font_size = 48
+text = "GAME PAUSED"
+
 [node name="ResumeButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Resume Game"
 
 [node name="OptionsButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Options"
 
 [node name="QuitButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Quit to Menu"
 
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
