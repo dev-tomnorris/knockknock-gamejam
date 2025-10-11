@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=59 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cclvpsi8bqrhv" path="res://models/BuildingParts/Doorways/Doorway_mp_1/doorway_door_mp_1.glb" id="4_5crlr"]
 [ext_resource type="PackedScene" uid="uid://d0r2n1yutvtjq" path="res://models/BuildingParts/Walls/Wall/wall_2_1.glb" id="5_3hf6u"]
 [ext_resource type="PackedScene" uid="uid://bjatu4olhukm1" path="res://models/BuildingParts/Walls/Arc Walls/arc_2_wall_2_1.glb" id="6_4mcbk"]
+[ext_resource type="Script" uid="uid://donjmw4ia6omy" path="res://scripts/door.gd" id="8_a7pbh"]
 [ext_resource type="PackedScene" uid="uid://cddevirk8uc11" path="res://models/Furniture/Bed/bed_3_a_3_made.glb" id="8_mctxq"]
 [ext_resource type="PackedScene" uid="uid://dc1vjad353tq4" path="res://models/Furniture/End Table/bedside_table_1_3.glb" id="9_nm5af"]
 [ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
@@ -80,6 +81,9 @@ size = Vector3(3.7875977, 2.9649658, 0.17417908)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2so2y"]
 size = Vector3(36.106262, 0.20166016, 16.047607)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a7pbh"]
+radius = 1.2147359
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mekmn"]
 size = Vector3(0.9291992, 0.068603516, 2.0166016)
@@ -538,6 +542,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 14)
 
 [node name="FrontDoor" parent="Doors" instance=ExtResource("4_5crlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+script = ExtResource("8_a7pbh")
+
+[node name="DoorInteractionArea" type="Area3D" parent="Doors/FrontDoor/doorway_door_mp_1/door_mp_1" index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/FrontDoor/doorway_door_mp_1/door_mp_1/DoorInteractionArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5001602, 0, -1.0435734)
+shape = SubResource("SphereShape3D_a7pbh")
 
 [node name="BathroomDoor" parent="Doors" instance=ExtResource("4_5crlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
@@ -856,6 +867,14 @@ rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
 
+[node name="GameTimer" type="Label" parent="ResourceUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
 [node name="KnockTimer" type="Timer" parent="."]
 wait_time = 20.0
 
@@ -880,12 +899,91 @@ theme_override_fonts/font = ExtResource("21_2phbr")
 theme_override_font_sizes/font_size = 48
 text = "KNOCK KNOCK"
 
+[node name="TimerDisplay" type="Label" parent="KnockUI"]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="AmbientNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_1ns3k")
 volume_db = -9.5
 autoplay = true
 
 [node name="Visitors" type="Node3D" parent="."]
+
+[node name="DoorUI" type="CanvasLayer" parent="."]
+
+[node name="DoorPrompts" type="Control" parent="DoorUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BoxContainer" type="BoxContainer" parent="DoorUI/DoorPrompts"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.5
+offset_top = -99.72998
+offset_right = 110.5
+offset_bottom = -49.72998
+grow_horizontal = 2
+grow_vertical = 0
+vertical = true
+
+[node name="CrackDoorPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
+layout_mode = 2
+text = "Press \"F\" to give candy"
+
+[node name="SendAwayPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
+layout_mode = 2
+text = "Press \"R\" to send them away"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="PauseMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MenuBar" type="BoxContainer" parent="PauseMenu/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -50.5
+offset_right = 60.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+vertical = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
+layout_mode = 2
+text = "Resume Game"
+
+[node name="OptionsButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
+layout_mode = 2
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
+layout_mode = 2
+text = "Quit to Menu"
+
+[connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/Panel/MenuBar/QuitButton" to="." method="_on_quit_pressed"]
 
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]
