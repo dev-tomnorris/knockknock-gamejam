@@ -14,7 +14,7 @@ static var phone_calls: Array[Dictionary] = [
 			"There's monsters pretending to be kids trick-or-treating out there.",
 			"Don't let them in...make sure you get rid of all your candy tonight."
 		],
-		"trigger_time": "6:05 PM"
+		"trigger_time": "6:45 PM"
 	},
 	{
 		"caller": "Mom",
