@@ -636,7 +636,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.114831, 0, 9.314507)
 
 [node name="Peephole" type="Node3D" parent="."]
 script = ExtResource("15_0cxu4")
-sanity_drain_rate = 0.5
+sanity_drain_rate = 5.0
 
 [node name="PeepholeCamera" type="Camera3D" parent="Peephole"]
 transform = Transform3D(1, 0, 0, 0, 0.8406328, 0.5416055, 0, -0.5416055, 0.8406328, -6.0059223, 1.5929824, -0.2486999)
