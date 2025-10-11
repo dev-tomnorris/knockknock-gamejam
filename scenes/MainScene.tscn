@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=57 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cclvpsi8bqrhv" path="res://models/BuildingParts/Doorways/Doorway_mp_1/doorway_door_mp_1.glb" id="4_5crlr"]
 [ext_resource type="PackedScene" uid="uid://d0r2n1yutvtjq" path="res://models/BuildingParts/Walls/Wall/wall_2_1.glb" id="5_3hf6u"]
 [ext_resource type="PackedScene" uid="uid://bjatu4olhukm1" path="res://models/BuildingParts/Walls/Arc Walls/arc_2_wall_2_1.glb" id="6_4mcbk"]
-[ext_resource type="Script" uid="uid://donjmw4ia6omy" path="res://scripts/door.gd" id="8_a7pbh"]
 [ext_resource type="PackedScene" uid="uid://cddevirk8uc11" path="res://models/Furniture/Bed/bed_3_a_3_made.glb" id="8_mctxq"]
 [ext_resource type="PackedScene" uid="uid://dc1vjad353tq4" path="res://models/Furniture/End Table/bedside_table_1_3.glb" id="9_nm5af"]
 [ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
@@ -82,9 +81,6 @@ size = Vector3(3.7875977, 2.9649658, 0.17417908)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2so2y"]
 size = Vector3(36.106262, 0.20166016, 16.047607)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_a7pbh"]
-radius = 1.216971
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_mekmn"]
 size = Vector3(0.9291992, 0.068603516, 2.0166016)
 
@@ -126,8 +122,14 @@ radius = 0.796849
 [sub_resource type="SphereShape3D" id="SphereShape3D_1ns3k"]
 radius = 0.8366847
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("spawn_target", "door_target", "exit_target")]
 script = ExtResource("1_kp0ql")
+spawn_target = NodePath("Targets/SpawnTarget")
+door_target = NodePath("Targets/DoorTarget")
+exit_target = NodePath("Targets/ExitTarget")
+spawn_yaw_degrees = 90.0
+door_yaw_degrees = 0.0
+leave_yaw_degrees = 90.0
 
 [node name="HouseParts" type="Node3D" parent="."]
 
@@ -536,13 +538,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 14)
 
 [node name="FrontDoor" parent="Doors" instance=ExtResource("4_5crlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
-script = ExtResource("8_a7pbh")
-
-[node name="DoorInteractionArea" type="Area3D" parent="Doors/FrontDoor/doorway_door_mp_1/door_mp_1" index="1"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/FrontDoor/doorway_door_mp_1/door_mp_1/DoorInteractionArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54899263, 0, -0.81128526)
-shape = SubResource("SphereShape3D_a7pbh")
 
 [node name="BathroomDoor" parent="Doors" instance=ExtResource("4_5crlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
@@ -626,13 +621,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.32655466, 0.
 shape = SubResource("BoxShape3D_doyhq")
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("13_kp0ql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7087946, 0, 4.034916)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.114831, 0, 9.314507)
 
 [node name="Peephole" type="Node3D" parent="."]
 script = ExtResource("15_0cxu4")
+sanity_drain_rate = 0.5
 
 [node name="PeepholeCamera" type="Camera3D" parent="Peephole"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0059223, 1.5929824, 0.01770389)
+transform = Transform3D(1, 0, 0, 0, 0.8406328, 0.5416055, 0, -0.5416055, 0.8406328, -6.0059223, 1.5929824, -0.2486999)
 
 [node name="UI" type="CanvasLayer" parent="Peephole"]
 
@@ -775,6 +771,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.475906, 0.04394561, 0.19960
 [node name="CollisionShape3D" type="CollisionShape3D" parent="winlose/death/DeathArea"]
 shape = SubResource("SphereShape3D_1ns3k")
 
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="SpawnTarget" type="Marker3D" parent="Targets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.525232, 0, -1.337964)
+
+[node name="DoorTarget" type="Marker3D" parent="Targets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6468325, 0, -1.6718421)
+
+[node name="ExitTarget" type="Marker3D" parent="Targets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8344, 0, -1.5767505)
+
 [node name="ResourceUI" type="CanvasLayer" parent="."]
 
 [node name="SanityDisplay" type="Control" parent="ResourceUI"]
@@ -849,17 +856,6 @@ rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
 
-[node name="GameTimer" type="Label" parent="ResourceUI"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-metadata/_edit_use_anchors_ = true
-
 [node name="KnockTimer" type="Timer" parent="."]
 wait_time = 20.0
 
@@ -884,105 +880,12 @@ theme_override_fonts/font = ExtResource("21_2phbr")
 theme_override_font_sizes/font_size = 48
 text = "KNOCK KNOCK"
 
-[node name="TimerDisplay" type="Label" parent="KnockUI"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 23.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 32
-
 [node name="AmbientNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_1ns3k")
 volume_db = -9.5
 autoplay = true
 
-[node name="PauseMenu" type="CanvasLayer" parent="."]
-
-[node name="Panel" type="Panel" parent="PauseMenu"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MenuBar" type="BoxContainer" parent="PauseMenu/Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -279.0
-offset_top = -71.5
-offset_right = 279.0
-offset_bottom = 71.5
-grow_horizontal = 2
-grow_vertical = 2
-vertical = true
-
-[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 32
-text = "Resume"
-
-[node name="OptionsButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 32
-text = "Options"
-
-[node name="QuitButton" type="Button" parent="PauseMenu/Panel/MenuBar"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 32
-text = "Quit to Menu"
-
-[node name="DoorUI" type="CanvasLayer" parent="."]
-
-[node name="DoorPrompts" type="Control" parent="DoorUI"]
-layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="BoxContainer" type="BoxContainer" parent="DoorUI/DoorPrompts"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -88.0
-offset_top = -70.0
-offset_right = 88.0
-offset_bottom = -19.999985
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-vertical = true
-
-[node name="CrackDoorPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("21_2phbr")
-text = "Press \"F\" to give candy"
-
-[node name="SendAwayPrompt" type="Label" parent="DoorUI/DoorPrompts/BoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("21_2phbr")
-text = "Press \"R\" to send away"
-
-[connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseMenu/Panel/MenuBar/QuitButton" to="." method="_on_quit_pressed"]
+[node name="Visitors" type="Node3D" parent="."]
 
 [editable path="Doors/FrontDoor"]
 [editable path="Doors/BathroomDoor"]

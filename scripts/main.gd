@@ -7,19 +7,29 @@ signal knock_occurred()
 @onready var candy_display = $ResourceUI/CandyDisplay/MarginContainer/CandyCount
 @onready var knock_timer = $KnockTimer
 @onready var knock_label = $KnockUI/KnockLabel
-@onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
-
-#for debugging
-@onready var knock_timer_display = $KnockUI/TimerDisplay
-@onready var game_timer_display = $ResourceUI/GameTimer
-
 var knock_triggered: bool = false
-var is_paused: bool = false
 
+#-------Ryans Additions----------------------------
+# scenes for random spawn (or set one)
+@export var doll_scenes: Array[PackedScene] = [
+	preload("res://Visitors/Visitor Scenes/doll_1_godot.tscn"),
+	preload("res://Visitors/Visitor Scenes/doll_2_godot.tscn")
+]
+
+@export var spawn_target: Node3D
+@export var door_target: Node3D
+@export var exit_target: Node3D
+@onready var visitors_root: Node = $Visitors
+
+# Adjustable YAW for visitor rotation (editable in inspector)
+@export var spawn_yaw_degrees: float = 0.0
+@export var door_yaw_degrees: float = 90.0
+@export var leave_yaw_degrees: float = 180.0
+
+var _active_visitor: Node = null
+#------------------------------------------------
 func _ready():
-	#pause menu invis
-	pause_menu.visible = false
 	#audio setup
 	add_child(audio_player)
 	var audio_stream = load("res://audio/knock1.ogg")
@@ -40,63 +50,62 @@ func _ready():
 	knock_timer.timeout.connect(_on_knock_timer_finished)
 	knock_timer.start()
 	
+#Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
 	if knock_timer.time_left <= 10.0 and not knock_triggered:
-		trigger_knock()
-		
-	#for debugging
-	if game_timer_display:
-		game_timer_display.text = "Game Time: " + GlobalTimeManager.get_current_game_time()
-	if knock_timer_display:
-		var knock_time_left = knock_timer.time_left
-		knock_timer_display.text = "Knock Timer: %.1f s" % knock_time_left
-		
+		_spawn_visitor_and_begin()
+
+func _spawn_visitor_and_begin() -> void:
+	knock_triggered = true   # prevents re-spawning on subsequent frames
+
+	if doll_scenes.is_empty():
+		push_error("No doll scenes assigned in Main.gd")
+		return
+
+	var scene: PackedScene = doll_scenes[randi() % doll_scenes.size()]
+	var v = scene.instantiate()
+	if visitors_root:
+		visitors_root.add_child(v)
+	else:
+		add_child(v)
+
+	# configure visitors path + facing
+	v.configure(spawn_target, door_target, exit_target, spawn_yaw_degrees, door_yaw_degrees, leave_yaw_degrees)
+
+	# listen for the "arrived at door" signal → call trigger_knock()
+	v.reached_door.connect(_on_visitor_reached_door)
+	_active_visitor = v
+
+func _on_visitor_reached_door(_npc) -> void:
+	trigger_knock()  # function plays SFX + shows label
+
+#End Ryan Additions-----------------------
 func trigger_knock():
 	knock_triggered = true
 	knock_label.visible = true
 	audio_player.play()
 	emit_signal("knock_occurred")
-	
+
 func _physics_process(_delta):
 	if knock_label.visible:
 		knock_label.rotation = randf_range(-0.05, 0.05)
-	
+		#Ryan - Changed _on_knock_timer_finished() to tell visitor to leave.
 func _on_knock_timer_finished():
 	knock_label.visible = false
 	knock_triggered = false
-	knock_timer.start() 
-	
+	knock_timer.start()
+
+	# tell the current visitor to leave
+	if _active_visitor and _active_visitor.is_inside_tree():
+		_active_visitor.leave_now()
+		_active_visitor = null
+	#-------------------------------------------
 func _input(_event):
 	if Input.is_action_just_pressed("pause"):
-		toggle_pause()
-
-func toggle_pause():
-	is_paused = !is_paused
-	GlobalEvents.is_game_paused = is_paused
-	pause_menu.visible = is_paused
-	
-	if is_paused:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		$Player.set_physics_process(false)
-		$Player.set_process_input(false)
-		GlobalTimeManager.pause()
-		knock_timer.paused = true
-	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		$Player.set_physics_process(true)
-		$Player.set_process_input(true)
-		GlobalTimeManager.unpause()
-		knock_timer.paused = false
+		get_tree().change_scene_to_file("res://scenes/Pause.tscn")
 		
 func _on_sanity_changed(new_sanity):
 	sanity_display.value = new_sanity
 
 func _on_candy_changed(new_count):
 	candy_display.text = str(new_count)
-	
-func _on_resume_pressed():
-	toggle_pause()
-	
-func _on_quit_pressed():
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
