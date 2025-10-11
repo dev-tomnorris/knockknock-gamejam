@@ -17,7 +17,7 @@ func _ready():
 		interaction_area.body_exited.connect(_on_player_exited_area)
 		
 func _process(delta):
-	if is_viewing_peephole:
+	if is_viewing_peephole and not GlobalEvents.is_game_paused:
 		GlobalEvents.decrease_sanity(sanity_drain_rate * delta)
 
 func _input(_event):

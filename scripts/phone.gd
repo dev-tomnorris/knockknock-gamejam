@@ -78,6 +78,8 @@ func _ready():
 		message_display.visible = false
 
 func _process(delta):
+	if GlobalEvents.is_game_paused:
+		return
 	match current_state:
 		PhoneState.RINGING:
 			_handle_ringing(delta)
