@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://c065oow4mr1jw"]
+
+[ext_resource type="PackedScene" uid="uid://dtp4plb50vs3q" path="res://Visitors/2/doll2godot.glb" id="1_hn0ta"]
+[ext_resource type="Script" uid="uid://dnctxppcaf1n6" path="res://scripts/doll_1_godot.gd" id="2_heg67"]
+[ext_resource type="AnimationLibrary" path="res://Visitors/animations/VisitorAnims2.tres" id="3_rariw"]
+
+[node name="doll2godot" instance=ExtResource("1_hn0ta")]
+script = ExtResource("2_heg67")
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"": ExtResource("3_rariw")
+}
