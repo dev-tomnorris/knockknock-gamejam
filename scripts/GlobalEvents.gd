@@ -7,6 +7,7 @@ var max_sanity = 100.0
 signal candy_changed(new_count)
 var candy_count = 20
 var max_candy = 20
+var is_game_paused: bool = false
 
 #SANITY LOGIC
 func get_sanity():

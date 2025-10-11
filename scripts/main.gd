@@ -7,10 +7,19 @@ signal knock_occurred()
 @onready var candy_display = $ResourceUI/CandyDisplay/MarginContainer/CandyCount
 @onready var knock_timer = $KnockTimer
 @onready var knock_label = $KnockUI/KnockLabel
+@onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
+
+#for debugging
+@onready var knock_timer_display = $KnockUI/TimerDisplay
+@onready var game_timer_display = $ResourceUI/GameTimer
+
 var knock_triggered: bool = false
+var is_paused: bool = false
 
 func _ready():
+	#pause menu invis
+	pause_menu.visible = false
 	#audio setup
 	add_child(audio_player)
 	var audio_stream = load("res://audio/knock1.ogg")
@@ -35,6 +44,13 @@ func _process(_delta):
 	if knock_timer.time_left <= 10.0 and not knock_triggered:
 		trigger_knock()
 		
+	#for debugging
+	if game_timer_display:
+		game_timer_display.text = "Game Time: " + GlobalTimeManager.get_current_game_time()
+	if knock_timer_display:
+		var knock_time_left = knock_timer.time_left
+		knock_timer_display.text = "Knock Timer: %.1f s" % knock_time_left
+		
 func trigger_knock():
 	knock_triggered = true
 	knock_label.visible = true
@@ -52,10 +68,35 @@ func _on_knock_timer_finished():
 	
 func _input(_event):
 	if Input.is_action_just_pressed("pause"):
-		get_tree().change_scene_to_file("res://scenes/Pause.tscn")
+		toggle_pause()
+
+func toggle_pause():
+	is_paused = !is_paused
+	GlobalEvents.is_game_paused = is_paused
+	pause_menu.visible = is_paused
+	
+	if is_paused:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		$Player.set_physics_process(false)
+		$Player.set_process_input(false)
+		GlobalTimeManager.pause()
+		knock_timer.paused = true
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		$Player.set_physics_process(true)
+		$Player.set_process_input(true)
+		GlobalTimeManager.unpause()
+		knock_timer.paused = false
 		
 func _on_sanity_changed(new_sanity):
 	sanity_display.value = new_sanity
 
 func _on_candy_changed(new_count):
 	candy_display.text = str(new_count)
+	
+func _on_resume_pressed():
+	toggle_pause()
+	
+func _on_quit_pressed():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
