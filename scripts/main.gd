@@ -130,9 +130,16 @@ func toggle_pause():
 		GlobalTimeManager.pause()
 		knock_timer.paused = true
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		$Player.set_physics_process(true)
-		$Player.set_process_input(true)
+		# Only re-enable player if NOT in peephole
+		var peephole = $Peephole
+		if not peephole.is_viewing_peephole:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			$Player.set_physics_process(true)
+			$Player.set_process_input(true)
+		else:
+			# Still in peephole, keep mouse visible
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		
 		GlobalTimeManager.unpause()
 		knock_timer.paused = false
 		

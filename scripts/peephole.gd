@@ -5,12 +5,14 @@ extends Node3D
 @onready var interaction_area: Area3D = $InteractionArea  
 @onready var crosshair = player.get_node("Crosshair")
 @onready var knock_label = get_node("../KnockUI/KnockLabel")
+@onready var peep_label = get_node("UI/PeepholePrompts/BoxContainer/PeepholePrompt")
 var vignette_overlay: ColorRect = null
 var is_viewing_peephole: bool = false
 var player_in_range: bool = false
 @export var sanity_drain_rate: float = 0.0
 
 func _ready():
+	peep_label.visible = false
 	peephole_camera.current = false
 	if interaction_area:
 		interaction_area.body_entered.connect(_on_player_entered_area)
@@ -57,10 +59,12 @@ func exit_peephole():
 func _on_player_entered_area(body):
 	if body.is_in_group("player"):
 		player_in_range = true
+		peep_label.visible = true
 
 func _on_player_exited_area(body):
 	if body.is_in_group("player"):
 		player_in_range = false
+		peep_label.visible = false
 
 func create_vignette_effect():
 	# Create ColorRect for vignette
