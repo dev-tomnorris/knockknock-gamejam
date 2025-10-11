@@ -22,8 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://cafl4uni2jw1q" path="res://icons/brain.png" id="20_kjvyo"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="21_2phbr"]
 [ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
-[ext_resource type="PackedScene" uid="uid://bmidfu5vpn2ux" path="res://Visitors/Visitor Scenes/doll_1_godot.tscn" id="23_1ns3k"]
-[ext_resource type="PackedScene" uid="uid://dn5upegmhkl74" path="res://Visitors/Visitor Scenes/doll_2_godot.tscn" id="24_a7pbh"]
 [ext_resource type="AudioStream" uid="uid://c2od0favxlyx4" path="res://audio/Ambience_Office.ogg" id="23_1ns3k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
@@ -840,11 +838,6 @@ rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
 
-[node name="doll1godot" parent="." instance=ExtResource("23_1ns3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1482897, 0.043945313, 4.7038593)
-
-[node name="doll2godot" parent="." instance=ExtResource("24_a7pbh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.426576, 0.043945454, 5.8520784)
 [node name="KnockTimer" type="Timer" parent="."]
 wait_time = 20.0
 
