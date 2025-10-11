@@ -17,6 +17,10 @@ func reset_sanity():
 	sanity = max_sanity
 	sanity_changed.emit(sanity)
 	
+func increase_sanity(amount):
+	sanity = max(0, sanity + amount)
+	sanity_changed.emit(sanity)
+
 func decrease_sanity(amount):
 	sanity = max(0, sanity - amount)
 	sanity_changed.emit(sanity)

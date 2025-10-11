@@ -38,11 +38,22 @@ func _on_knock_occurred():
 func crack_door():
 	knock_has_occurred = false
 	_hide_prompts()
+	
 	var tween = create_tween()
 	tween.tween_property(door, "rotation_degrees:z", -12.7, 0.5)
-	GlobalEvents.give_candy(1)
-	tween.tween_interval(1.4)
-	tween.tween_property(door, "rotation_degrees:z", 0.0, 0.5)
+	if main_scene and main_scene._active_visitor:
+		var visitor = main_scene._active_visitor
+		
+		match visitor.is_monster:
+			true:
+				GlobalEvents.game_over()
+				return
+			false:
+				GlobalEvents.give_candy(1)
+				GlobalEvents.increase_sanity(25)
+				tween.tween_interval(1.4)
+				tween.tween_property(door, "rotation_degrees:z", 0.0, 0.1)
+				#TODO slam door shut noise
 	
 	if main_scene:
 		main_scene._on_knock_timer_finished()
@@ -50,6 +61,15 @@ func crack_door():
 func send_away():
 	knock_has_occurred = false
 	_hide_prompts()
+	
+	if main_scene and main_scene._active_visitor:
+		var visitor = main_scene._active_visitor
+		
+		match visitor.is_monster:
+			true:
+				print("Monster sent away test")
+			false:
+				GlobalEvents.decrease_sanity(25.0)
 	
 	if main_scene:
 		main_scene._on_knock_timer_finished()

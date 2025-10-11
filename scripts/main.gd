@@ -75,9 +75,13 @@ func _spawn_visitor_and_begin() -> void:
 	if doll_scenes.is_empty():
 		push_error("No doll scenes assigned in Main.gd")
 		return
-
-	var scene: PackedScene = doll_scenes[randi() % doll_scenes.size()]
+	
+	var index = randi() % doll_scenes.size()
+	var scene: PackedScene = doll_scenes[index]
 	var v = scene.instantiate()
+	
+	v.is_monster = (index == 1)
+	
 	if visitors_root:
 		visitors_root.add_child(v)
 	else:

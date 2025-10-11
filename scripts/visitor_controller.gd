@@ -11,8 +11,7 @@ signal reached_door(npc)  # Main will listen and call trigger_knock()
 @export var speed := 2.2
 @export var arrive_dist := 0.35
 
-
-
+var is_monster: bool = false
 var _spawn_t: Node3D
 var _door_t: Node3D
 var _exit_t: Node3D
