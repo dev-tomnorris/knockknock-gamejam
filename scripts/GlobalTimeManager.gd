@@ -3,7 +3,7 @@ extends Node
 signal clock_updated(time_text: String, progress: float)
 
 var start_hour_24: int = 18  # 6 PM in 24-hour format
-var real_seconds_duration: float = 600.0  # 10 minutes in real seconds
+var real_seconds_duration: float = 600.0  # 10 minutes in real seconds 600 is 10 minutes
 var game_hours_to_simulate: float = 6.0  # 6 PM to midnight = 6 hours
 
 var elapsed_real_time: float = 0.0
@@ -23,6 +23,7 @@ func _process(delta):
 	if elapsed_real_time >= real_seconds_duration:
 		elapsed_real_time = real_seconds_duration
 		is_time_active = false
+		get_tree().change_scene_to_file("res://scenes/WinScreen.tscn")
 		
 	var current_time = get_current_game_time()
 	var current_minute = _get_minute_from_time(current_time)
