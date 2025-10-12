@@ -110,6 +110,34 @@ func _spawn_visitor_and_begin() -> void:
 
 func _on_visitor_reached_door(_npc) -> void:
 	trigger_knock()  # function plays SFX + shows label
+	if _active_visitor and _active_visitor.assigned_cues:
+		print("Applying ", _active_visitor.assigned_cues.size(), " cues")
+		for cue in _active_visitor.assigned_cues:
+			apply_cue(cue)
+	else:
+		print("No cues to apply or no active visitor")
+
+#CUE FUNCTIONS NEEDED
+func apply_cue(cue: Dictionary) -> void:
+	match cue["type"]:
+		"text":
+			display_text_cue(cue)
+		"audio":
+			play_audio_cue(cue)
+
+func display_text_cue(cue: Dictionary) -> void:
+	# TODO: Display on a label somewhere
+	print("[TEXT CUE: ", cue["cueName"], "]")
+	for msg in cue["messages"]:
+		print("  ", msg)
+
+func play_audio_cue(cue: Dictionary) -> void:
+	var player = AudioStreamPlayer.new()
+	add_child(player)
+	player.stream = cue["sound"]
+	player.play()
+	player.finished.connect(func(): player.queue_free())
+	print("[AUDIO CUE: ", cue["cueName"], "] Playing sound")
 
 #End Ryan Additions-----------------------
 func trigger_knock():

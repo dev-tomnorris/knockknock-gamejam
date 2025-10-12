@@ -1,6 +1,8 @@
 extends Node
 
-var audio_stream = load("res://audio/knock1.ogg")
+var light_knock = load("res://audio/knock1.ogg")
+var heavy_knock = load("res://audio/heavierknock.mp3")
+
 
 # Multiple cues per time period - monsters get ALL, normal visitors get SOME
 var cue_periods: Array[Dictionary] = [
@@ -21,7 +23,7 @@ var cue_periods: Array[Dictionary] = [
 			{
 				"type": "audio",
 				"cueName": "Growling",
-				"sound": audio_stream
+				"sound": heavy_knock
 			}
 		]
 	},
@@ -42,7 +44,7 @@ var cue_periods: Array[Dictionary] = [
 			{
 				"type": "audio",
 				"cueName": "Whispers",
-				"sound": audio_stream
+				"sound": heavy_knock
 			}
 		]
 	}
@@ -51,7 +53,13 @@ var cue_periods: Array[Dictionary] = [
 var current_period_index: int = -1
 
 func _ready():
-	GlobalTimeManager.clock_updated.connect(_on_time_updated)
+	print("GlobalCues: Connecting to clock_updated signal")
+	if GlobalTimeManager:
+		GlobalTimeManager.clock_updated.connect(_on_time_updated)
+		print("GlobalCues: Connected! Forcing initial update...")
+		_on_time_updated()  # Force it to run immediately
+	else:
+		print("GlobalCues: ERROR - GlobalTimeManager not found!")
 	cue_periods.sort_custom(_sort_by_time)
 
 func _sort_by_time(a: Dictionary, b: Dictionary) -> bool:
@@ -75,13 +83,18 @@ func _on_time_updated() -> void:
 	var current_time = GlobalTimeManager.get_current_game_time()
 	var current_minutes = _time_to_minutes(current_time)
 	
+	print("DEBUG TIME: Current game time: ", current_time, " = ", current_minutes, " minutes")
+	
 	for i in range(cue_periods.size() - 1, -1, -1):
 		var start_minutes = _time_to_minutes(cue_periods[i]["time_start"])
+		print("DEBUG TIME: Checking period ", i, " starts at ", start_minutes, " minutes")
 		if current_minutes >= start_minutes:
 			current_period_index = i
+			print("DEBUG TIME: Set current_period_index to ", i)
 			return
 	
 	current_period_index = -1
+	print("DEBUG TIME: No period active yet")
 
 func get_current_period() -> Dictionary:
 	if current_period_index >= 0 and current_period_index < cue_periods.size():
@@ -91,21 +104,28 @@ func get_current_period() -> Dictionary:
 func get_visitor_cues(is_monster: bool) -> Array:
 	# Returns array of cue dictionaries for this visitor
 	var period = get_current_period()
+	print("DEBUG: Getting cues | current_period_index: ", current_period_index)
+	print("DEBUG: Period data: ", period)
 	if period.is_empty() or not period.has("cues"):
+		print("DEBUG: Period is empty or has no cues!")
 		return []
 	
 	var all_cues = period["cues"]
+	print("DEBUG: All cues in period: ", all_cues.size())
 	
 	if is_monster:
 		# Monsters get ALL cues
+		print("DEBUG: Monster gets ALL ", all_cues.size(), " cues")
 		return all_cues.duplicate()
 	else:
 		# Normal visitors get SOME cues (not all)
 		if all_cues.size() <= 1:
+			print("DEBUG: Not enough cues for normal visitor")
 			return []
 		
 		# Give 1 to (all_cues.size() - 1) random cues
 		var num_cues = randi_range(1, all_cues.size() - 1)
+		print("DEBUG: Normal visitor gets ", num_cues, " cues")
 		var shuffled = all_cues.duplicate()
 		shuffled.shuffle()
 		return shuffled.slice(0, num_cues)
