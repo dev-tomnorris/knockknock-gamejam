@@ -11,6 +11,7 @@ var is_viewing_peephole: bool = false
 var player_in_range: bool = false
 @export var sanity_drain_rate: float = 0.0
 
+
 func _ready():
 	peep_label.visible = false
 	peephole_camera.current = false
