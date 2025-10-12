@@ -1027,6 +1027,7 @@ theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Quit to Menu"
 
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/Panel/MenuBar/OptionsButton" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/QuitButton" to="." method="_on_quit_pressed"]
 
 [editable path="Doors/FrontDoor"]

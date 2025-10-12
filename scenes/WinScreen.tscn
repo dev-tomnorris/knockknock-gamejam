@@ -80,13 +80,6 @@ theme_override_fonts/font = ExtResource("3_f4f3g")
 theme_override_font_sizes/font_size = 20
 text = "New game"
 
-[node name="Options" type="Button" parent="ButtersContainer/MenuContainer"]
-z_index = 20
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_f4f3g")
-theme_override_font_sizes/font_size = 20
-text = "Options"
-
 [node name="Quit" type="Button" parent="ButtersContainer/MenuContainer"]
 z_index = 20
 layout_mode = 2

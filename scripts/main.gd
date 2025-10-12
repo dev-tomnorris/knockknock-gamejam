@@ -9,6 +9,8 @@ signal knock_occurred()
 @onready var knock_label = $KnockUI/KnockLabel
 @onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
+@onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
+var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
 
@@ -36,6 +38,9 @@ var is_paused: bool = false
 var _active_visitor: Node = null
 #------------------------------------------------
 func _ready():
+	#options menu instance
+	options_menu = option_menu_scene.instantiate()
+	add_child(options_menu)
 	#pause menu invis
 	pause_menu.visible = false
 	#audio setup
@@ -57,7 +62,13 @@ func _ready():
 	knock_timer.wait_time = 20.0
 	knock_timer.timeout.connect(_on_knock_timer_finished)
 	knock_timer.start()
-	
+	#applying settings from options
+	GlobalEvents.apply_brightness_to_lights($Lighting, GlobalEvents.brightness)
+	AudioServer.set_bus_volume_db(0, GlobalEvents.master_volume)
+	if GlobalEvents.is_fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 #Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
 	if knock_timer.time_left <= 10.0 and not knock_triggered:
@@ -159,3 +170,8 @@ func _on_resume_pressed():
 func _on_quit_pressed():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
+	
+func _on_options_pressed():
+	pause_menu.visible = false
+	options_menu.pause_menu = pause_menu
+	options_menu.open_menu()
