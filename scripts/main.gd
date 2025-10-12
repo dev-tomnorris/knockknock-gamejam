@@ -126,6 +126,8 @@ func _on_knock_timer_finished():
 
 	# tell the current visitor to leave
 	if _active_visitor and _active_visitor.is_inside_tree():
+		if not _active_visitor.is_monster:
+			GlobalEvents.decrease_sanity(25.0)
 		_active_visitor.leave_now()
 		_active_visitor = null
 	#-------------------------------------------

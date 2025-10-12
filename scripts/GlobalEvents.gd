@@ -15,7 +15,7 @@ var brightness: float = 1.0
 var is_fullscreen: bool = true
 
 #LIGHTING
-static func get_all_lights(node: Node) -> Array:
+func get_all_lights(node: Node) -> Array:
 	var lights = []
 	for child in node.get_children():
 		if child is OmniLight3D:
@@ -23,7 +23,7 @@ static func get_all_lights(node: Node) -> Array:
 		lights.append_array(get_all_lights(child))
 	return lights
 	
-static func apply_brightness_to_lights(lighting_node: Node, brightness_value: float):
+func apply_brightness_to_lights(lighting_node: Node, brightness_value: float):
 	if lighting_node:
 		var lights = get_all_lights(lighting_node)
 		for light in lights:
