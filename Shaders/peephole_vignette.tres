@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bjx1da0swfpd6"]
+
+[ext_resource type="Shader" uid="uid://bf1jqcoytqb6a" path="res://Shaders/peephole_vignette.gdshader" id="1_aqdrc"]
+
+[resource]
+shader = ExtResource("1_aqdrc")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/barrel = -0.35
+shader_parameter/peephole_radius = 0.35
+shader_parameter/peephole_softness = 0.06
+shader_parameter/vignette_radius = 0.6
+shader_parameter/vignette_softness = 0.35
+shader_parameter/vignette_intensity = 0.9
+shader_parameter/chroma_aberration = 0.002
+shader_parameter/edge_blur = 0.002
+shader_parameter/grain_intensity = 0.02
+shader_parameter/grain_speed = 12.0
+shader_parameter/exposure = 4.0
