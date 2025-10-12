@@ -76,9 +76,10 @@ void fragment() {
     vec4 col_b = blur5(SCREEN_TEXTURE, clamp01(uv_d - ca), texel, blur_amt);
     vec4 col = vec4(col_r.r, col_g.g, col_b.b, 1.0);
 
-    // Vignette
-    float vig = smoothstep(vignette_radius, vignette_radius - vignette_softness, r);
-    col.rgb *= mix(1.0, 1.0 - vignette_intensity, clamp(vig, 0.0, 1.0));
+// Vignette
+	float vig = smoothstep(vignette_radius, vignette_radius + vignette_softness, r);
+	col.rgb *= mix(1.0, 1.0 - vignette_intensity, vig);
+
 
     // Film grain
     float n = hash21(suv * vec2(1920.0, 1080.0) + TIME * grain_speed);

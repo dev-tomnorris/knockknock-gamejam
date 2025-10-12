@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cu31un5j4usx1" path="res://models/OutsideEnvironment/grass_1.png" id="1_n2mxa"]
 
 [resource]
-shading_mode = 2
 albedo_texture = ExtResource("1_n2mxa")
 uv1_scale = Vector3(20, 20, 7)
 point_size = 9.0
