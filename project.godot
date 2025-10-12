@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GlobalTimeManager="*res://scripts/GlobalTimeManager.gd"
 GlobalEvents="*res://scripts/GlobalEvents.gd"
+GlobalCues="*res://scripts/GlobalCues.gd"
 
 [display]
 
