@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=62 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -24,10 +24,7 @@
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="21_2phbr"]
 [ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
 [ext_resource type="AudioStream" uid="uid://c2od0favxlyx4" path="res://audio/Ambience_Office.ogg" id="23_1ns3k"]
-[ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="25_qavw1"]
-[ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="26_i7ifx"]
-[ext_resource type="Texture2D" uid="uid://crvs7wm118jnv" path="res://Textures/grass_5.png" id="27_r3sjc"]
-[ext_resource type="Texture2D" uid="uid://dbewkijo4bkb5" path="res://Textures/grass_5_normal.png" id="28_fto0a"]
+[ext_resource type="Texture2D" uid="uid://ccs06e21lxgn" path="res://2D Backgrounds/EyePeephole.png" id="25_ye0jt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -130,24 +127,12 @@ radius = 0.796849
 [sub_resource type="SphereShape3D" id="SphereShape3D_1ns3k"]
 radius = 0.8366847
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_mekmn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7wwop"]
+cull_mode = 2
+albedo_texture = ExtResource("25_ye0jt")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l3o4o"]
-albedo_texture = ExtResource("25_qavw1")
-normal_enabled = true
-normal_texture = ExtResource("26_i7ifx")
-uv1_scale = Vector3(8, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwqb8"]
-next_pass = SubResource("StandardMaterial3D_l3o4o")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_y15d6"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u55b3"]
-albedo_texture = ExtResource("27_r3sjc")
-normal_enabled = true
-normal_texture = ExtResource("28_fto0a")
-uv1_scale = Vector3(10, 10, 1)
+[sub_resource type="QuadMesh" id="QuadMesh_jcw2p"]
+material = SubResource("StandardMaterial3D_7wwop")
 
 [node name="Node3D" type="Node3D" node_paths=PackedStringArray("spawn_target", "door_target", "exit_target")]
 script = ExtResource("1_kp0ql")
@@ -663,6 +648,9 @@ sanity_drain_rate = 5.0
 
 [node name="PeepholeCamera" type="Camera3D" parent="Peephole"]
 transform = Transform3D(1, 0, 0, 0, 0.8406328, 0.5416055, 0, -0.5416055, 0.8406328, -6.0059223, 1.5929824, -0.2486999)
+fov = 65.0
+near = 0.043
+far = 995.97
 
 [node name="UI" type="CanvasLayer" parent="Peephole"]
 
@@ -1049,18 +1037,15 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Quit to Menu"
 
-[node name="Outside" type="Node3D" parent="."]
+[node name="ImageCanvas" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3877928, 0, 0, 0, 1.2144059, 0.5905358, 0, -0.6745421, 1.0631658, -7.5915112, 1.265107, -0.78503454)
+layers = 1048575
+mesh = SubResource("QuadMesh_jcw2p")
 
-[node name="Sidewalk" type="MeshInstance3D" parent="Outside"]
-transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -1)
-mesh = SubResource("PlaneMesh_mekmn")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("StandardMaterial3D_kwqb8")
-
-[node name="Grass" type="MeshInstance3D" parent="Outside"]
-transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 2, -6, 0, -4)
-mesh = SubResource("PlaneMesh_y15d6")
-surface_material_override/0 = SubResource("StandardMaterial3D_u55b3")
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.064326, 1.3455789, -1.0304735)
+light_color = Color(0.76829547, 0, 0.31253052, 1)
+light_energy = 1.902
 
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/OptionsButton" to="." method="_on_options_pressed"]
