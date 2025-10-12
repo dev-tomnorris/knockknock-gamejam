@@ -8,43 +8,52 @@ var heavy_knock = load("res://audio/heavierknock.mp3")
 var cue_periods: Array[Dictionary] = [
 	{
 		"time_start": "6:00 PM",
-		"time_end": "7:00 PM",
-		"cues": [
+		"time_end": "6:30 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Costume",
+				"messages": ["Wearing a cute Halloween costume"]
+			},
+			{
+				"type": "text",
+				"cueName": "Candy Bag",
+				"messages": ["Carrying a candy bag"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
 			{
 				"type": "text",
 				"cueName": "Red Eyes",
-				"messages": ["The visitor's eyes glow red in the darkness"]
-			},
-			{
-				"type": "text",
-				"cueName": "Sharp Teeth",
-				"messages": ["You notice sharp, pointed teeth when they smile"]
-			},
-			{
-				"type": "audio",
-				"cueName": "Growling",
-				"sound": heavy_knock
+				"messages": ["Eyes glow red in the darkness"]
 			}
 		]
 	},
 	{
-		"time_start": "7:00 PM",
-		"time_end": "8:00 PM",
-		"cues": [
+		"time_start": "6:31 PM",
+		"time_end": "7:00 PM",
+		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
-				"cueName": "Glowing Skin",
-				"messages": ["Their skin has an unnatural glow"]
+				"cueName": "Costume",
+				"messages": ["Wearing a spooky Halloween costume"]
 			},
 			{
 				"type": "text",
-				"cueName": "No Shadow",
-				"messages": ["They cast no shadow on the ground"]
+				"cueName": "Candy Bag",
+				"messages": ["Carrying a pillow case"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "Drooling",
+				"messages": ["They're...drooling"]
 			},
 			{
 				"type": "audio",
-				"cueName": "Whispers",
-				"sound": heavy_knock
+				"cueName": "Heavy Knock",
+				"sound": heavy_knock #TODO replace
 			}
 		]
 	}
@@ -54,6 +63,9 @@ var current_period_index: int = -1
 
 func _ready():
 	print("GlobalCues: Connecting to clock_updated signal")
+	
+	cue_periods.sort_custom(_sort_by_time)
+	
 	if GlobalTimeManager:
 		GlobalTimeManager.clock_updated.connect(_on_time_updated)
 		print("GlobalCues: Connected! Forcing initial update...")
@@ -79,7 +91,7 @@ func _time_to_minutes(time_str: String) -> int:
 	
 	return (hour * 60 + minute) - (18 * 60)
 
-func _on_time_updated() -> void:
+func _on_time_updated(_time_text: String = "", _progress: float = 0.0) -> void:
 	var current_time = GlobalTimeManager.get_current_game_time()
 	var current_minutes = _time_to_minutes(current_time)
 	
@@ -102,30 +114,26 @@ func get_current_period() -> Dictionary:
 	return {}
 
 func get_visitor_cues(is_monster: bool) -> Array:
-	# Returns array of cue dictionaries for this visitor
-	var period = get_current_period()
-	print("DEBUG: Getting cues | current_period_index: ", current_period_index)
-	print("DEBUG: Period data: ", period)
-	if period.is_empty() or not period.has("cues"):
-		print("DEBUG: Period is empty or has no cues!")
-		return []
+	# Get ALL cues from ALL periods that have started
+	var accumulated_cues = []
+	var current_minutes = _time_to_minutes(GlobalTimeManager.get_current_game_time())
 	
-	var all_cues = period["cues"]
-	print("DEBUG: All cues in period: ", all_cues.size())
-	
-	if is_monster:
-		# Monsters get ALL cues
-		print("DEBUG: Monster gets ALL ", all_cues.size(), " cues")
-		return all_cues.duplicate()
-	else:
-		# Normal visitors get SOME cues (not all)
-		if all_cues.size() <= 1:
-			print("DEBUG: Not enough cues for normal visitor")
-			return []
+	# Loop through all periods that have started
+	for period in cue_periods:
+		var start_minutes = _time_to_minutes(period["time_start"])
 		
-		# Give 1 to (all_cues.size() - 1) random cues
-		var num_cues = randi_range(1, all_cues.size() - 1)
-		print("DEBUG: Normal visitor gets ", num_cues, " cues")
-		var shuffled = all_cues.duplicate()
-		shuffled.shuffle()
-		return shuffled.slice(0, num_cues)
+		if current_minutes >= start_minutes:
+			# This period has started, add its cues
+			if is_monster:
+				# Monsters accumulate ALL cues (safe + monster)
+				if period.has("safe_cues"):
+					accumulated_cues.append_array(period["safe_cues"])
+				if period.has("monster_cues"):
+					accumulated_cues.append_array(period["monster_cues"])
+			else:
+				# Normal visitors only accumulate safe cues
+				if period.has("safe_cues"):
+					accumulated_cues.append_array(period["safe_cues"])
+	
+	print("DEBUG: Accumulated ", accumulated_cues.size(), " cues from ", current_period_index + 1, " periods")
+	return accumulated_cues

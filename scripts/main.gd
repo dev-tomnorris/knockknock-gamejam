@@ -11,6 +11,10 @@ signal knock_occurred()
 @onready var audio_player = AudioStreamPlayer.new()
 @onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
 @onready var front_door = $Doors/FrontDoor
+@onready var cue_label_1 = $CueUI/CuePanel/VBoxContainer/CueLabel1
+@onready var cue_label_2 = $CueUI/CuePanel/VBoxContainer/CueLabel2
+@onready var cue_label_3 = $CueUI/CuePanel/VBoxContainer/CueLabel3
+@onready var cue_panel = $CueUI/CuePanel
 var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
@@ -39,6 +43,11 @@ var is_paused: bool = false
 var _active_visitor: Node = null
 #------------------------------------------------
 func _ready():
+	# Debug cue labels
+	print("Cue Panel exists: ", cue_panel != null)
+	print("Cue Label 1 exists: ", cue_label_1 != null)
+	if cue_panel:
+		cue_panel.visible = false
 	#options menu instance
 	options_menu = option_menu_scene.instantiate()
 	add_child(options_menu)
@@ -93,8 +102,6 @@ func _spawn_visitor_and_begin() -> void:
 	var v = scene.instantiate()
 	
 	v.is_monster = (index == 1)
-	v.assigned_cues = GlobalCues.get_visitor_cues(v.is_monster) #array of cue dicts
-	print("Visitor spawned during cue: ", v.assigned_cues, " | Is monster: ", v.is_monster)
 	
 	if visitors_root:
 		visitors_root.add_child(v)
@@ -109,13 +116,24 @@ func _spawn_visitor_and_begin() -> void:
 	_active_visitor = v
 
 func _on_visitor_reached_door(_npc) -> void:
-	trigger_knock()  # function plays SFX + shows label
+	if _active_visitor:
+		var current_time = GlobalTimeManager.get_current_game_time()
+		var period = GlobalCues.get_current_period()
+		print("=== VISITOR ARRIVED ===")
+		print("Current time: ", current_time)
+		print("Period index: ", GlobalCues.current_period_index)
+		print("Period range: ", period.get("time_start", "N/A"), " to ", period.get("time_end", "N/A"))
+		
+		_active_visitor.assigned_cues = GlobalCues.get_visitor_cues(_active_visitor.is_monster)
+		print("Got ", _active_visitor.assigned_cues.size(), " cues for visitor")
+	
+	trigger_knock()
+	
 	if _active_visitor and _active_visitor.assigned_cues:
-		print("Applying ", _active_visitor.assigned_cues.size(), " cues")
+		clear_cues()
+		print("Applying cues NOW")
 		for cue in _active_visitor.assigned_cues:
 			apply_cue(cue)
-	else:
-		print("No cues to apply or no active visitor")
 
 #CUE FUNCTIONS NEEDED
 func apply_cue(cue: Dictionary) -> void:
@@ -126,10 +144,35 @@ func apply_cue(cue: Dictionary) -> void:
 			play_audio_cue(cue)
 
 func display_text_cue(cue: Dictionary) -> void:
-	# TODO: Display on a label somewhere
-	print("[TEXT CUE: ", cue["cueName"], "]")
-	for msg in cue["messages"]:
-		print("  ", msg)
+	print("display_text_cue called with: ", cue["cueName"])
+	
+	if not cue_panel:
+		print("ERROR: cue_panel is null!")
+		return
+	
+	cue_panel.visible = true
+	print("Set cue_panel visible")
+	
+	var labels = [cue_label_1, cue_label_2, cue_label_3]
+	for i in range(labels.size()):
+		var label = labels[i]
+		if label == null:
+			print("ERROR: Label ", i, " is null!")
+			continue
+		
+		if label.text == "":
+			var message = cue["messages"][0]
+			label.text = message
+			print("Set label ", i, " to: ", message)
+			return
+	
+	print("All labels already filled!")
+
+func clear_cues():
+	cue_panel.visible = false
+	cue_label_1.text = ""
+	cue_label_2.text = ""
+	cue_label_3.text = ""
 
 func play_audio_cue(cue: Dictionary) -> void:
 	var player = AudioStreamPlayer.new()
@@ -153,6 +196,7 @@ func _physics_process(_delta):
 func _on_knock_timer_finished():
 	knock_label.visible = false
 	knock_triggered = false
+	clear_cues()
 	knock_timer.start()
 	
 	# tell the current visitor to leave
