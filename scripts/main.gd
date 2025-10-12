@@ -10,6 +10,7 @@ signal knock_occurred()
 @onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
 @onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
+@onready var front_door = $Doors/FrontDoor
 var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
@@ -123,7 +124,7 @@ func _on_knock_timer_finished():
 	knock_label.visible = false
 	knock_triggered = false
 	knock_timer.start()
-
+	
 	# tell the current visitor to leave
 	if _active_visitor and _active_visitor.is_inside_tree():
 		if not _active_visitor.is_monster:

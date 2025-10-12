@@ -20,7 +20,7 @@ func _ready():
 	_hide_prompts()
 	
 func _process(_delta):
-	if player_in_range and knock_has_occurred:
+	if player_in_range and main_scene._active_visitor:
 		_show_prompts()
 	else:
 		_hide_prompts()

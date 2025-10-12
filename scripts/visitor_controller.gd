@@ -66,7 +66,6 @@ func _move_towards(target: Vector3, dt: float) -> bool:
 
 # called by Main after knock timer finishes or candy is given later
 func leave_now() -> void:
-	await get_tree().create_timer(1.0).timeout
 	rotation_degrees.y = _leave_yaw_deg
 	_state = "leave"
 	_play_any(walk_anim)
