@@ -19,6 +19,9 @@ var _door_yaw_deg := 90.0
 var _state := "idle"
 var _leave_yaw_deg := 180.0
 
+#tracks what cue is active when spawned
+var assigned_cues: Array = []
+
 func configure(
 	spawn_t: Node3D,
 	door_t: Node3D,
@@ -42,6 +45,8 @@ func configure(
 	# start walking right away
 	_state = "approach"
 	_play_any(walk_anim)
+	
+	#if is monster, get current cue
 
 func _physics_process(delta: float) -> void:
 	match _state:

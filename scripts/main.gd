@@ -93,6 +93,8 @@ func _spawn_visitor_and_begin() -> void:
 	var v = scene.instantiate()
 	
 	v.is_monster = (index == 1)
+	v.assigned_cues = GlobalCues.get_visitor_cues(v.is_monster) #array of cue dicts
+	print("Visitor spawned during cue: ", v.assigned_cues, " | Is monster: ", v.is_monster)
 	
 	if visitors_root:
 		visitors_root.add_child(v)
