@@ -12,9 +12,10 @@ static var phone_calls: Array[Dictionary] = [
 			"Something strange is happening in the neighborhood.",
 			"You need to be careful tonight.",
 			"There's monsters pretending to be kids trick-or-treating out there.",
-			"Don't let them in...make sure you get rid of all your candy tonight."
+			"Don't let them in...make sure you get rid of all your candy tonight.",
+			"I saw one with RED EYES...terrfiying.."
 		],
-		"trigger_time": "6:45 PM"
+		"trigger_time": "6:01 PM"
 	},
 	{
 		"caller": "Mom",
@@ -25,7 +26,7 @@ static var phone_calls: Array[Dictionary] = [
 			"I'm worried about you.",
 			"I heard that the monsters knock a lot harder than the kids do..."
 		],
-		"trigger_time": "6:30 PM"
+		"trigger_time": "6:25 PM"
 	},
 	{
 		"caller": "911 Emergency",
