@@ -62,10 +62,10 @@ func _ready() -> void:
 	_view_tex = _subvp.get_texture()
 	_apply_material_to_surface(_view_tex, screen_surface_index)
 
-	# hook into GameManager
-	var gm := get_tree().root.get_node_or_null("/root/GameManager")
+	# hook into GTM
+	var gm = GlobalTimeManager
 	if gm:
-		gm.connect("clock_updated", Callable(self, "_on_clock_updated"))
+		gm.clock_updated.connect(_on_clock_updated)
 	else:
 		push_warning("[MonitorClock] no GameManager found, clock won't update")
 
