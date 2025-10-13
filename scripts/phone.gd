@@ -38,7 +38,7 @@ var target_text: String = ""
 var char_index: int = 0
 var typewriter_speed: float = 0.03
 var typewriter_timer: float = 0.0
-var message_pause: float = 1.5
+var message_pause: float = 3
 var message_pause_timer: float = 0.0
 
 # UI References
@@ -52,6 +52,8 @@ var message_pause_timer: float = 0.0
 @onready var interaction_area: Area3D = $IneractionArea
 
 var calls_received: Array[bool] = []
+var is_first_call: bool = true
+var current_call_skippable: bool = true
 
 func _ready():
 	original_position = position
@@ -136,7 +138,10 @@ func _on_message_complete():
 		message_state = MessageState.PAUSING
 		message_pause_timer = 0.0
 		if hangup_text:
-			hangup_text.text = "Press E to continue"
+			if current_call_skippable:
+				hangup_text.text = "Press E to continue"
+			else:
+				hangup_text.text = ""
 
 func _update_call_text():
 	if call_text:
@@ -184,7 +189,7 @@ func _handle_ringing(delta):
 		answer_phone()
 
 func _handle_answered_state():
-	if Input.is_action_just_pressed("interact"):
+	if current_call_skippable and Input.is_action_just_pressed("interact"):
 		if message_state == MessageState.TYPING:
 			# Skip to end of current message
 			_on_message_complete()
@@ -213,8 +218,10 @@ func start_phone_call(call_data: Dictionary):
 	ring_timer = 0.0
 	shake_time = 0.0
 	
+	current_call_skippable = call_data.get("skippable", true)
+	
 	if audio_player:
-		audio_player.stream = preload("res://audio/iphone_opening_erica.mp3")
+		audio_player.stream = preload("res://audio/ringtone.mp3")
 		audio_player.play()
 
 func answer_phone():
@@ -248,7 +255,10 @@ func start_message_sequence():
 		message_display.visible = true
 		
 		if hangup_text:
-			hangup_text.text = "Press E to skip"
+			if current_call_skippable:
+				hangup_text.text = "Press E to continue"
+			else:
+				hangup_text.text = ""
 
 func end_call():
 	print("Phone call ended")
