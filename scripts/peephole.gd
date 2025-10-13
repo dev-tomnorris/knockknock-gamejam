@@ -4,7 +4,7 @@ extends Node3D
 @onready var player: CharacterBody3D = get_node("../Player")
 @onready var interaction_area: Area3D = $InteractionArea  
 @onready var crosshair = player.get_node("Crosshair")
-@onready var knock_label = get_node("../KnockUI/KnockLabel")
+@onready var knock_label = get_node("KnockLabel")
 @onready var peep_label = get_node("UI/PeepholePrompts/BoxContainer/PeepholePrompt")
 var vignette_overlay: ColorRect = null
 var is_viewing_peephole: bool = false
@@ -89,9 +89,6 @@ func create_vignette_effect():
 		if p:
 			parent = p
 	parent.add_child(vignette_overlay)
-
-
-
 
 func remove_vignette_effect():
 	if vignette_overlay:

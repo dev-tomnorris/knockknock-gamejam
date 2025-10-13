@@ -12,14 +12,19 @@ var cue_periods: Array[Dictionary] = [
 		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
-				"cueName": "Costume",
-				"messages": ["Wearing a cute Halloween costume"]
+				"cueName": "Footsteps",
+				"messages": ["Their footsteps were fast"]
 			},
 			{
 				"type": "text",
 				"cueName": "Candy Bag",
-				"messages": ["Carrying a candy bag"]
-			}
+				"messages": ["You hear Candy rustle in their bag"]
+			},
+			{
+				"type": "text",
+				"cueName": "Laughter",
+				"messages": ["You hear laughter from outside"]
+			},
 		],
 		"monster_cues": [  # ONLY monsters get these
 			{

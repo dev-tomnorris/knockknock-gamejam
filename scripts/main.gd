@@ -6,7 +6,7 @@ signal knock_occurred()
 @onready var sanity_display = $ResourceUI/SanityDisplay/MarginContainer/SanityBar
 @onready var candy_display = $ResourceUI/CandyDisplay/MarginContainer/CandyCount
 @onready var knock_timer = $KnockTimer
-@onready var knock_label = $KnockUI/KnockLabel
+@onready var knock_label = $Peephole/KnockLabel
 @onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
 @onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
@@ -200,10 +200,6 @@ func trigger_knock():
 	audio_player.play()
 	emit_signal("knock_occurred")
 
-func _physics_process(_delta):
-	if knock_label.visible:
-		knock_label.rotation = randf_range(-0.05, 0.05)
-		#Ryan - Changed _on_knock_timer_finished() to tell visitor to leave.
 func _on_knock_timer_finished():
 	knock_label.visible = false
 	knock_triggered = false
