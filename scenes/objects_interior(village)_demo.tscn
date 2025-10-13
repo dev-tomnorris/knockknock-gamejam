@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://gdhg2tkvmtjl"]
+
+[ext_resource type="PackedScene" uid="uid://duv8ccwrmasns" path="res://scenes/DemoSceneReference/Models/Objects_Interior(Village)_Demo.fbx" id="1_2jbq6"]
+
+[node name="Objects_Interior(Village)_Demo" instance=ExtResource("1_2jbq6")]

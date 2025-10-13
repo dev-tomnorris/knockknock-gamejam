@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=4 uid="uid://dgbapv6njr7vt"]
+
+[ext_resource type="Texture2D" uid="uid://xc6dsc3bdfmx" path="res://models/Furniture/Paintings/Francisco_de_Goya2C_Saturno_devorando_a_su_hijo_281819-182329.png" id="1_nrcv1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyuqw"]
+resource_name = "Paintings"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_nrcv1")
+emission_enabled = true
+uv1_scale = Vector3(2.8, 3, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_m5fb4"]
+_surfaces = [{
+"aabb": AABB(-0.01, 0.00014588093, -0.010270711, 0.02037865, 0.0012786784, 0.020616107),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAQAAAAQABAAAAAMABQACAAEAAwACAAUABAAGAAEAAQAGAAUAAwAHAAQABgAEAAcABQAHAAMABwAFAAYA"),
+"name": "Paintings",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("CtcjvEi4ujq8fyk8CtcjvJ33GDm8fyk8CtcjvJ33GDl8Rii8CtcjvEi4ujp8Rii8NwsqPEi4ujq8fyk8NwsqPJ33GDl8Rii8NwsqPJ33GDm8fyk8NwsqPEi4ujp8Rii8")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_oiest"]
+resource_name = "Painting_06"
+_surfaces = [{
+"aabb": AABB(-0.01, 0.00014588093, -0.010270711, 0.02037865, 0.0012786784, 0.020616107),
+"attribute_data": PackedByteArray("4z7ZPThSLj8jStQ9OFIuPyNK1D1qmzc/4z7ZPWqbNz/z4uM9OlIuP7PmlD06Ui4/s+aUPW6bNz/z4uM9bps3PyNK1D06Ui4/4z7ZPTpSLj/jPtk9bps3PyNK1D1umzc/dKsTPMEfLD/u/7M+xB8sP+7/sz7FmX4/dKsTPMSZfj/z4uM9IEQwP/Pi4z2ysC8/s+aUPbKwLz+z5pQ9IkQwP7PmlD0iRDA/s+aUPbKwLz/z4uM9srAvP/Pi4z0gRDA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_kyuqw"),
+"name": "Paintings",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("CtcjvEi4ujq8fyk8CtcjvJ33GDm8fyk8CtcjvJ33GDl8Rii8CtcjvEi4ujp8Rii8NwsqPEi4ujq8fyk8CtcjvEi4ujq8fyk8CtcjvEi4ujp8Rii8NwsqPEi4ujp8Rii8NwsqPJ33GDm8fyk8NwsqPEi4ujq8fyk8NwsqPEi4ujp8Rii8NwsqPJ33GDl8Rii8CtcjvJ33GDm8fyk8NwsqPJ33GDm8fyk8NwsqPJ33GDl8Rii8CtcjvJ33GDl8Rii8NwsqPJ33GDl8Rii8NwsqPEi4ujp8Rii8CtcjvEi4ujp8Rii8CtcjvJ33GDl8Rii8CtcjvJ33GDm8fyk8CtcjvEi4ujq8fyk8NwsqPEi4ujq8fyk8NwsqPJ33GDm8fyk8AAD/f/9/AAAAAP9//38AAAAA/3//fwAAAAD/f/9/AAD/f///////P/9///////8//3///////z//f///////P////3//f///////f/9///////9//3///////3//f////38AAP7//7//fwAA/v//v/9/AAD+//+//38AAP7//7///////v//P/////////8///////7//z///////v//P/9//3/+//+//3//f////7//f/9//v//v/9//3/+//+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_m5fb4")
+
+[node name="Painting_06" type="MeshInstance3D"]
+transform = Transform3D(-2.0178231e-06, -46.162407, -5.5029877e-06, 0, -5.5029877e-06, 46.162407, -46.16241, 2.017823e-06, 2.4054326e-13, 0, 0, 0)
+mesh = SubResource("ArrayMesh_oiest")
+skeleton = NodePath("")

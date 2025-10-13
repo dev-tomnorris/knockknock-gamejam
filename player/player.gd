@@ -17,8 +17,9 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		rotation_degrees.y -= event.relative.x / 10
-		%Camera3D.rotation_degrees.x -= event.relative.y / 10
+		var sensitivity = GlobalEvents.mouse_sensitivity
+		rotation_degrees.y -= event.relative.x / 10 * sensitivity
+		%Camera3D.rotation_degrees.x -= event.relative.y / 10 * sensitivity
 		%Camera3D.rotation_degrees.x = clamp(%Camera3D.rotation_degrees.x, -90, 90)
 
 func _physics_process(delta: float) -> void:

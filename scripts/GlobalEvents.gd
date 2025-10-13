@@ -8,6 +8,26 @@ signal candy_changed(new_count)
 var candy_count = 20
 var max_candy = 20
 var is_game_paused: bool = false
+#Option setting needed
+var mouse_sensitivity: float = 1.0
+var master_volume: float = 0.0
+var brightness: float = 1.0
+var is_fullscreen: bool = true
+
+#LIGHTING
+func get_all_lights(node: Node) -> Array:
+	var lights = []
+	for child in node.get_children():
+		if child is OmniLight3D:
+			lights.append(child)
+		lights.append_array(get_all_lights(child))
+	return lights
+	
+func apply_brightness_to_lights(lighting_node: Node, brightness_value: float):
+	if lighting_node:
+		var lights = get_all_lights(lighting_node)
+		for light in lights:
+			light.light_energy = 4.0 * brightness_value
 
 #SANITY LOGIC
 func get_sanity():
@@ -17,6 +37,10 @@ func reset_sanity():
 	sanity = max_sanity
 	sanity_changed.emit(sanity)
 	
+func increase_sanity(amount):
+	sanity = max(0, sanity + amount)
+	sanity_changed.emit(sanity)
+
 func decrease_sanity(amount):
 	sanity = max(0, sanity - amount)
 	sanity_changed.emit(sanity)

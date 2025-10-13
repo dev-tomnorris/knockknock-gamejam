@@ -6,18 +6,35 @@ extends RefCounted
 static var phone_calls: Array[Dictionary] = [
 	{
 		"caller": "Unknown Caller",
+		"skippable": false,
 		"messages": [
-			"Hello? Is anyone there?",
-			"I've been trying to reach you...",
-			"Something strange is happening in the neighborhood.",
-			"You need to be careful tonight.",
-			"There's monsters pretending to be kids trick-or-treating out there.",
-			"Don't let them in...make sure you get rid of all your candy tonight."
+			"Listen carefully… you don’t have long.",
+			"The only way to survive until midnight is to keep the monsters out…",
+			"or give away all your candy before they get to you.",
+			"They’re pretending to be children, trick-or-treaters, but don’t be fooled — if they get inside, it’s over.",
+			"I’ll try to call back if I uncover more cues that can help you spot them.",
+			"Watch your sanity — refusing to share candy will eat away at it, but giving candy can steady your mind.",
+			"The peephole can help, but beware: the longer you look, the more it drains you.",
+			"Remember this… the monsters are always bald.",
+			"Use the cues I give you when you’re not sure. Survive… or lose yourself before the night is done.",
+			"Trick or Treating is allowed in your town tonight from 6 to Midnight...",
+			"The state over did theirs yesterday and those folks weren't so lucky.."
 		],
-		"trigger_time": "6:45 PM"
+		"trigger_time": "5:05 PM"
+	},
+	{
+		"caller": "Unkown Caller",
+		"skippable": true,
+		"messages": [
+			"Hey I got some info off a police scanner",
+			"Apparently they spotted a guy being dragged away by a trick or treater with red eyes.",
+			"Watch yourself, and stay safe."
+		],
+		"trigger_time": "5:55 PM"
 	},
 	{
 		"caller": "Mom",
+		"skippable": true,
 		"messages": [
 			"Honey, are you okay?",
 			"I saw the news about your area.",
@@ -29,6 +46,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "911 Emergency",
+		"skippable": true,
 		"messages": [
 			"This is an automated emergency alert.",
 			"Please remain indoors.",
@@ -39,6 +57,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "News Alert",
+		"skippable": true,
 		"messages": [
 			"This is Channel 7 News with an emergency broadcast.",
 			"Multiple reports of strange creatures in residential areas.",
@@ -50,6 +69,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Neighbor Janet",
+		"skippable": true,
 		"messages": [
 			"Hey, it's Janet from next door.",
 			"I saw something weird outside your house earlier.",
@@ -61,6 +81,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Unknown Caller",
+		"skippable": true,
 		"messages": [
 			"You're still there... good.",
 			"The situation is getting worse.",
@@ -72,6 +93,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Emergency Services",
+		"skippable": true,
 		"messages": [
 			"All emergency services are currently overwhelmed.",
 			"Do not call 911 unless life-threatening emergency.",
@@ -83,6 +105,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Mom",
+		"skippable": true,
 		"messages": [
 			"I'm trying to get to you but the roads are blocked.",
 			"There's... things everywhere out here.",
@@ -94,6 +117,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Radio Broadcast",
+		"skippable": true,
 		"messages": [
 			"This is KQED emergency broadcast.",
 			"Military has been deployed to affected areas.",
@@ -105,6 +129,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Unknown",
+		"skippable": true,
 		"messages": [
 			"We know you're in there.",
 			"We can smell the candy.",
@@ -116,6 +141,7 @@ static var phone_calls: Array[Dictionary] = [
 	},
 	{
 		"caller": "Final Warning",
+		"skippable": true,
 		"messages": [
 			"Last chance to get rid of all your candy.",
 			"They can sense it from outside.",

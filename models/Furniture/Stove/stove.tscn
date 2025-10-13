@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=4 uid="uid://dwweauuomx8ay"]
+
+[ext_resource type="Material" uid="uid://cggwnlho687yj" path="res://models/Furniture/Stove/stoves.tres" id="1_8s4vd"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pee71"]
+_surfaces = [{
+"aabb": AABB(-0.008340527, -0.01, -0.013071065, 0.017396968, 0.02, 0.027630856),
+"format": 34359742465,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAwAAQAAAAQADAADAAAABgAEAAAAAAADAAYABwAEAAYABAAHAAEADQAGAAMAAwAMAA0ABgANAAcABwANAAUADQAMAAIAAgAFAA0ABQAOAAcADgAFAAIADwACAAwAAgAPAA4ADAABAA8ACwAHAA4AAQAHAAsADgAJAAsACwAKAAEACgALAAkACAAPAAEAAQAKAAgADgAPAAgACQAIAAoACAAJAA4A"),
+"lods": [3.6289052e-06, PackedByteArray("AAABAAIAAgADAAAAAQAAAAQAAwACAAUAAAADAAYABgAEAAAABQAGAAMABwAEAAYABgAFAAcABAAHAAEABQACAAgACAACAAEACAAJAAUAAQAKAAgACQAIAAoAAQAHAAsACwAHAAUACwAKAAEABQAJAAsACgALAAkA")],
+"name": "Stoves",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("VkXeuwrXI7wxjG48VkXeuwrXI7wNoEA8taYIvArXI7wFKFa8taYIvArXI7wxjG48VkXeuwrXIzwxjG48taYIvArXIzwFKFa8taYIvArXIzwxjG48VkXeuwrXIzwNoEA8eGEUPArXI7wFKFa8eGEUPArXIzwFKFa8eGEUPArXI7wNoEA8eGEUPArXIzwNoEA8taYIvArXI7wNoEA8taYIvArXIzwNoEA8VkXeuwrXIzwFKFa8VkXeuwrXI7wFKFa8")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xu8v6"]
+resource_name = "Stove"
+_surfaces = [{
+"aabb": AABB(-0.008340527, -0.01, -0.013071065, 0.017396968, 0.02, 0.027630856),
+"attribute_data": PackedByteArray("SO1IPxE5UT8I5D4/ETlRPyX7yz4Wdk4/Se1IPxd2Tj8k+8s+lU9tPwjkPj+VT20/Jk9GP5VPbT8mT0Y/ETlRP2XR2j4Xdk4/ZdHaPpVPbT9mWFA/F3ZOP2VYUD8ROVE/AAAAAIQGxT4AAIA/hAbFPgAAgD//5X8/AAAAAP/lfz8k+8s+lU9tP32aLT+VT20/fZotPxd2Tj8j+8s+F3ZOP+ZhvjsAtu86PYN+PwC27zo9g34/msDJPoBhvjuawMk+PYN+P8B2Fr09g34/ALbvOuZhvjsAtu866WG+O6B2Fr09g34/ALbvOj2Dfj8Atu865mG+OwC27zrmYb47ALbvOkjtSD9s2Ek/JPvLPmzYST8k+8s+lU9tP0jtSD+VT20/COQ+Pxd2Tj8k+8s+EDlRP2XR2j4QOVE/Jk9GPxd2Tj9+mi0/EDlRPyT7yz4QOVE/COQ+P5VPbT8I5D4/bNhJPyT7yz4QOVE/fpotPxA5UT9l0do+EDlRPyZPRj8ROVE/Jk9GPxd2Tj8I5D4/F3ZOPwjkPj8ROVE/JPvLPhA5UT8="),
+"format": 34359742487,
+"index_count": 84,
+"index_data": PackedByteArray("AAABACQAJAADAAAABAAlAAEAAQAFAAQABgAHACYAJgAJAAYABwALAAoACgAnAAcADAANAA4ADgAPAAwAEAARACgAKAApABAAFAAVABYAFgAXABQAKgArACEAIQAiACoAIAArACoAKgAjACAAEwAsAC0ALQASABMACAAuAC8ALwAwAAgAMQAyADMAMwACADEAGAAZABoAGgAbABgAHAAdAB4AHgAfABwA"),
+"lods": [3.6289052e-06, PackedByteArray("AAABAAIAAgADAAAABAACAAEAAQAFAAQABgAHAAgACAAJAAYACgAIAAcABwALAAoADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAA")],
+"material": ExtResource("1_8s4vd"),
+"name": "Stoves",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 52,
+"vertex_data": PackedByteArray("VkXeuwrXI7wxjG48VkXeuwrXI7wNoEA8taYIvArXI7wFKFa8taYIvArXI7wxjG48eGEUPArXI7wFKFa8eGEUPArXI7wNoEA8eGEUPArXIzwNoEA8VkXeuwrXIzwNoEA8taYIvArXIzwFKFa8eGEUPArXIzwFKFa8taYIvArXIzwxjG48VkXeuwrXIzwxjG48eGEUPArXI7wNoEA8eGEUPArXIzwNoEA8eGEUPArXIzwFKFa8eGEUPArXI7wFKFa8eGEUPArXI7wFKFa8eGEUPArXIzwFKFa8taYIvArXIzwFKFa8taYIvArXI7wFKFa8VkXeuwrXI7wNoEA8VkXeuwrXIzwNoEA8eGEUPArXIzwNoEA8eGEUPArXI7wNoEA8taYIvArXIzwxjG48VkXeuwrXIzwxjG48VkXeuwrXI7wxjG48taYIvArXI7wxjG48VkXeuwrXIzwxjG48VkXeuwrXIzwNoEA8VkXeuwrXI7wNoEA8VkXeuwrXI7wxjG48taYIvArXI7wxjG48taYIvArXI7wFKFa8taYIvArXIzwFKFa8taYIvArXIzwxjG48taYIvArXI7wNoEA8VkXeuwrXI7wFKFa8VkXeuwrXIzwFKFa8taYIvArXIzwNoEA8VkXeuwrXIzwFKFa8VkXeuwrXI7wFKFa8taYIvArXIzwNoEA8taYIvArXI7wNoEA8VkXeuwrXI7wFKFa8VkXeuwrXIzwFKFa8VkXeuwrXIzwFKFa8VkXeuwrXIzwNoEA8taYIvArXIzwNoEA8taYIvArXI7wNoEA8VkXeuwrXI7wNoEA8VkXeuwrXI7wFKFa8/38AAP9//7//fwAA/3//v/9/AAD/f/+//38AAP9//7//fwAA/3//v/9/AAD/f/+//3////9//z//f////3//P/9/////f/8//3////9//z//f////3//P/9/////f/8/////f/9///////9//3///////3//f///////f/9//////////38AAP//////fwAA//////9/AAD//////38AAP9//3//f////3//f/9/////f/9//3////9//3//f////3//f/9/////f/9//3////9//3//f/7//3//f/9//v////9/////v////3////+/////f////7////9/////vwAA/3//f/8/AAD/f/9//z8AAP9//3//PwAA/3//f/8//38AAP9//7//fwAA/3//v/9/////f/8//3////9//z///////38AAP//////fwAAAAD/f/9//z8AAP9//3//P///////fwAA//////9/AAD/f////3//P/9/////f/8//3////9//z//fwAA/3//v/9/AAD/f/+//38AAP9//78=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_pee71")
+
+[node name="Stove" type="MeshInstance3D"]
+transform = Transform3D(0, 39.364864, 1.1731644e-06, 1.1731644e-06, 0, 39.364864, 39.364864, 1.1731644e-06, 0, 0, 0, 0)
+mesh = SubResource("ArrayMesh_xu8v6")
+skeleton = NodePath("")

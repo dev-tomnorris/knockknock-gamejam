@@ -6,11 +6,19 @@ signal knock_occurred()
 @onready var sanity_display = $ResourceUI/SanityDisplay/MarginContainer/SanityBar
 @onready var candy_display = $ResourceUI/CandyDisplay/MarginContainer/CandyCount
 @onready var knock_timer = $KnockTimer
-@onready var knock_label = $KnockUI/KnockLabel
+@onready var knock_label = $Peephole/KnockLabel
 @onready var pause_menu = $PauseMenu
 @onready var audio_player = AudioStreamPlayer.new()
+@onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
+@onready var front_door = $Doors/FrontDoor
+@onready var cue_label_1 = $CueUI/CuePanel/VBoxContainer/CueLabel1
+@onready var cue_label_2 = $CueUI/CuePanel/VBoxContainer/CueLabel2
+@onready var cue_label_3 = $CueUI/CuePanel/VBoxContainer/CueLabel3
+@onready var cue_panel = $CueUI/CuePanel
+var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
+var knock_timer_started: bool = false
 
 #for debugging
 @onready var knock_timer_display = $KnockUI/TimerDisplay
@@ -36,6 +44,14 @@ var is_paused: bool = false
 var _active_visitor: Node = null
 #------------------------------------------------
 func _ready():
+	# Debug cue labels
+	print("Cue Panel exists: ", cue_panel != null)
+	print("Cue Label 1 exists: ", cue_label_1 != null)
+	if cue_panel:
+		cue_panel.visible = false
+	#options menu instance
+	options_menu = option_menu_scene.instantiate()
+	add_child(options_menu)
 	#pause menu invis
 	pause_menu.visible = false
 	#audio setup
@@ -56,11 +72,21 @@ func _ready():
 	knock_label.visible = false
 	knock_timer.wait_time = 20.0
 	knock_timer.timeout.connect(_on_knock_timer_finished)
-	knock_timer.start()
-	
+	#applying settings from options
+	GlobalEvents.apply_brightness_to_lights($Lighting, GlobalEvents.brightness)
+	AudioServer.set_bus_volume_db(0, GlobalEvents.master_volume)
+	if GlobalEvents.is_fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 #Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
-	if knock_timer.time_left <= 10.0 and not knock_triggered:
+	if not knock_timer_started:
+		var current_time = GlobalTimeManager.get_current_game_time()
+		if current_time >= "6:00 PM":
+			knock_timer.start()
+			knock_timer_started = true
+	if knock_timer_started and knock_timer.time_left <= 12.0 and not knock_triggered:
 		_spawn_visitor_and_begin()
 	#for debugging
 	if game_timer_display:
@@ -68,6 +94,12 @@ func _process(_delta):
 	if knock_timer_display:
 		var knock_time_left = knock_timer.time_left
 		knock_timer_display.text = "Knock Timer: %.1f s" % knock_time_left
+		
+func is_time_at_or_after(target_time: String) -> bool:
+	var current = GlobalTimeManager.get_current_game_time()
+	var current_minutes = GlobalCues._time_to_minutes(current)
+	var target_minutes = GlobalCues._time_to_minutes(target_time)
+	return current_minutes >= target_minutes
 
 func _spawn_visitor_and_begin() -> void:
 	knock_triggered = true   # prevents re-spawning on subsequent frames
@@ -75,9 +107,13 @@ func _spawn_visitor_and_begin() -> void:
 	if doll_scenes.is_empty():
 		push_error("No doll scenes assigned in Main.gd")
 		return
-
-	var scene: PackedScene = doll_scenes[randi() % doll_scenes.size()]
+	
+	var index = randi() % doll_scenes.size()
+	var scene: PackedScene = doll_scenes[index]
 	var v = scene.instantiate()
+	
+	v.is_monster = (index == 1)
+	
 	if visitors_root:
 		visitors_root.add_child(v)
 	else:
@@ -91,7 +127,71 @@ func _spawn_visitor_and_begin() -> void:
 	_active_visitor = v
 
 func _on_visitor_reached_door(_npc) -> void:
-	trigger_knock()  # function plays SFX + shows label
+	if _active_visitor:
+		var current_time = GlobalTimeManager.get_current_game_time()
+		var period = GlobalCues.get_current_period()
+		print("=== VISITOR ARRIVED ===")
+		print("Current time: ", current_time)
+		print("Period index: ", GlobalCues.current_period_index)
+		print("Period range: ", period.get("time_start", "N/A"), " to ", period.get("time_end", "N/A"))
+		
+		_active_visitor.assigned_cues = GlobalCues.get_visitor_cues(_active_visitor.is_monster)
+		print("Got ", _active_visitor.assigned_cues.size(), " cues for visitor")
+	
+	trigger_knock()
+	
+	if _active_visitor and _active_visitor.assigned_cues:
+		clear_cues()
+		print("Applying cues NOW")
+		for cue in _active_visitor.assigned_cues:
+			apply_cue(cue)
+
+#CUE FUNCTIONS NEEDED
+func apply_cue(cue: Dictionary) -> void:
+	match cue["type"]:
+		"text":
+			display_text_cue(cue)
+		"audio":
+			play_audio_cue(cue)
+
+func display_text_cue(cue: Dictionary) -> void:
+	print("display_text_cue called with: ", cue["cueName"])
+	
+	if not cue_panel:
+		print("ERROR: cue_panel is null!")
+		return
+	
+	cue_panel.visible = true
+	print("Set cue_panel visible")
+	
+	var labels = [cue_label_1, cue_label_2, cue_label_3]
+	for i in range(labels.size()):
+		var label = labels[i]
+		if label == null:
+			print("ERROR: Label ", i, " is null!")
+			continue
+		
+		if label.text == "":
+			var message = cue["messages"][0]
+			label.text = message
+			print("Set label ", i, " to: ", message)
+			return
+	
+	print("All labels already filled!")
+
+func clear_cues():
+	cue_panel.visible = false
+	cue_label_1.text = ""
+	cue_label_2.text = ""
+	cue_label_3.text = ""
+
+func play_audio_cue(cue: Dictionary) -> void:
+	var player = AudioStreamPlayer.new()
+	add_child(player)
+	player.stream = cue["sound"]
+	player.play()
+	player.finished.connect(func(): player.queue_free())
+	print("[AUDIO CUE: ", cue["cueName"], "] Playing sound")
 
 #End Ryan Additions-----------------------
 func trigger_knock():
@@ -100,17 +200,16 @@ func trigger_knock():
 	audio_player.play()
 	emit_signal("knock_occurred")
 
-func _physics_process(_delta):
-	if knock_label.visible:
-		knock_label.rotation = randf_range(-0.05, 0.05)
-		#Ryan - Changed _on_knock_timer_finished() to tell visitor to leave.
 func _on_knock_timer_finished():
 	knock_label.visible = false
 	knock_triggered = false
+	clear_cues()
 	knock_timer.start()
-
+	
 	# tell the current visitor to leave
 	if _active_visitor and _active_visitor.is_inside_tree():
+		if not _active_visitor.is_monster:
+			GlobalEvents.decrease_sanity(25.0)
 		_active_visitor.leave_now()
 		_active_visitor = null
 	#-------------------------------------------
@@ -155,3 +254,8 @@ func _on_resume_pressed():
 func _on_quit_pressed():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
+	
+func _on_options_pressed():
+	pause_menu.visible = false
+	options_menu.pause_menu = pause_menu
+	options_menu.open_menu()
