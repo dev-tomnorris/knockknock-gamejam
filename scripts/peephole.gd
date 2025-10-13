@@ -12,7 +12,8 @@ var player_in_range: bool = false
 @export var sanity_drain_rate: float = 0.0
 @export var peephole_material: ShaderMaterial = preload("res://Shaders/peephole_vignette.tres")
 @export var overlay_parent_path: NodePath = "UI"
-
+@export var enter_prompt_text := "Press E to look through peephole"  # text shown when not looking
+@export var exit_prompt_text  := "Exit Peephole [E]"                 # text shown while looking
 
 func _ready():
 	peep_label.visible = false
@@ -20,7 +21,9 @@ func _ready():
 	if interaction_area:
 		interaction_area.body_entered.connect(_on_player_entered_area)
 		interaction_area.body_exited.connect(_on_player_exited_area)
-		
+	if peep_label:
+		peep_label.visible = false
+		peep_label.text = enter_prompt_text  # initialize prompt text
 
 
 func _process(delta):
@@ -36,40 +39,69 @@ func _input(_event):
 
 func enter_peephole():
 	is_viewing_peephole = true
-	#hide knock label
+
+	# hide knock label (if any), switch camera, disable player, show mouse
 	if knock_label:
 		knock_label.visible = false
-	# Switch camera
 	peephole_camera.current = true
-	# Disable player movement
 	player.set_physics_process(false)
 	player.set_process_input(false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 	if crosshair:
-		crosshair.visible =	false
+		crosshair.visible = false
+
 	create_vignette_effect()
+
+	# update prompt to exit text while viewing
+	_update_peep_prompt()
+
 
 func exit_peephole():
 	is_viewing_peephole = false
-	# Switch back to player camera
+
+	# restore camera, controls, and crosshair
 	peephole_camera.current = false
-	player.get_node("%Camera3D").current = true 
-	# Re-enable player
+	player.get_node("%Camera3D").current = true
 	player.set_physics_process(true)
 	player.set_process_input(true)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	crosshair.visible = true
+
+	if crosshair:
+		crosshair.visible = true
+
 	remove_vignette_effect()
+
+	# revert prompt to enter text (or hide if not in range)
+	_update_peep_prompt()
+
 
 func _on_player_entered_area(body):
 	if body.is_in_group("player"):
 		player_in_range = true
-		peep_label.visible = true
+		_update_peep_prompt()  # show "enter" text on proximity
+
 
 func _on_player_exited_area(body):
 	if body.is_in_group("player"):
 		player_in_range = false
-		peep_label.visible = false
+		_update_peep_prompt()  # hide prompt when leaving
+
+# centralizes prompt swapping / visibility
+func _update_peep_prompt():
+	if not peep_label:
+		return
+
+	if is_viewing_peephole:
+		peep_label.text = exit_prompt_text
+		peep_label.visible = true
+	else:
+		if player_in_range:
+			peep_label.text = enter_prompt_text
+			peep_label.visible = true
+		else:
+			peep_label.visible = false
+
 
 func create_vignette_effect():
 	vignette_overlay = ColorRect.new()
@@ -94,3 +126,11 @@ func remove_vignette_effect():
 	if vignette_overlay:
 		vignette_overlay.queue_free()
 		vignette_overlay = null
+
+#If player leaves the scene while peeping, re-enable the player so next run isn’t stuck.
+func _exit_tree() -> void:
+	# If the scene changes while looking through the peephole,
+	# ensure the player control is back on for the next run.
+	if is_viewing_peephole and player:
+		player.set_physics_process(true)
+		player.set_process_input(true)

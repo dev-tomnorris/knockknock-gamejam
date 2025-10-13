@@ -44,17 +44,28 @@ var knock_timer_started: bool = false
 var _active_visitor: Node = null
 #------------------------------------------------
 func _ready():
+	reset_round_state()
+
+	# --- Failsafe: make sure clock is running when gameplay scene loads ---
+	if not GlobalTimeManager.is_time_active:
+		print("[Main] Clock was not active on enter. Starting now.")
+		GlobalTimeManager.start_timer()
+	else:
+		print("[Main] Clock already active on enter.")
 	# Debug cue labels
 	print("Cue Panel exists: ", cue_panel != null)
 	print("Cue Label 1 exists: ", cue_label_1 != null)
 	if cue_panel:
 		cue_panel.visible = false
-	#options menu instance
+
+	# options menu instance
 	options_menu = option_menu_scene.instantiate()
 	add_child(options_menu)
-	#pause menu invis
+
+	# pause menu invis
 	pause_menu.visible = false
-	#audio setup
+
+	# audio setup
 	add_child(audio_player)
 	var audio_stream = load("res://audio/knock1.ogg")
 	audio_player.stream = audio_stream
@@ -82,8 +93,7 @@ func _ready():
 #Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
 	if not knock_timer_started:
-		var current_time = GlobalTimeManager.get_current_game_time()
-		if current_time >= "6:00 PM":
+		if is_time_at_or_after("6:00 PM"):
 			knock_timer.start()
 			knock_timer_started = true
 	if knock_timer_started and knock_timer.time_left <= 12.0 and not knock_triggered:
@@ -95,6 +105,32 @@ func _process(_delta):
 		var knock_time_left = knock_timer.time_left
 		knock_timer_display.text = "Knock Timer: %.1f s" % knock_time_left
 		
+#-------Ryan - func addition to reset all states
+func reset_round_state() -> void:
+	# local flags
+	knock_triggered = false
+	knock_timer_started = false
+	is_paused = false
+	GlobalEvents.is_game_paused = false
+
+	# timers/UI
+	if knock_label:
+		knock_label.visible = false
+	if knock_timer:
+		knock_timer.stop()
+		knock_timer.wait_time = 20.0
+
+	# visitors
+	_active_visitor = null
+	if visitors_root:
+		for c in visitors_root.get_children():
+			c.queue_free()
+
+	# cues UI
+	clear_cues()
+	
+
+	#---------------------End reset state
 func is_time_at_or_after(target_time: String) -> bool:
 	var current = GlobalTimeManager.get_current_game_time()
 	var current_minutes = GlobalCues._time_to_minutes(current)
@@ -250,11 +286,21 @@ func _on_candy_changed(new_count):
 
 func _on_resume_pressed():
 	toggle_pause()
-	
+
 func _on_quit_pressed():
+	# clear local + global pause
+	is_paused = false
+	GlobalEvents.is_game_paused = false
 	get_tree().paused = false
+
+	# reset clock/cues for next run
+	if GlobalTimeManager.has_method("reset"):
+		GlobalTimeManager.reset()
+	if GlobalCues.has_method("reset"):
+		GlobalCues.reset()
+
 	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
-	
+
 func _on_options_pressed():
 	pause_menu.visible = false
 	options_menu.pause_menu = pause_menu

@@ -66,19 +66,42 @@ var cue_periods: Array[Dictionary] = [
 
 var current_period_index: int = -1
 
+#func _ready():
+	#print("GlobalCues: Connecting to clock_updated signal")
+	#
+	#cue_periods.sort_custom(_sort_by_time)
+	#
+	#if GlobalTimeManager:
+		#GlobalTimeManager.clock_updated.connect(_on_time_updated)
+		#print("GlobalCues: Connected! Forcing initial update...")
+		#_on_time_updated()  # Force it to run immediately
+	#else:
+		#print("GlobalCues: ERROR - GlobalTimeManager not found!")
+	#cue_periods.sort_custom(_sort_by_time)
+	
+	#** we were calling sort_custom twice and unconditionally connecting to the signal.
+	#** If this Autoload ever reloads, we can end up with duplicate callbacks.
+#Ryan - New Ready Function - 
 func _ready():
 	print("GlobalCues: Connecting to clock_updated signal")
-	
-	cue_periods.sort_custom(_sort_by_time)
-	
+	cue_periods.sort_custom(_sort_by_time)  # sort once
+
 	if GlobalTimeManager:
-		GlobalTimeManager.clock_updated.connect(_on_time_updated)
+		# Avoid duplicate connections across reloads
+		if not GlobalTimeManager.clock_updated.is_connected(_on_time_updated):
+			GlobalTimeManager.clock_updated.connect(_on_time_updated)
 		print("GlobalCues: Connected! Forcing initial update...")
-		_on_time_updated()  # Force it to run immediately
+		_on_time_updated()  # run once to set current_period_index
 	else:
 		print("GlobalCues: ERROR - GlobalTimeManager not found!")
-	cue_periods.sort_custom(_sort_by_time)
+		
+func reset() -> void:
+	current_period_index = -1
+	# Force recompute on next tick if time manager is running
+	if GlobalTimeManager and GlobalTimeManager.is_time_active:
+		_on_time_updated()
 
+#-------------End Ryan Change
 func _sort_by_time(a: Dictionary, b: Dictionary) -> bool:
 	return _time_to_minutes(a["time_start"]) < _time_to_minutes(b["time_start"])
 

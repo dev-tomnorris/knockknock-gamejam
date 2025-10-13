@@ -84,19 +84,28 @@ func _ready():
 func _process(delta):
 	if GlobalEvents.is_game_paused:
 		return
+
 	match current_state:
 		PhoneState.RINGING:
 			_handle_ringing(delta)
+			# Show prompt only while ringing and player is nearby
 			if interaction_prompt:
 				interaction_prompt.visible = player_in_range
+				if player_in_range:
+					interaction_prompt.text = "Press E to answer phone"
 		PhoneState.ANSWERED:
 			_handle_answered_state()
 			_handle_message_display(delta)
+			# Hide prompt while the player is reading/listening
+			if interaction_prompt:
+				interaction_prompt.visible = false
 		PhoneState.IDLE:
+			# Hide prompt when phone is idle or call has ended
 			if interaction_prompt:
 				interaction_prompt.visible = false
 			if message_display:
 				message_display.visible = false
+
 
 func _handle_message_display(delta):
 	match message_state:
