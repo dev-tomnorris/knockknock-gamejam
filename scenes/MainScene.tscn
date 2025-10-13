@@ -1,4 +1,4 @@
-[gd_scene load_steps=70 format=3 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=77 format=3 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -9,12 +9,18 @@
 [ext_resource type="PackedScene" uid="uid://d0r2n1yutvtjq" path="res://models/BuildingParts/Walls/Wall/wall_2_1.glb" id="5_3hf6u"]
 [ext_resource type="PackedScene" uid="uid://bjatu4olhukm1" path="res://models/BuildingParts/Walls/Arc Walls/arc_2_wall_2_1.glb" id="6_4mcbk"]
 [ext_resource type="Script" uid="uid://donjmw4ia6omy" path="res://scripts/door.gd" id="8_a7pbh"]
+[ext_resource type="PackedScene" uid="uid://bbxxdlfip04y6" path="res://models/Furniture/PC Monitor/pc_monitor_mp_1.glb" id="8_l3o4o"]
 [ext_resource type="PackedScene" uid="uid://cddevirk8uc11" path="res://models/Furniture/Bed/bed_3_a_3_made.glb" id="8_mctxq"]
+[ext_resource type="Script" uid="uid://bmf1wxkon7d21" path="res://scripts/MonitorClock.gd" id="9_kwqb8"]
 [ext_resource type="PackedScene" uid="uid://dc1vjad353tq4" path="res://models/Furniture/End Table/bedside_table_1_3.glb" id="9_nm5af"]
 [ext_resource type="PackedScene" uid="uid://e8028x5nirxn" path="res://models/Furniture/Table/table_large_2_2.glb" id="10_x0cd2"]
+[ext_resource type="PackedScene" uid="uid://b4vcvtkovr0vy" path="res://models/Electronics/pc_keyboard_mp_1.glb" id="10_y15d6"]
 [ext_resource type="PackedScene" uid="uid://er4gb8gyw126" path="res://models/Furniture/Table/tv_table_1_2.glb" id="11_8s4c3"]
+[ext_resource type="PackedScene" uid="uid://4jta7yn1fvy8" path="res://models/Electronics/pc_mouse_mp_1.glb" id="11_u55b3"]
 [ext_resource type="PackedScene" uid="uid://bwnpvs3yld4ua" path="res://models/Furniture/Sofa/sofa_1_3.glb" id="12_3slyh"]
+[ext_resource type="PackedScene" uid="uid://iuil73ujppjl" path="res://models/Electronics/pc_mp_1.glb" id="12_wsqty"]
 [ext_resource type="PackedScene" uid="uid://jyncanbkjjnq" path="res://player/player.tscn" id="13_kp0ql"]
+[ext_resource type="FontFile" uid="uid://djhfbswilf42a" path="res://fonts/digital-7.ttf" id="13_kwqb8"]
 [ext_resource type="Script" uid="uid://bo861h1j1nff" path="res://scripts/peephole.gd" id="15_0cxu4"]
 [ext_resource type="PackedScene" uid="uid://bhoam0eak7kp3" path="res://models/Lighting/ceiling_lamp_mp_1_on.glb" id="16_xnxdc"]
 [ext_resource type="PackedScene" uid="uid://dwk0kfoinyocl" path="res://models/Furniture/TV/tv_mp_1.glb" id="17_25dfr"]
@@ -85,6 +91,9 @@ size = Vector3(3.7875977, 2.9649658, 0.17417908)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2so2y"]
 size = Vector3(36.106262, 0.20166016, 16.047607)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7yh6i"]
+size = Vector3(1.7849121, 1.4796143, 0.9926758)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_a7pbh"]
 radius = 1.2147359
@@ -569,6 +578,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 14)
 
 [node name="Ceiling23" parent="HouseParts" instance=ExtResource("3_a814b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 14)
+
+[node name="table_large_2_22" parent="HouseParts" instance=ExtResource("10_x0cd2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.445574, 0.035651743, 1.7168367)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HouseParts/table_large_2_22"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseParts/table_large_2_22/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018920898, 0.23980713, 0.0036621094)
+shape = SubResource("BoxShape3D_7yh6i")
+
+[node name="pc_mp_12" parent="HouseParts" instance=ExtResource("12_wsqty")]
+transform = Transform3D(-0.037219256, 0, 0.9993071, 0, 1, 0, -0.9993071, 0, -0.037219256, -11.503338, 0.020931125, 2.2902875)
 
 [node name="Doors" type="Node3D" parent="."]
 
@@ -1079,6 +1100,7 @@ size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("21_2phbr")
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 3
+
 [node name="OutsideEnvironment" type="Node3D" parent="."]
 
 [node name="Ground" type="MeshInstance3D" parent="OutsideEnvironment"]
@@ -1101,6 +1123,19 @@ skeleton = NodePath("../..")
 transform = Transform3D(9.75, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -1)
 mesh = SubResource("PlaneMesh_fto0a")
 
+[node name="MonitorClock" parent="." instance=ExtResource("8_l3o4o")]
+transform = Transform3D(-0.36650118, 0, 0.9304176, 0, 1, 0, -0.9304176, 0, -0.36650118, -11.571549, 1.015266, 2.2922282)
+script = ExtResource("9_kwqb8")
+screen_mesh_path = NodePath("pc_monitor_mp_1/pc_monitor_mp_1_screen")
+digital_font = ExtResource("13_kwqb8")
+font_size = 175
+
+[node name="pc_keyboard_mp_12" parent="." instance=ExtResource("10_y15d6")]
+transform = Transform3D(-0.16967638, 0, 0.98549986, 0, 1, 0, -0.98549986, 0, -0.16967638, -11.2755995, 1.0242143, 1.7641113)
+
+[node name="pc_mouse_mp_12" parent="." instance=ExtResource("11_u55b3")]
+transform = Transform3D(0.3062104, 0, 0.95196384, 0, 1, 0, -0.95196384, 0, 0.3062104, -11.277444, 1.015266, 1.2498977)
+
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/OptionsButton" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/QuitButton" to="." method="_on_quit_pressed"]
@@ -1109,3 +1144,4 @@ mesh = SubResource("PlaneMesh_fto0a")
 [editable path="Doors/BathroomDoor"]
 [editable path="Furniture/Television"]
 [editable path="Player"]
+[editable path="MonitorClock"]
