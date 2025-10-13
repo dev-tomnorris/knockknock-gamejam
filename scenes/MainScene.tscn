@@ -1291,19 +1291,22 @@ theme_override_font_sizes/font_size = 64
 
 [node name="CandyDisplay" type="Control" parent="ResourceUI"]
 layout_mode = 3
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -40.0
 offset_top = -40.0
-offset_right = 40.0
+grow_horizontal = 0
 grow_vertical = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="ResourceUI/CandyDisplay"]
 layout_mode = 0
-offset_left = 4.0
-offset_top = -92.255
-offset_right = 684.0
-offset_bottom = 307.745
+offset_left = -179.0
+offset_top = -204.0
+offset_right = 501.0
+offset_bottom = 196.0
 scale = Vector2(0.3, 0.3)
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
@@ -1319,10 +1322,10 @@ horizontal_alignment = 1
 
 [node name="CandyIcon" type="TextureRect" parent="ResourceUI/CandyDisplay"]
 layout_mode = 0
-offset_left = 33.0
-offset_top = -132.0
-offset_right = 673.0
-offset_bottom = 228.0
+offset_left = -148.0
+offset_top = -244.0
+offset_right = 492.0
+offset_bottom = 116.0
 rotation = 0.36651915
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("22_mkg2b")
