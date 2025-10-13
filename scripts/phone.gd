@@ -50,6 +50,7 @@ var message_pause_timer: float = 0.0
 # 3D Node references
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 @onready var interaction_area: Area3D = $IneractionArea
+@onready var call_indicator: Sprite3D = $CallIndicator
 
 var calls_received: Array[bool] = []
 var is_first_call: bool = true
@@ -60,7 +61,8 @@ func _ready():
 	original_rotation = rotation
 	current_state = PhoneState.IDLE
 	
-	print("Phone initialized")
+	if call_indicator:
+		call_indicator.visible = false
 	
 	# Initialize call tracking
 	calls_received.resize(PhoneCalls.get_all_calls().size())
@@ -218,6 +220,8 @@ func start_phone_call(call_data: Dictionary):
 	ring_timer = 0.0
 	shake_time = 0.0
 	
+	if call_indicator:
+		call_indicator.visible = true
 	current_call_skippable = call_data.get("skippable", true)
 	
 	if audio_player:
@@ -230,6 +234,8 @@ func answer_phone():
 	
 	print("Phone answered!")
 	
+	if call_indicator:
+		call_indicator.visible = false
 	current_state = PhoneState.ANSWERED
 	position = original_position
 	rotation = original_rotation
@@ -272,6 +278,9 @@ func end_call():
 	current_messages.clear()
 	current_message_index = 0
 	message_state = MessageState.TYPING
+	
+	if call_indicator:
+		call_indicator.visible = false
 	
 	if audio_player:
 		audio_player.stop()

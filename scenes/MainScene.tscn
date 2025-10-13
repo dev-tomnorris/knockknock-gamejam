@@ -1086,7 +1086,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.114831, 0, 9.314507)
 
 [node name="Peephole" type="Node3D" parent="."]
 script = ExtResource("15_0cxu4")
-sanity_drain_rate = 5.0
+sanity_drain_rate = 15.0
 
 [node name="PeepholeCamera" type="Camera3D" parent="Peephole"]
 transform = Transform3D(1, 0, 0, 0, 0.81065524, 0.5855237, 0, -0.5855237, 0.81065524, -6.0059223, 1.5929824, -0.2486999)
@@ -1127,6 +1127,16 @@ text = "Press \"E\" to look through peephole"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Peephole/InteractionArea"]
 transform = Transform3D(1.66, 0, 0, 0, 1.66, 0, 0, 0, 1.66, -6.0014477, 1.4252377, 0.07411337)
 shape = SubResource("SphereShape3D_0cxu4")
+
+[node name="KnockLabel" type="Label3D" parent="Peephole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.009663, 1.359437, -0.10503912)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.6862745, 0.08235294, 0, 1)
+text = "KNOCK KNOCK"
+font = ExtResource("21_2phbr")
+font_size = 48
+uppercase = true
 
 [node name="Lighting" type="Node3D" parent="."]
 
@@ -1331,25 +1341,6 @@ theme_override_font_sizes/font_size = 32
 wait_time = 20.0
 
 [node name="KnockUI" type="CanvasLayer" parent="."]
-
-[node name="KnockLabel" type="Label" parent="KnockUI"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -186.0
-offset_top = -27.5
-offset_right = 186.0
-offset_bottom = 27.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.6862745, 0.08235294, 0, 1)
-theme_override_colors/font_shadow_color = Color(0.2509804, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 48
-text = "KNOCK KNOCK"
 
 [node name="TimerDisplay" type="Label" parent="KnockUI"]
 offset_right = 40.0
