@@ -84,19 +84,28 @@ func _ready():
 func _process(delta):
 	if GlobalEvents.is_game_paused:
 		return
+
 	match current_state:
 		PhoneState.RINGING:
 			_handle_ringing(delta)
+			# Show prompt only while ringing and player is nearby
 			if interaction_prompt:
 				interaction_prompt.visible = player_in_range
+				if player_in_range:
+					interaction_prompt.text = "Press E to answer phone"
 		PhoneState.ANSWERED:
 			_handle_answered_state()
 			_handle_message_display(delta)
+			# Hide prompt while the player is reading/listening
+			if interaction_prompt:
+				interaction_prompt.visible = false
 		PhoneState.IDLE:
+			# Hide prompt when phone is idle or call has ended
 			if interaction_prompt:
 				interaction_prompt.visible = false
 			if message_display:
 				message_display.visible = false
+
 
 func _handle_message_display(delta):
 	match message_state:
@@ -216,7 +225,9 @@ func start_phone_call(call_data: Dictionary):
 	
 	current_state = PhoneState.RINGING
 	current_caller_name = call_data.caller
-	current_messages = call_data.messages
+	# duplicate so clearing local state doesn't mutate PhoneCalls.phone_calls
+	current_messages = call_data.messages.duplicate(true)
+
 	ring_timer = 0.0
 	shake_time = 0.0
 	
@@ -249,22 +260,35 @@ func answer_phone():
 	start_message_sequence()
 
 func start_message_sequence():
-	if message_display and call_text and current_messages.size() > 0:
-		current_message_index = 0
-		target_text = current_messages[0]
-		displayed_text = ""
-		char_index = 0
-		message_state = MessageState.TYPING
-		typewriter_timer = 0.0
-		
-		call_text.text = current_caller_name + "\n\n"
-		message_display.visible = true
-		
-		if hangup_text:
-			if current_call_skippable:
-				hangup_text.text = "Press E to continue"
-			else:
-				hangup_text.text = ""
+	# Validate UI references
+	if not (message_display and call_text):
+		push_warning("Phone: UI refs missing; cannot show call text.")
+		return
+	
+	# Validate message data
+	if current_messages.is_empty():
+		push_warning("Phone: current_messages is empty; was the source array mutated in a prior run?")
+		return
+
+	# Initialize typewriter/message system
+	current_message_index = 0
+	target_text = current_messages[0]
+	displayed_text = ""
+	char_index = 0
+	message_state = MessageState.TYPING
+	typewriter_timer = 0.0
+
+	# Update UI
+	call_text.text = current_caller_name + "\n\n"
+	message_display.visible = true
+
+	# Setup hangup/continue prompt
+	if hangup_text:
+		if current_call_skippable:
+			hangup_text.text = "Press E to continue"
+		else:
+			hangup_text.text = ""
+
 
 func end_call():
 	print("Phone call ended")

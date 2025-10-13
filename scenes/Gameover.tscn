@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="3_h7o8u"]
 [ext_resource type="AudioStream" uid="uid://c8lt7yk7f3k5a" path="res://audio/knock1.ogg" id="3_uptpo"]
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" node_paths=PackedStringArray("main_menu_buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +15,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_0mhjh")
+main_menu_buttons = NodePath("ButtersContainer/MenuContainer")
 
 [node name="Timer" type="Timer" parent="."]
 script = ExtResource("2_uptpo")

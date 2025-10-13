@@ -1,4 +1,4 @@
-[gd_scene load_steps=116 format=4 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=122 format=4 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -42,6 +42,7 @@
 [ext_resource type="Material" uid="uid://dfjjn3rvva7tw" path="res://models/OutsideEnvironment/grass_material_3d.tres" id="26_jcw2p"]
 [ext_resource type="Texture2D" uid="uid://bqkwhk1ig42yg" path="res://Textures/Furniture Textures/Ceiling_Fan.png" id="26_pwxld"]
 [ext_resource type="PackedScene" uid="uid://cet0muqyv4f5x" path="res://models/Furniture/Ceiling Fan/ceiling_fan_blades.tscn" id="27_cw1g3"]
+[ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
 [ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="27_qavw1"]
 [ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="28_i7ifx"]
 [ext_resource type="PackedScene" uid="uid://ce3de7jtt7iuc" path="res://models/Furniture/FloorFans/fan.tscn" id="28_xuwja"]
@@ -55,6 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://bw1fwdem8gklk" path="res://models/Furniture/Food/box_pizza.tscn" id="36_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://dm2yb7lnhf3hx" path="res://models/Furniture/Paintings/painting_01.tscn" id="37_7tuqu"]
 [ext_resource type="Texture2D" uid="uid://c1nxjc7oj5j8k" path="res://Textures/Furniture Textures/Gadgets.png" id="38_e65ta"]
+[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://dgbapv6njr7vt" path="res://models/Furniture/Paintings/painting_02.tscn" id="56_fupde"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
@@ -419,6 +421,17 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_25dw2")
+
+[sub_resource type="BoxMesh" id="BoxMesh_fupde"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ell2e"]
+albedo_color = Color(0.66245234, 0.66245234, 0.6624523, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ep2w0"]
+material = SubResource("StandardMaterial3D_ell2e")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ep2w0"]
+size = Vector3(2.0719604, 2.3164063, 3.328064)
 
 [sub_resource type="Sky" id="Sky_7wwop"]
 
@@ -1020,6 +1033,7 @@ skeleton = NodePath("")
 transform = Transform3D(56.35594, -56.35595, -9.500902e-06, 2.3752254e-06, -9.500902e-06, 79.69934, -56.35594, -56.355938, 0, -5.8703423, 2.6401687, 2.1319149)
 mesh = SubResource("ArrayMesh_q5chl")
 skeleton = NodePath("")
+script = ExtResource("27_ell2e")
 
 [node name="Ceiling_Fan_Blades" parent="Furniture/Ceiling_Fan" instance=ExtResource("27_cw1g3")]
 transform = Transform3D(0.86464804, 0.50237787, 1.2293199e-08, -0.50237787, 0.8646481, -1.389457e-07, -8.565662e-08, 1.8147897e-08, 0.9999998, 0.0001398772, -1.50464475e-05, -0.0008688774)
@@ -1080,6 +1094,27 @@ light_energy = 1.464
 light_size = 0.022
 shadow_enabled = true
 shadow_blur = 10.0
+
+[node name="FanSwitch" type="Node3D" parent="Furniture" groups=["interactable"]]
+script = ExtResource("40_ep2w0")
+fan = NodePath("../Ceiling_Fan")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/FanSwitch"]
+transform = Transform3D(0.15, 0, 0, 0, 0.29226393, 0, 0, 0, 0.065012224, -4.2075443, 1.1207936, 0.075202465)
+mesh = SubResource("BoxMesh_fupde")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/FanSwitch/MeshInstance3D"]
+transform = Transform3D(0.52027094, 0, 0, 0, 0.41696405, 0, 0, 0, 0.34063965, 0, 0.034402847, 0.64862347)
+mesh = SubResource("BoxMesh_ep2w0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/FanSwitch/MeshInstance3D/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/FanSwitch/MeshInstance3D/MeshInstance3D/StaticBody3D"]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999981, 0, 0, 0, 0.99999887, -0.069374084, -0.07031155, -0.6358328)
+shape = SubResource("BoxShape3D_ep2w0")
+
+[node name="Painting_07" parent="Furniture" instance=ExtResource("56_fupde")]
+transform = Transform3D(-46.16241, 4.0356463e-06, 4.810865e-13, 0, -5.5029877e-06, 46.162407, 4.0356463e-06, 46.162407, 5.5029877e-06, -2.579904, 1.7405008, 11.899617)
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("13_kp0ql")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.114831, 0, 9.314507)
@@ -1519,9 +1554,6 @@ transform = Transform3D(-0.16967638, 0, 0.98549986, 0, 1, 0, -0.98549986, 0, -0.
 
 [node name="pc_mouse_mp_12" parent="." instance=ExtResource("11_u55b3")]
 transform = Transform3D(0.3062104, 0, 0.95196384, 0, 1, 0, -0.95196384, 0, 0.3062104, -11.277444, 1.015266, 1.2498977)
-
-[node name="Painting_06" parent="." instance=ExtResource("56_fupde")]
-transform = Transform3D(-46.16241, 4.0356463e-06, 4.810865e-13, 0, -5.5029877e-06, 46.162407, 4.0356463e-06, 46.162407, 5.5029877e-06, -2.579904, 1.7405008, 11.899617)
 
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/OptionsButton" to="." method="_on_options_pressed"]
