@@ -128,9 +128,8 @@ func reset_round_state() -> void:
 
 	# cues UI
 	clear_cues()
-	
-
 	#---------------------End reset state
+
 func is_time_at_or_after(target_time: String) -> bool:
 	var current = GlobalTimeManager.get_current_game_time()
 	var current_minutes = GlobalCues._time_to_minutes(current)
