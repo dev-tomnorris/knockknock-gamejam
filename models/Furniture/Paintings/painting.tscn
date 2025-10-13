@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=4 uid="uid://xbn3otib3ckc"]
+
+[ext_resource type="Texture2D" uid="uid://cucx6fy816eie" path="res://Textures/Furniture Textures/Paintings.jpg" id="1_qeyrc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyuqw"]
+resource_name = "Paintings"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_qeyrc")
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_04kox"]
+_surfaces = [{
+"aabb": AABB(-0.01, 0.00014588093, -0.010270711, 0.02, 0.0012786784, 0.020616107),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAQAAAAQABAAAAAMABQACAAEAAwACAAUABAAGAAEAAQAGAAUAAwAHAAQABgAEAAcABQAHAAMABwAFAAYA"),
+"name": "Paintings",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("CtcjvEi4ujq8fyk8CtcjvJ33GDm8fyk8CtcjvJ33GDl8Rii8CtcjvEi4ujp8Rii8CtcjPEi4ujq8fyk8CtcjPJ33GDl8Rii8CtcjPJ33GDm8fyk8CtcjPEi4ujp8Rii8")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wsqty"]
+resource_name = "Painting"
+_surfaces = [{
+"aabb": AABB(-0.01, 0.00014588093, -0.010270711, 0.02, 0.0012786784, 0.020616107),
+"attribute_data": PackedByteArray("lmcAPjCohj0hDvw9MKiGPSMO/D3w6s09lmcAPvDqzT04UQQ+SKiGPWdGvj1IqIY9Z0a+PQDrzT04UQQ+AOvNPSEO/D1IqIY9lmcAPkiohj2WZwA+AOvNPR8O/D0A6809YHCSPIAM/jv8UbE+gAz+O/xRsT4UIaU+YHCSPBQhpT44UQQ+EJyUPThRBD6YMJA9aUa+PZgwkD1pRr49EJyUPWlGvj0QnJQ9aUa+PZgwkD04UQQ+mDCQPThRBD4QnJQ9"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_kyuqw"),
+"name": "Paintings",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("CtcjvEi4ujq8fyk8CtcjvJ33GDm8fyk8CtcjvJ33GDl8Rii8CtcjvEi4ujp8Rii8CtcjPEi4ujq8fyk8CtcjvEi4ujq8fyk8CtcjvEi4ujp8Rii8CtcjPEi4ujp8Rii8CtcjPJ33GDm8fyk8CtcjPEi4ujq8fyk8CtcjPEi4ujp8Rii8CtcjPJ33GDl8Rii8CtcjvJ33GDm8fyk8CtcjPJ33GDm8fyk8CtcjPJ33GDl8Rii8CtcjvJ33GDl8Rii8CtcjPJ33GDl8Rii8CtcjPEi4ujp8Rii8CtcjvEi4ujp8Rii8CtcjvJ33GDl8Rii8CtcjvJ33GDm8fyk8CtcjvEi4ujq8fyk8CtcjPEi4ujq8fyk8CtcjPJ33GDm8fyk8AAD/f/9/AAAAAP9//38AAAAA/3//fwAAAAD/f/9/AAD/f///////P/9///////8//3///////z//f///////P////3//f///////f/9///////9//3///////3//f////38AAP///7//fwAA////v/9/AAD///+//38AAP///7//////////P/////////8//////////z//////////P/9//3////+//3//f////7//f/9/////v/9//3////+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_04kox")
+
+[node name="Painting" type="MeshInstance3D"]
+transform = Transform3D(-2.0178231e-06, -46.162407, -5.5029877e-06, 0, -5.5029877e-06, 46.162407, -46.16241, 2.017823e-06, 2.4054326e-13, 0, 0, 0)
+mesh = SubResource("ArrayMesh_wsqty")
+skeleton = NodePath("")

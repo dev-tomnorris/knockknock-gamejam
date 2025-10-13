@@ -1,21 +1,12 @@
 extends Node3D
 
-@onready var win_area: Area3D = $win/WinArea
-@onready var death_area: Area3D = $death/DeathArea
+
 
 var player_in_win_area: bool = false
 var player_in_death_area: bool = false
 
 func _ready():
-	# Connect signals for WinArea
-	if win_area:
-		win_area.body_entered.connect(_on_win_area_entered)
-		win_area.body_exited.connect(_on_win_area_exited)
-	
-	# Connect signals for DeathArea
-	if death_area:
-		death_area.body_entered.connect(_on_death_area_entered)
-		death_area.body_exited.connect(_on_death_area_exited)
+	pass
 
 func _input(_event):
 	if Input.is_action_just_pressed("interact"):
