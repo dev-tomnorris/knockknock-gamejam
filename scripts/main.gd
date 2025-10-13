@@ -18,6 +18,7 @@ signal knock_occurred()
 var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
+var knock_timer_started: bool = false
 
 #for debugging
 @onready var knock_timer_display = $KnockUI/TimerDisplay
@@ -71,7 +72,6 @@ func _ready():
 	knock_label.visible = false
 	knock_timer.wait_time = 20.0
 	knock_timer.timeout.connect(_on_knock_timer_finished)
-	knock_timer.start()
 	#applying settings from options
 	GlobalEvents.apply_brightness_to_lights($Lighting, GlobalEvents.brightness)
 	AudioServer.set_bus_volume_db(0, GlobalEvents.master_volume)
@@ -81,7 +81,12 @@ func _ready():
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 #Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
-	if knock_timer.time_left <= 10.0 and not knock_triggered:
+	if not knock_timer_started:
+		var current_time = GlobalTimeManager.get_current_game_time()
+		if current_time >= "6:00 PM":
+			knock_timer.start()
+			knock_timer_started = true
+	if knock_timer_started and knock_timer.time_left <= 12.0 and not knock_triggered:
 		_spawn_visitor_and_begin()
 	#for debugging
 	if game_timer_display:
@@ -89,6 +94,12 @@ func _process(_delta):
 	if knock_timer_display:
 		var knock_time_left = knock_timer.time_left
 		knock_timer_display.text = "Knock Timer: %.1f s" % knock_time_left
+		
+func is_time_at_or_after(target_time: String) -> bool:
+	var current = GlobalTimeManager.get_current_game_time()
+	var current_minutes = GlobalCues._time_to_minutes(current)
+	var target_minutes = GlobalCues._time_to_minutes(target_time)
+	return current_minutes >= target_minutes
 
 func _spawn_visitor_and_begin() -> void:
 	knock_triggered = true   # prevents re-spawning on subsequent frames
