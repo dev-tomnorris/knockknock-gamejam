@@ -213,7 +213,7 @@ func start_phone_call(call_data: Dictionary):
 		return
 	
 	print("Phone call incoming from: ", call_data.caller)
-	
+	GlobalEvents.phone_call_active = true
 	current_state = PhoneState.RINGING
 	current_caller_name = call_data.caller
 	# duplicate so clearing local state doesn't mutate PhoneCalls.phone_calls
@@ -278,7 +278,7 @@ func start_message_sequence():
 
 func end_call():
 	print("Phone call ended")
-	
+	GlobalEvents.phone_call_active = false
 	current_state = PhoneState.IDLE
 	position = original_position
 	rotation = original_rotation

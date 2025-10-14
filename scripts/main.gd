@@ -288,7 +288,9 @@ func toggle_pause():
 			# Still in peephole, keep mouse visible
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		
-		GlobalTimeManager.unpause()
+		if not GlobalEvents.phone_call_active:
+			GlobalTimeManager.unpause()
+		
 		knock_timer.paused = false
 		
 func _on_sanity_changed(new_sanity):

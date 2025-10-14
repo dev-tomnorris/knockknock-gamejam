@@ -8,8 +8,17 @@ extends Node3D
 var player_in_range: bool = false
 var knock_has_occurred: bool = false
 var main_scene: Node3D
+var is_shaking: bool = false
+var shake_time: float = 0.0
+var shake_duration: float = 1.0
+var shake_intensity: float = 0.02
+var shake_frequency: float = 30.0
+var original_door_position: Vector3
+var original_door_rotation: Vector3
 
 func _ready():
+	original_door_position = door.position
+	original_door_rotation = door.rotation
 	if interaction_area:
 		interaction_area.body_entered.connect(_on_player_entered_area)
 		interaction_area.body_exited.connect(_on_player_exited_area)
@@ -21,6 +30,22 @@ func _ready():
 	_hide_prompts()
 	
 func _process(_delta):
+	if is_shaking:
+		shake_time += _delta
+		
+		var shake_x = sin(shake_time * shake_frequency) * shake_intensity
+		var shake_y = cos(shake_time * shake_frequency * 1.2) * shake_intensity * 0.5
+		var shake_rot = sin(shake_time * shake_frequency * 2.0) * shake_intensity * 0.5
+		
+		door.position = original_door_position + Vector3(shake_x, shake_y, 0)
+		door.rotation = original_door_rotation + Vector3(0, shake_rot, 0)
+		
+		if shake_time >= shake_duration:
+			is_shaking = false
+			shake_time = 0.0
+			door.position = original_door_position
+			door.rotation = original_door_rotation
+		
 	if player_in_range and main_scene._active_visitor:
 		_show_prompts()
 	else:
@@ -35,6 +60,8 @@ func _input(_event):
 			
 func _on_knock_occurred():
 	knock_has_occurred = true
+	is_shaking = true
+	shake_time = 0.0
 	
 func crack_door():
 	knock_has_occurred = false

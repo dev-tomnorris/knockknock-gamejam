@@ -13,6 +13,8 @@ var mouse_sensitivity: float = 1.0
 var master_volume: float = 0.0
 var brightness: float = 1.0
 var is_fullscreen: bool = true
+#phone global bool to help fix pause issue
+var phone_call_active: bool = false
 
 #LIGHTING
 func get_all_lights(node: Node) -> Array:
