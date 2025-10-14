@@ -5,9 +5,9 @@ signal game_closed
 @onready var player: CharacterBody2D = $Player
 @onready var obstacle_spawner: Timer = $ObstacleSpawner
 @onready var candycorn_spawner: Timer = $CandyCornSpawner
-@onready var score_label: Label = $UI/ScoreLabel
 @onready var candy_counter: Label = $UI/CandyCounter
 @onready var close_button: Button = $UI/CloseButton
+@onready var close_label: Label = $UI/CloseLabel
 @export var obstacle_scene: PackedScene = preload("res://scenes/Obstacle.tscn")
 @export var candycorn_scene: PackedScene = preload("res://scenes/CandyCorn.tscn")
 
@@ -19,7 +19,7 @@ var candycorns_per_candy = 3
 var recent_obstacle_positions: Array = []
 
 func _ready():
-	player.position = Vector2(200, 300)
+	player.position = Vector2(300, 300)
 	obstacle_spawner.timeout.connect(_spawn_obstacle)
 	candycorn_spawner.timeout.connect(_spawn_candycorn)
 	close_button.pressed.connect(_on_close_pressed)
@@ -86,8 +86,8 @@ func _on_candycorn_collected():
 		print("Earned 1 candy!")
 
 func update_ui():
-	score_label.text = "Score: " + str(score)
-	candy_counter.text = "Candy Corns: " + str(candycorns_collected) + "/" + str(candycorns_per_candy)
+	candy_counter.text = "3 Candy for 1 real Candy: " + str(candycorns_collected) + "/" + str(candycorns_per_candy)
+	close_label.text = "Press 'E' again to exit"
 
 func game_over():
 	print("Game Over! Score: ", score)
