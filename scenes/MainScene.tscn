@@ -974,6 +974,7 @@ shape = SubResource("BoxShape3D_4ikpr")
 [node name="Television" parent="Furniture" groups=["interactable"] instance=ExtResource("1_yvb8b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4655151, 0.74572754, 0.20080566)
 script = ExtResource("16_ep2w0")
+screen_mesh_path = NodePath("tv_mp_1_1")
 
 [node name="tv_mp_1_1" parent="Furniture/Television" index="0" groups=["interactable"]]
 
@@ -1148,9 +1149,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -134.5
-offset_top = -40.0
-offset_right = 134.5
+offset_left = -210.5
+offset_top = -58.0
+offset_right = 210.5
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 
