@@ -32,10 +32,12 @@ func _on_start_pressed() -> void:
 	# Resets here for fresh run after "Game over"
 	GlobalEvents.reset_sanity()
 	GlobalEvents.reset_candy_count()
-
+	GlobalEvents.reset_flashlight()
+	get_tree().call_group("flashlight_revealables", "_force_hidden")
 	# Clear any lingering pause flags
 	GlobalEvents.is_game_paused = false
 	get_tree().paused = false
+	get_tree().call_group("creepy_lady", "_reset_and_free")
 
 	# IMPORTANT: start the clock for the new run
 	GlobalTimeManager.start_timer()

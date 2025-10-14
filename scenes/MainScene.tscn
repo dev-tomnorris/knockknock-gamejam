@@ -1,4 +1,4 @@
-[gd_scene load_steps=122 format=4 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=140 format=4 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -42,7 +42,7 @@
 [ext_resource type="Material" uid="uid://dfjjn3rvva7tw" path="res://models/OutsideEnvironment/grass_material_3d.tres" id="26_jcw2p"]
 [ext_resource type="Texture2D" uid="uid://bqkwhk1ig42yg" path="res://Textures/Furniture Textures/Ceiling_Fan.png" id="26_pwxld"]
 [ext_resource type="PackedScene" uid="uid://cet0muqyv4f5x" path="res://models/Furniture/Ceiling Fan/ceiling_fan_blades.tscn" id="27_cw1g3"]
-[ext_resource type="Script" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
+[ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
 [ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="27_qavw1"]
 [ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="28_i7ifx"]
 [ext_resource type="PackedScene" uid="uid://ce3de7jtt7iuc" path="res://models/Furniture/FloorFans/fan.tscn" id="28_xuwja"]
@@ -56,8 +56,23 @@
 [ext_resource type="PackedScene" uid="uid://bw1fwdem8gklk" path="res://models/Furniture/Food/box_pizza.tscn" id="36_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://dm2yb7lnhf3hx" path="res://models/Furniture/Paintings/painting_01.tscn" id="37_7tuqu"]
 [ext_resource type="Texture2D" uid="uid://c1nxjc7oj5j8k" path="res://Textures/Furniture Textures/Gadgets.png" id="38_e65ta"]
-[ext_resource type="Script" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
+[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://dgbapv6njr7vt" path="res://models/Furniture/Paintings/painting_02.tscn" id="56_fupde"]
+[ext_resource type="PackedScene" uid="uid://8fjgt0q2w867" path="res://scenes/flashlight.tscn" id="59_x1s54"]
+[ext_resource type="PackedScene" uid="uid://c4grhjx2dk368" path="res://scenes/CreepyLady.tscn" id="60_pou4m"]
+[ext_resource type="Texture2D" uid="uid://c1dxrvat0bmfo" path="res://Textures/BloodSpots/blood_color_4.png" id="61_8t55c"]
+[ext_resource type="Texture2D" uid="uid://bhhtrghaiainp" path="res://Textures/BloodSpots/blood_normal_4.png" id="62_vr51q"]
+[ext_resource type="Texture2D" uid="uid://b44s1rrb3j510" path="res://Textures/BloodSpots/blood_color_7.png" id="63_d4kxf"]
+[ext_resource type="Script" uid="uid://t7s28hjux24y" path="res://scripts/blood.gd" id="63_vr51q"]
+[ext_resource type="Texture2D" uid="uid://cea15m8a02flg" path="res://Textures/BloodSpots/blood_normal_7.png" id="64_npyg8"]
+[ext_resource type="Texture2D" uid="uid://xyd87f5jip5" path="res://Textures/BloodSpots/blood_color_8.png" id="65_r2n46"]
+[ext_resource type="Texture2D" uid="uid://b60qw3soxodgj" path="res://Textures/BloodSpots/blood_normal_8.png" id="66_fgeqo"]
+[ext_resource type="Texture2D" uid="uid://0w7ifhqomhda" path="res://Textures/BloodSpots/blood_color_9.png" id="67_wpp01"]
+[ext_resource type="Texture2D" uid="uid://bjbp66sklifai" path="res://Textures/BloodSpots/blood_normal_9.png" id="68_h2fw1"]
+[ext_resource type="Texture2D" uid="uid://bo1wnxgodwd7o" path="res://Textures/BloodSpots/blood_color_10.png" id="69_ai8dq"]
+[ext_resource type="Texture2D" uid="uid://c3vnybod7q6hj" path="res://Textures/BloodSpots/blood_normal_10.png" id="70_ygraj"]
+[ext_resource type="Texture2D" uid="uid://cxetq75ldve2k" path="res://Textures/BloodSpots/blood_color_5.png" id="71_tuspm"]
+[ext_resource type="Texture2D" uid="uid://c4ojlb4hkus5j" path="res://Textures/BloodSpots/blood_normal_5.png" id="72_hr6p2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
 size = Vector3(35.87903, 0.068847656, 21.763916)
@@ -155,6 +170,12 @@ size = Vector3(0.23413086, 0.27593994, 1.0258789)
 [sub_resource type="BoxShape3D" id="BoxShape3D_doyhq"]
 size = Vector3(0.6333008, 0.65441895, 0.39317322)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3eqb"]
+size = Vector3(0.01953125, 0.007751465, 0.01550293)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8t1i"]
+size = Vector3(0.017017365, 0.0053100586, 0.008792877)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8pl8"]
 resource_name = "Trash_can"
 vertex_color_use_as_albedo = true
@@ -234,6 +255,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lm0h0")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pou4m"]
+size = Vector3(0.008590698, 0.0059661865, 0.009683371)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ooctw"]
 resource_name = "Chair"
@@ -983,16 +1007,26 @@ shape = SubResource("BoxShape3D_doyhq")
 [node name="Bookcase_01" parent="Furniture" instance=ExtResource("16_4ikpr")]
 transform = Transform3D(-4.3711393e-06, -100.00001, -4.3711393e-06, 0, -4.3711393e-06, 100.00001, -100.000015, 4.3711393e-06, 1.9106856e-13, -11.489791, 0.69201136, 10.12813)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Bookcase_01"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Bookcase_01/StaticBody3D"]
+transform = Transform3D(1, -5.7899784e-13, 4.2556452e-20, 5.7899784e-13, 1, -8.3518774e-23, -4.2556452e-20, 8.3518774e-23, 1, 0.00025747716, 0.0001957044, -0.0074336417)
+shape = SubResource("BoxShape3D_g3eqb")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Furniture/Bookcase_01/StaticBody3D"]
+transform = Transform3D(1, -6.9264646e-13, 4.7424746e-20, 6.9264646e-13, 1, -8.351877e-23, -4.7424746e-20, 8.351877e-23, 1, -8.686632e-05, 0.00078362226, 0.0071279877)
+shape = SubResource("BoxShape3D_e8t1i")
+
 [node name="Painting" parent="Furniture" instance=ExtResource("17_doyhq")]
 transform = Transform3D(-2.0178231e-06, -46.162407, -2.017823e-06, 0, -2.017823e-06, 46.162407, -46.16241, 2.017823e-06, 8.820184e-14, -11.850543, 2.1445708, 1.7566881)
 
 [node name="Painting_06" parent="Furniture" instance=ExtResource("18_2so2y")]
 transform = Transform3D(-46.16241, 4.0356463e-06, 1.7640368e-13, 0, -2.017823e-06, 46.162407, 4.0356463e-06, 46.162407, 2.017823e-06, 2.8012283, 1.926071, 7.8777285)
 
-[node name="Desk_lamp_01" parent="Furniture" instance=ExtResource("19_pwxld")]
+[node name="Desk_lamp_01" parent="Furniture" groups=["house_light"] instance=ExtResource("19_pwxld")]
 transform = Transform3D(34.491257, 0, 0, 0, -1.5076605e-06, 34.491253, 0, -34.491253, -1.5076605e-06, -11.639174, 1.1055628, 1.0390718)
 
-[node name="OmniLight3D" parent="Furniture/Desk_lamp_01" index="0"]
+[node name="OmniLight3D" parent="Furniture/Desk_lamp_01" index="0" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, -7.658597e-15, 0, 7.658597e-15, 1, 0, -1.8626451e-09, 0.010332476)
 light_indirect_energy = 1.756
 light_size = 0.623
@@ -1013,10 +1047,10 @@ transform = Transform3D(-1.3673889e-06, 31.282211, 1.3673889e-06, 0, -1.3673889e
 [node name="Cupboard_02" parent="Furniture" instance=ExtResource("24_qnen4")]
 transform = Transform3D(-1.3673889e-06, 31.282211, 1.3673889e-06, 0, -1.3673889e-06, 31.282211, 31.282211, 1.3673889e-06, 5.9770467e-14, 10.816888, 1.8322837, 0.37606567)
 
-[node name="Desk_lamp_02" parent="Furniture" instance=ExtResource("19_pwxld")]
+[node name="Desk_lamp_02" parent="Furniture" groups=["house_light"] instance=ExtResource("19_pwxld")]
 transform = Transform3D(34.491257, 0, 0, 0, -4.111678e-06, 34.491253, 0, -34.491253, -4.111678e-06, 4.385234, 1.0624077, 2.2514646)
 
-[node name="OmniLight3D" parent="Furniture/Desk_lamp_02" index="0"]
+[node name="OmniLight3D" parent="Furniture/Desk_lamp_02" index="0" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, -7.658597e-15, 0, 7.658597e-15, 1, 0, -1.8626451e-09, 0.010332476)
 light_size = 0.029
 shadow_enabled = true
@@ -1038,7 +1072,7 @@ script = ExtResource("27_ell2e")
 [node name="Ceiling_Fan_Blades" parent="Furniture/Ceiling_Fan" instance=ExtResource("27_cw1g3")]
 transform = Transform3D(0.86464804, 0.50237787, 1.2293199e-08, -0.50237787, 0.8646481, -1.389457e-07, -8.565662e-08, 1.8147897e-08, 0.9999998, 0.0001398772, -1.50464475e-05, -0.0008688774)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Furniture/Ceiling_Fan"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Furniture/Ceiling_Fan" groups=["house_light"]]
 transform = Transform3D(1, 4.6976566e-28, -8.848405e-15, 0, 1, 5.3090433e-14, 8.848405e-15, -5.3090433e-14, 1, 0, 0, -0.0029272512)
 light_color = Color(0.99999815, 0.99562734, 0.6911535, 1)
 light_energy = 0.42
@@ -1055,6 +1089,12 @@ transform = Transform3D(-2.0243385e-06, 46.311462, 2.0243383e-06, 0, -2.0243383e
 
 [node name="Chest_drawers_06_007" parent="Furniture" instance=ExtResource("30_7tuqu")]
 transform = Transform3D(-1.500924, 99.98872, 4.3706464e-06, 0, -4.3711384e-06, 100, 99.98872, 1.500924, 6.560747e-08, -16.364655, 0.52842534, 9.713302)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Chest_drawers_06_007"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Chest_drawers_06_007/StaticBody3D"]
+transform = Transform3D(1.000001, 1.4901161e-08, 1.0258461e-13, -1.4901161e-08, 1.000001, 1.0347261e-12, -1.2284618e-13, 2.6341776e-15, 1.0003662, 0.00013937056, -0.00029356778, -5.2117743e-05)
+shape = SubResource("BoxShape3D_pou4m")
 
 [node name="Armchair" parent="Furniture" instance=ExtResource("31_e65ta")]
 transform = Transform3D(61.80794, 78.61158, 3.4362215e-06, 0, -4.3711393e-06, 100.00001, 78.61159, -61.807934, -2.7017106e-06, -16.767145, 0.37528545, 0.782032)
@@ -1085,10 +1125,10 @@ transform = Transform3D(82.65713, 0, 0, 0, 4.9267487e-06, 82.65713, 0, -82.65713
 mesh = SubResource("ArrayMesh_1d2o8")
 skeleton = NodePath("")
 
-[node name="Desk_lamp_03" parent="Furniture" instance=ExtResource("19_pwxld")]
+[node name="Desk_lamp_03" parent="Furniture" groups=["house_light"] instance=ExtResource("19_pwxld")]
 transform = Transform3D(34.491257, 0, 0, 0, -4.111678e-06, 34.491253, 0, -34.491253, -4.111678e-06, -23.204933, 0.7210205, 9.792624)
 
-[node name="OmniLight3D" parent="Furniture/Desk_lamp_03" index="0"]
+[node name="OmniLight3D" parent="Furniture/Desk_lamp_03" index="0" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, -7.658597e-15, 0, 7.658597e-15, 1, 0, -1.8626451e-09, 0.010332476)
 light_energy = 1.464
 light_size = 0.022
@@ -1115,6 +1155,10 @@ shape = SubResource("BoxShape3D_ep2w0")
 
 [node name="Painting_07" parent="Furniture" instance=ExtResource("56_fupde")]
 transform = Transform3D(-46.16241, 4.0356463e-06, 4.810865e-13, 0, -5.5029877e-06, 46.162407, 4.0356463e-06, 46.162407, 5.5029877e-06, -2.579904, 1.7405008, 11.899617)
+
+[node name="FlashlightRoot" parent="Furniture" groups=["house_light"] instance=ExtResource("59_x1s54")]
+transform = Transform3D(0.99771035, 0, 0.0676322, 0, 1, 0, -0.0676322, 0, 0.99771035, -11.348535, 0.7891958, 9.511702)
+hold_marker_path = NodePath("../../Player/HeadPosition/LandingAnimation/Camera3D/FlashlightHold")
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("13_kp0ql")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.114831, 0, 9.314507)
@@ -1193,7 +1237,7 @@ no_depth_test = true
 [node name="CeilingLight3" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.142932, 2.9936385, 2.468699)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight3"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight3" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1204,7 +1248,7 @@ shadow_blur = 2.584
 [node name="CeilingLight4" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.142932, 2.9936385, 9.254929)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight4"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight4" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1215,7 +1259,7 @@ shadow_blur = 2.584
 [node name="CeilingLight9" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3430834, 2.9936385, 6.190791)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight9"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight9" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1226,7 +1270,7 @@ shadow_blur = 2.584
 [node name="CeilingLight10" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.736194, 2.9936385, 6.190791)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight10"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight10" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1237,7 +1281,7 @@ shadow_blur = 2.584
 [node name="CeilingLight11" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.414533, 2.9936385, 2.6899061)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight11"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight11" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1248,7 +1292,7 @@ shadow_blur = 2.584
 [node name="CeilingLight5" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.011975, 2.9936385, 9.254929)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight5"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight5" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1259,7 +1303,7 @@ shadow_blur = 2.584
 [node name="CeilingLight6" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.13712, 2.9936385, 6.1947904)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight6"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight6" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1270,7 +1314,7 @@ shadow_blur = 2.584
 [node name="CeilingLight7" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.171696, 2.9936385, 8.796537)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight7"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight7" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1281,7 +1325,7 @@ shadow_blur = 2.584
 [node name="CeilingLight8" parent="Lighting" instance=ExtResource("16_xnxdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.171696, 2.9936385, 3.4153442)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight8"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting/CeilingLight8" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15456343, 0)
 light_energy = 1.019
 light_size = 0.5
@@ -1500,7 +1544,7 @@ text = "Quit to Menu"
 transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 10, -6, 0, -12)
 mesh = SubResource("PlaneMesh_qavw1")
 
-[node name="OmniLight3D" type="SpotLight3D" parent="OutsideEnvironment"]
+[node name="OmniLight3D" type="SpotLight3D" parent="OutsideEnvironment" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 0.8516446, 0.52411973, 0, -0.52411973, 0.8516446, -6.064326, 1.9221516, -0.14361686)
 light_energy = 0.2
 light_indirect_energy = 1.497
@@ -1529,6 +1573,60 @@ transform = Transform3D(-0.16967638, 0, 0.98549986, 0, 1, 0, -0.98549986, 0, -0.
 [node name="pc_mouse_mp_12" parent="." instance=ExtResource("11_u55b3")]
 transform = Transform3D(0.3062104, 0, 0.95196384, 0, 1, 0, -0.95196384, 0, 0.3062104, -11.277444, 1.015266, 1.2498977)
 
+[node name="CreepyLady" parent="." groups=["interactable"] instance=ExtResource("60_pou4m")]
+transform = Transform3D(0.7097031, 0, 1.3214846, 0, 1.5, 0, -1.3214846, 0, 0.7097031, -23.216415, 0.21181558, 0.742617)
+
+[node name="BloodDecals" type="Node3D" parent="."]
+
+[node name="Decal" type="Decal" parent="BloodDecals"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -10.606575, -0.11785275, 8.268443)
+size = Vector3(2, 1.2441406, 2.2559814)
+texture_albedo = ExtResource("61_8t55c")
+texture_normal = ExtResource("62_vr51q")
+script = ExtResource("63_vr51q")
+
+[node name="Decal2" type="Decal" parent="BloodDecals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.639204, -0.32666677, 6.9636707)
+size = Vector3(2, 1.0506592, 2)
+texture_albedo = ExtResource("63_d4kxf")
+texture_normal = ExtResource("64_npyg8")
+script = ExtResource("63_vr51q")
+
+[node name="Decal3" type="Decal" parent="BloodDecals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.073405, -0.33691406, 6.2052197)
+size = Vector3(4.144043, 1.3261719, 2)
+texture_albedo = ExtResource("65_r2n46")
+texture_normal = ExtResource("66_fgeqo")
+script = ExtResource("63_vr51q")
+
+[node name="Decal4" type="Decal" parent="BloodDecals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.561846, -0.39697266, 5.2372346)
+size = Vector3(2, 1.2060547, 2)
+texture_albedo = ExtResource("67_wpp01")
+texture_normal = ExtResource("68_h2fw1")
+script = ExtResource("63_vr51q")
+
+[node name="Decal5" type="Decal" parent="BloodDecals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.806055, -0.3635254, 3.4304743)
+size = Vector3(2, 1.2729492, 2)
+texture_albedo = ExtResource("69_ai8dq")
+texture_normal = ExtResource("70_ygraj")
+script = ExtResource("63_vr51q")
+
+[node name="Decal6" type="Decal" parent="BloodDecals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.287222, -0.42285156, 2.0869102)
+size = Vector3(2, 1.1542969, 2)
+texture_albedo = ExtResource("71_tuspm")
+texture_normal = ExtResource("72_hr6p2")
+script = ExtResource("63_vr51q")
+
+[node name="Decal7" type="Decal" parent="BloodDecals"]
+transform = Transform3D(0.66267234, 0, 0.7489095, 0, 1, 0, -0.7489095, 0, 0.66267234, -23.264994, -0.44586182, 0.6428944)
+size = Vector3(2, 1.1082764, 2)
+texture_albedo = ExtResource("61_8t55c")
+texture_normal = ExtResource("62_vr51q")
+script = ExtResource("63_vr51q")
+
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/OptionsButton" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/QuitButton" to="." method="_on_quit_pressed"]
@@ -1540,6 +1638,9 @@ transform = Transform3D(0.3062104, 0, 0.95196384, 0, 1, 0, -0.95196384, 0, 0.306
 [editable path="Furniture/Desk_lamp_01"]
 [editable path="Furniture/Refrigerator_001"]
 [editable path="Furniture/Desk_lamp_02"]
+[editable path="Furniture/Chest_drawers_06_007"]
 [editable path="Furniture/Desk_lamp_03"]
 [editable path="Player"]
 [editable path="MonitorClock"]
+[editable path="CreepyLady"]
+[editable path="CreepyLady/MotherSutureRigged"]
