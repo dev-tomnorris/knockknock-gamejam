@@ -32,7 +32,7 @@ position = Vector2(270, 96)
 shape = SubResource("CapsuleShape2D_na0ak")
 
 [node name="ObstacleSpawner" type="Timer" parent="."]
-wait_time = 1.5
+wait_time = 2.0
 
 [node name="CandyCornSpawner" type="Timer" parent="."]
 wait_time = 3.0
