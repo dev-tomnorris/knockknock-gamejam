@@ -22,16 +22,6 @@ func _ready() -> void:
 		else:
 			push_warning("menu.gd: 'main_menu_buttons' not assigned. Options menu will still open, but buttons won't be hidden.")
 
-
-#Commented out old block
-#func _on_start_pressed() -> void:
-	#GlobalTimeManager.start_timer()
-	#GlobalEvents.reset_sanity()
-	#GlobalEvents.reset_candy_count()
-	#get_tree().change_scene_to_file("res://scenes/MainScene.tscn")
-
-#Replacement below.
-
 func _on_start_pressed() -> void:
 	# Fully reset session-wide before loading gameplay
 	if GlobalTimeManager.has_method("reset"):
@@ -61,10 +51,3 @@ func _on_options_pressed() -> void:
 		main_menu_buttons.visible = false
 	options_menu.main_menu_buttons = main_menu_buttons
 	options_menu.open_menu()
-	
-#TODO Options menu
-#Master Volume
-#Fullscreen/windowed
-#Brightness/gamma
-#Mouse sensitivity
-#Apply/Cancel buttons

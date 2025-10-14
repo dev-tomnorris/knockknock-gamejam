@@ -16,7 +16,7 @@ enum MessageState {
 # Configuration
 @export var shake_intensity: float = 0.02
 @export var shake_frequency: float = 25.0
-@export var ring_duration: float = 15.0
+@export var ring_duration: float = 600.0
 
 # Phone state
 var current_state: PhoneState = PhoneState.IDLE
@@ -44,8 +44,8 @@ var message_pause_timer: float = 0.0
 # UI References
 @onready var interaction_prompt: Label = get_node("../PhoneUI/InteractionPrompt")
 @onready var message_display: Panel = get_node("../PhoneUI/MessageDisplay")
-@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/CallText")
-@onready var hangup_text: Label = get_node("../PhoneUI/MessageDisplay/HangupText")
+@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/Parentbox/Textbox/CallText")
+@onready var hangup_text: Label = get_node("../PhoneUI/MessageDisplay/Parent/Textbox/HangupText")
 
 # 3D Node references
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
@@ -238,6 +238,8 @@ func start_phone_call(call_data: Dictionary):
 	if audio_player:
 		audio_player.stream = preload("res://audio/ringtone.mp3")
 		audio_player.play()
+		
+	GlobalTimeManager.pause()
 
 func answer_phone():
 	if current_state != PhoneState.RINGING:
@@ -313,6 +315,14 @@ func end_call():
 		interaction_prompt.visible = false
 	if message_display:
 		message_display.visible = false
+		
+	var main = get_tree().get_first_node_in_group("main")
+	if not main:
+		main = get_node("/root/Node3D")
+	if main and main.has_method("on_phone_call_completed"):
+		main.on_phone_call_completed()
+		
+	GlobalTimeManager.unpause()
 
 func _on_player_entered_area(body):
 	if body.name.to_lower().contains("player"):

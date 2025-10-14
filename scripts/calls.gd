@@ -18,23 +18,15 @@ static var phone_calls: Array[Dictionary] = [
 			"Remember this… the monsters are always bald.",
 			"Use the cues I give you when you’re not sure. Survive… or lose yourself before the night is done.",
 			"Trick or Treating is allowed in your town tonight from 6 to Midnight...",
-			"The state over did theirs yesterday and those folks weren't so lucky.."
+			"The state over did theirs yesterday and those folks weren't so lucky..",
+			"Oh, I just heard something on my homemade police scanner",
+			"Apparently they spotted a guy being dragged away by a trick or treater with red eyes."
 		],
-		"trigger_time": "5:05 PM"
-	},
-	{
-		"caller": "Unkown Caller",
-		"skippable": true,
-		"messages": [
-			"Hey I got some info off a police scanner",
-			"Apparently they spotted a guy being dragged away by a trick or treater with red eyes.",
-			"Watch yourself, and stay safe."
-		],
-		"trigger_time": "5:55 PM"
+		"trigger_time": "6:01 PM"
 	},
 	{
 		"caller": "Mom",
-		"skippable": true,
+		"skippable": false,
 		"messages": [
 			"Honey, are you okay?",
 			"I saw the news about your area.",
@@ -42,22 +34,22 @@ static var phone_calls: Array[Dictionary] = [
 			"I'm worried about you.",
 			"I heard that the monsters knock a lot harder than the kids do..."
 		],
-		"trigger_time": "6:30 PM"
+		"trigger_time": "7:00 PM"
 	},
 	{
 		"caller": "911 Emergency",
-		"skippable": true,
+		"skippable": false,
 		"messages": [
 			"This is an automated emergency alert.",
 			"Please remain indoors.",
 			"Look out for deeper voices from trick-or-treater imposters.",
 			"Do not go outside under any circumstances."
 		],
-		"trigger_time": "7:00 PM"
+		"trigger_time": "8:00 PM"
 	},
 	{
 		"caller": "News Alert",
-		"skippable": true,
+		"skippable": false,
 		"messages": [
 			"This is Channel 7 News with an emergency broadcast.",
 			"Multiple reports of strange creatures in residential areas.",
@@ -65,11 +57,11 @@ static var phone_calls: Array[Dictionary] = [
 			"Police advise extreme caution.",
 			"If you hear knocking, check carefully before opening doors."
 		],
-		"trigger_time": "7:30 PM"
+		"trigger_time": "9:00 PM"
 	},
 	{
 		"caller": "Neighbor Janet",
-		"skippable": true,
+		"skippable": false,
 		"messages": [
 			"Hey, it's Janet from next door.",
 			"I saw something weird outside your house earlier.",
@@ -77,11 +69,11 @@ static var phone_calls: Array[Dictionary] = [
 			"The way it moved wasn't right.",
 			"Just wanted to give you a heads up."
 		],
-		"trigger_time": "8:00 PM"
+		"trigger_time": "10:00 PM"
 	},
 	{
 		"caller": "Unknown Caller",
-		"skippable": true,
+		"skippable": false,
 		"messages": [
 			"You're still there... good.",
 			"The situation is getting worse.",
@@ -89,67 +81,7 @@ static var phone_calls: Array[Dictionary] = [
 			"Some of them sound almost human.",
 			"Trust no one tonight."
 		],
-		"trigger_time": "8:30 PM"
-	},
-	{
-		"caller": "Emergency Services",
-		"skippable": true,
-		"messages": [
-			"All emergency services are currently overwhelmed.",
-			"Do not call 911 unless life-threatening emergency.",
-			"Stay indoors and barricade entrances.",
-			"Help may not be available until morning.",
-			"Conserve food and water if possible."
-		],
-		"trigger_time": "9:00 PM"
-	},
-	{
-		"caller": "Mom",
-		"skippable": true,
-		"messages": [
-			"I'm trying to get to you but the roads are blocked.",
-			"There's... things everywhere out here.",
-			"Promise me you'll stay inside no matter what.",
-			"Even if someone sounds like me at the door.",
-			"I love you honey."
-		],
-		"trigger_time": "9:30 PM"
-	},
-	{
-		"caller": "Radio Broadcast",
-		"skippable": true,
-		"messages": [
-			"This is KQED emergency broadcast.",
-			"Military has been deployed to affected areas.",
-			"Creatures show heightened aggression after 10 PM.",
-			"Absolute shelter-in-place order now in effect.",
-			"This message will repeat."
-		],
-		"trigger_time": "10:00 PM"
-	},
-	{
-		"caller": "Unknown",
-		"skippable": true,
-		"messages": [
-			"We know you're in there.",
-			"We can smell the candy.",
-			"Just open the door...",
-			"We promise we'll be quick.",
-			"..."
-		],
-		"trigger_time": "10:30 PM"
-	},
-	{
-		"caller": "Final Warning",
-		"skippable": true,
-		"messages": [
-			"Last chance to get rid of all your candy.",
-			"They can sense it from outside.",
-			"The more you have, the more they'll come.",
-			"Once midnight hits, they'll get more persistent.",
-			"Good luck."
-		],
-		"trigger_time": "11:30 PM"
+		"trigger_time": "11:00 PM"
 	}
 ]
 

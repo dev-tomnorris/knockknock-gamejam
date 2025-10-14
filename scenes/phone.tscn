@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://bem27v0sjgy2o"]
+[gd_scene load_steps=8 format=3 uid="uid://bem27v0sjgy2o"]
 
 [ext_resource type="PackedScene" uid="uid://57oluq43yj0j" path="res://models/phone/cell_phone_2.glb" id="1_ewalk"]
 [ext_resource type="Script" uid="uid://dynpxquof5nk5" path="res://scripts/phone.gd" id="2_8nsb0"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="2_eud1m"]
+[ext_resource type="AudioStream" uid="uid://dbx8bt730ystg" path="res://audio/ringtone.mp3" id="3_8moxm"]
 [ext_resource type="Texture2D" uid="uid://ddp6ljbp702d5" path="res://icons/phoneIcon.png" id="4_8nsb0"]
+[ext_resource type="Texture2D" uid="uid://bc4f3gueryiwn" path="res://icons/UnkownCaller.png" id="6_jmr6v"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8nsb0"]
 radius = 0.5854044
@@ -14,6 +16,8 @@ radius = 0.5854044
 script = ExtResource("2_8nsb0")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="cell_phone_22"]
+stream = ExtResource("3_8moxm")
+volume_db = -20.0
 
 [node name="IneractionArea" type="Area3D" parent="cell_phone_22"]
 
@@ -38,9 +42,8 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -166.0
-offset_top = -99.0
+offset_top = -24.0
 offset_right = 166.0
-offset_bottom = -75.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_eud1m")
@@ -48,21 +51,38 @@ theme_override_font_sizes/font_size = 20
 text = "Press E to Pickup the phone"
 
 [node name="MessageDisplay" type="Panel" parent="PhoneUI"]
-offset_left = 100.0
-offset_top = 50.0
-offset_right = 259.0
-offset_bottom = 90.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -148.0
+offset_right = 78.0
+offset_bottom = -107.99988
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="CallText" type="Label" parent="PhoneUI/MessageDisplay"]
+[node name="Parentbox" type="HBoxContainer" parent="PhoneUI/MessageDisplay"]
 layout_mode = 0
 offset_right = 40.0
-offset_bottom = 28.0
+offset_bottom = 40.0
+
+[node name="Picturebox" type="HBoxContainer" parent="PhoneUI/MessageDisplay/Parentbox"]
+z_index = 100
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PhoneUI/MessageDisplay/Parentbox/Picturebox"]
+layout_mode = 2
+texture = ExtResource("6_jmr6v")
+expand_mode = 2
+
+[node name="Textbox" type="VBoxContainer" parent="PhoneUI/MessageDisplay/Parentbox"]
+layout_mode = 2
+
+[node name="CallText" type="Label" parent="PhoneUI/MessageDisplay/Parentbox/Textbox"]
+layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="HangupText" type="Label" parent="PhoneUI/MessageDisplay"]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 40.0
-offset_right = 147.0
-offset_bottom = 63.0
-text = "Press E to hang up"
+[node name="HangupText" type="Label" parent="PhoneUI/MessageDisplay/Parentbox/Textbox"]
+layout_mode = 2

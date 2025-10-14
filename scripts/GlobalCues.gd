@@ -66,22 +66,6 @@ var cue_periods: Array[Dictionary] = [
 
 var current_period_index: int = -1
 
-#func _ready():
-	#print("GlobalCues: Connecting to clock_updated signal")
-	#
-	#cue_periods.sort_custom(_sort_by_time)
-	#
-	#if GlobalTimeManager:
-		#GlobalTimeManager.clock_updated.connect(_on_time_updated)
-		#print("GlobalCues: Connected! Forcing initial update...")
-		#_on_time_updated()  # Force it to run immediately
-	#else:
-		#print("GlobalCues: ERROR - GlobalTimeManager not found!")
-	#cue_periods.sort_custom(_sort_by_time)
-	
-	#** we were calling sort_custom twice and unconditionally connecting to the signal.
-	#** If this Autoload ever reloads, we can end up with duplicate callbacks.
-#Ryan - New Ready Function - 
 func _ready():
 	print("GlobalCues: Connecting to clock_updated signal")
 	cue_periods.sort_custom(_sort_by_time)  # sort once
@@ -143,7 +127,8 @@ func get_current_period() -> Dictionary:
 
 func get_visitor_cues(is_monster: bool) -> Array:
 	# Get ALL cues from ALL periods that have started
-	var accumulated_cues = []
+	var accumulated_safe = []
+	var accumulated_monster = []
 	var current_minutes = _time_to_minutes(GlobalTimeManager.get_current_game_time())
 	
 	# Loop through all periods that have started
@@ -151,17 +136,34 @@ func get_visitor_cues(is_monster: bool) -> Array:
 		var start_minutes = _time_to_minutes(period["time_start"])
 		
 		if current_minutes >= start_minutes:
-			# This period has started, add its cues
-			if is_monster:
-				# Monsters accumulate ALL cues (safe + monster)
-				if period.has("safe_cues"):
-					accumulated_cues.append_array(period["safe_cues"])
-				if period.has("monster_cues"):
-					accumulated_cues.append_array(period["monster_cues"])
-			else:
-				# Normal visitors only accumulate safe cues
-				if period.has("safe_cues"):
-					accumulated_cues.append_array(period["safe_cues"])
+			if period.has("safe_cues"):
+				accumulated_safe.append_array(period["safe_cues"])
+			if period.has("monster_cues"):
+				accumulated_monster.append_array(period["monster_cues"])
 	
-	print("DEBUG: Accumulated ", accumulated_cues.size(), " cues from ", current_period_index + 1, " periods")
-	return accumulated_cues
+	var final_cues = []
+	
+	if is_monster:
+		# Monsters: 2 safe cues + 1 random monster cue = 3 total
+		var max_cues = 3
+		var monster_cue_count = 1  # Always just 1 monster cue
+		var safe_cue_slots = max_cues - monster_cue_count  # = 2
+		
+		# Take 2 random safe cues
+		if accumulated_safe.size() > 0:
+			accumulated_safe.shuffle()
+			for i in range(min(safe_cue_slots, accumulated_safe.size())):
+				final_cues.append(accumulated_safe[i])
+		
+		# Add 1 random monster cue
+		if accumulated_monster.size() > 0:
+			accumulated_monster.shuffle()
+			final_cues.append(accumulated_monster[0])  # Just take the first one after shuffle
+		
+		print("DEBUG: Monster gets 2 safe + 1 monster = ", final_cues.size(), " total")
+	else:
+		# Normal visitors: Get 3 safe cues
+		final_cues = accumulated_safe
+		print("DEBUG: Normal visitor gets ", final_cues.size(), " safe cues")
+	
+	return final_cues

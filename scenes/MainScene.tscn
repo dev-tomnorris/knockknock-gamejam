@@ -42,7 +42,7 @@
 [ext_resource type="Material" uid="uid://dfjjn3rvva7tw" path="res://models/OutsideEnvironment/grass_material_3d.tres" id="26_jcw2p"]
 [ext_resource type="Texture2D" uid="uid://bqkwhk1ig42yg" path="res://Textures/Furniture Textures/Ceiling_Fan.png" id="26_pwxld"]
 [ext_resource type="PackedScene" uid="uid://cet0muqyv4f5x" path="res://models/Furniture/Ceiling Fan/ceiling_fan_blades.tscn" id="27_cw1g3"]
-[ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
+[ext_resource type="Script" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
 [ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="27_qavw1"]
 [ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="28_i7ifx"]
 [ext_resource type="PackedScene" uid="uid://ce3de7jtt7iuc" path="res://models/Furniture/FloorFans/fan.tscn" id="28_xuwja"]
@@ -56,7 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://bw1fwdem8gklk" path="res://models/Furniture/Food/box_pizza.tscn" id="36_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://dm2yb7lnhf3hx" path="res://models/Furniture/Paintings/painting_01.tscn" id="37_7tuqu"]
 [ext_resource type="Texture2D" uid="uid://c1nxjc7oj5j8k" path="res://Textures/Furniture Textures/Gadgets.png" id="38_e65ta"]
-[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
+[ext_resource type="Script" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://dgbapv6njr7vt" path="res://models/Furniture/Paintings/painting_02.tscn" id="56_fupde"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
@@ -1173,6 +1173,21 @@ font = ExtResource("21_2phbr")
 font_size = 48
 uppercase = true
 
+[node name="CueLabel1" type="Label3D" parent="Peephole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.041, 0.9, 0.04)
+billboard = 1
+no_depth_test = true
+
+[node name="CueLabel2" type="Label3D" parent="Peephole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.049, 0.6, 0.04)
+billboard = 1
+no_depth_test = true
+
+[node name="CueLabel3" type="Label3D" parent="Peephole"]
+transform = Transform3D(1, 0, 0, 0, 0.8106553, 0.5855238, 0, -0.5855238, 0.8106553, -6.056, 0.3, 0.04)
+billboard = 1
+no_depth_test = true
+
 [node name="Lighting" type="Node3D" parent="."]
 
 [node name="CeilingLight3" parent="Lighting" instance=ExtResource("16_xnxdc")]
@@ -1390,6 +1405,7 @@ theme_override_font_sizes/font_size = 32
 stream = ExtResource("23_1ns3k")
 volume_db = -9.5
 autoplay = true
+parameters/looping = true
 
 [node name="Visitors" type="Node3D" parent="."]
 
@@ -1477,48 +1493,6 @@ text = "Options"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("21_2phbr")
 text = "Quit to Menu"
-
-[node name="CueUI" type="CanvasLayer" parent="."]
-
-[node name="CuePanel" type="Panel" parent="CueUI"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -200.0
-offset_right = 200.0
-offset_bottom = 150.0
-grow_horizontal = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CueUI/CuePanel"]
-layout_mode = 0
-offset_right = 400.0
-offset_bottom = 150.0
-
-[node name="CueLabel1" type="Label" parent="CueUI/CuePanel/VBoxContainer"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 24
-autowrap_mode = 3
-
-[node name="CueLabel2" type="Label" parent="CueUI/CuePanel/VBoxContainer"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 24
-autowrap_mode = 3
-
-[node name="CueLabel3" type="Label" parent="CueUI/CuePanel/VBoxContainer"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("21_2phbr")
-theme_override_font_sizes/font_size = 24
-autowrap_mode = 3
 
 [node name="OutsideEnvironment" type="Node3D" parent="."]
 

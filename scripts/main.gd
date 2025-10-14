@@ -11,14 +11,16 @@ signal knock_occurred()
 @onready var audio_player = AudioStreamPlayer.new()
 @onready var option_menu_scene: PackedScene = preload("res://scenes/OptionMenu.tscn")
 @onready var front_door = $Doors/FrontDoor
-@onready var cue_label_1 = $CueUI/CuePanel/VBoxContainer/CueLabel1
-@onready var cue_label_2 = $CueUI/CuePanel/VBoxContainer/CueLabel2
-@onready var cue_label_3 = $CueUI/CuePanel/VBoxContainer/CueLabel3
-@onready var cue_panel = $CueUI/CuePanel
+@onready var cue_label_1 = $Peephole/CueLabel1
+@onready var cue_label_2 = $Peephole/CueLabel2
+@onready var cue_label_3 = $Peephole/CueLabel3
 var options_menu: CanvasLayer
 var knock_triggered: bool = false
 var is_paused: bool = false
 var knock_timer_started: bool = false
+var knocks_since_call: int = 0
+var max_knocks_per_call: int = 3
+var waiting_for_call: bool = true
 
 #for debugging
 @onready var knock_timer_display = $KnockUI/TimerDisplay
@@ -44,6 +46,7 @@ var knock_timer_started: bool = false
 var _active_visitor: Node = null
 #------------------------------------------------
 func _ready():
+	add_to_group("main")
 	reset_round_state()
 
 	# --- Failsafe: make sure clock is running when gameplay scene loads ---
@@ -52,11 +55,6 @@ func _ready():
 		GlobalTimeManager.start_timer()
 	else:
 		print("[Main] Clock already active on enter.")
-	# Debug cue labels
-	print("Cue Panel exists: ", cue_panel != null)
-	print("Cue Label 1 exists: ", cue_label_1 != null)
-	if cue_panel:
-		cue_panel.visible = false
 
 	# options menu instance
 	options_menu = option_menu_scene.instantiate()
@@ -75,8 +73,6 @@ func _ready():
 	phone_instance.transform.origin = Vector3(0,1,0)
 	#UI setup
 	if GlobalEvents:
-		GlobalEvents.candy_changed.connect(_on_candy_changed)
-		GlobalEvents.sanity_changed.connect(_on_sanity_changed)
 		sanity_display.value = GlobalEvents.get_sanity()
 		candy_display.text = str(GlobalEvents.get_candy_count())
 	#Knock setup
@@ -92,11 +88,11 @@ func _ready():
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 #Ryan - Changed delta to spawn visitor instead of playing knock.
 func _process(_delta):
-	if not knock_timer_started:
+	if not knock_timer_started and not waiting_for_call:
 		if is_time_at_or_after("6:00 PM"):
 			knock_timer.start()
 			knock_timer_started = true
-	if knock_timer_started and knock_timer.time_left <= 12.0 and not knock_triggered:
+	if knock_timer_started and not waiting_for_call and knock_timer.time_left <= 12.0 and not knock_triggered:
 		_spawn_visitor_and_begin()
 	#for debugging
 	if game_timer_display:
@@ -128,6 +124,12 @@ func reset_round_state() -> void:
 
 	# cues UI
 	clear_cues()
+	
+	if GlobalEvents:
+		if not GlobalEvents.sanity_changed.is_connected(_on_sanity_changed):
+			GlobalEvents.sanity_changed.connect(_on_sanity_changed)
+		if not GlobalEvents.candy_changed.is_connected(_on_candy_changed):
+			GlobalEvents.candy_changed.connect(_on_candy_changed)
 	#---------------------End reset state
 
 func is_time_at_or_after(target_time: String) -> bool:
@@ -148,6 +150,7 @@ func _spawn_visitor_and_begin() -> void:
 	var v = scene.instantiate()
 	
 	v.is_monster = (index == 1)
+	print(">>> SPAWNING VISITOR: index=", index, " is_monster=", v.is_monster)
 	
 	if visitors_root:
 		visitors_root.add_child(v)
@@ -167,11 +170,20 @@ func _on_visitor_reached_door(_npc) -> void:
 		var period = GlobalCues.get_current_period()
 		print("=== VISITOR ARRIVED ===")
 		print("Current time: ", current_time)
+		print("IS MONSTER: ", _active_visitor.is_monster)
+		print("Period has safe_cues: ", period.has("safe_cues"))
+		print("Period has monster_cues: ", period.has("monster_cues"))
 		print("Period index: ", GlobalCues.current_period_index)
 		print("Period range: ", period.get("time_start", "N/A"), " to ", period.get("time_end", "N/A"))
 		
 		_active_visitor.assigned_cues = GlobalCues.get_visitor_cues(_active_visitor.is_monster)
 		print("Got ", _active_visitor.assigned_cues.size(), " cues for visitor")
+		
+		var monster_cue_count = 0
+		for cue in _active_visitor.assigned_cues:
+			if cue["cueName"] in ["Red Eyesv", "Drooling", "Heavy Knock"]:
+				monster_cue_count += 1
+			print("Of which ", monster_cue_count, " are monster-specific cues")
 	
 	trigger_knock()
 	
@@ -192,13 +204,6 @@ func apply_cue(cue: Dictionary) -> void:
 func display_text_cue(cue: Dictionary) -> void:
 	print("display_text_cue called with: ", cue["cueName"])
 	
-	if not cue_panel:
-		print("ERROR: cue_panel is null!")
-		return
-	
-	cue_panel.visible = true
-	print("Set cue_panel visible")
-	
 	var labels = [cue_label_1, cue_label_2, cue_label_3]
 	for i in range(labels.size()):
 		var label = labels[i]
@@ -215,7 +220,6 @@ func display_text_cue(cue: Dictionary) -> void:
 	print("All labels already filled!")
 
 func clear_cues():
-	cue_panel.visible = false
 	cue_label_1.text = ""
 	cue_label_2.text = ""
 	cue_label_3.text = ""
@@ -235,15 +239,25 @@ func trigger_knock():
 	audio_player.play()
 	emit_signal("knock_occurred")
 
-func _on_knock_timer_finished():
+func _on_knock_timer_finished(penalize: bool = true):
 	knock_label.visible = false
 	knock_triggered = false
 	clear_cues()
-	knock_timer.start()
+	
+	knocks_since_call += 1
+	print("Knock ", knocks_since_call, " of ", max_knocks_per_call)
+	
+	if knocks_since_call >= max_knocks_per_call:
+		print("Max knocks reached. waiting on next call")
+		knock_timer.stop()
+		knock_timer_started = false
+		waiting_for_call = true
+	else:
+		knock_timer.start() 
 	
 	# tell the current visitor to leave
 	if _active_visitor and _active_visitor.is_inside_tree():
-		if not _active_visitor.is_monster:
+		if penalize and not _active_visitor.is_monster:
 			GlobalEvents.decrease_sanity(25.0)
 		_active_visitor.leave_now()
 		_active_visitor = null
@@ -278,7 +292,10 @@ func toggle_pause():
 		knock_timer.paused = false
 		
 func _on_sanity_changed(new_sanity):
+	print(">>> _on_sanity_changed CALLED with: ", new_sanity)
+	print(">>> Setting sanity_display.value from ", sanity_display.value, " to ", new_sanity)
 	sanity_display.value = new_sanity
+	print(">>> sanity_display.value is now: ", sanity_display.value)
 
 func _on_candy_changed(new_count):
 	candy_display.text = str(new_count)
@@ -304,3 +321,8 @@ func _on_options_pressed():
 	pause_menu.visible = false
 	options_menu.pause_menu = pause_menu
 	options_menu.open_menu()
+	
+func on_phone_call_completed():
+	print("Phone call done - resetting knock counter")
+	knocks_since_call = 0
+	waiting_for_call = false
