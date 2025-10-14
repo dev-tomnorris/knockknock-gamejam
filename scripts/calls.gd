@@ -25,7 +25,7 @@ static var phone_calls: Array[Dictionary] = [
 		"trigger_time": "6:01 PM"
 	},
 	{
-		"caller": "Mom",
+		"caller": "Unkown Caller",
 		"skippable": false,
 		"messages": [
 			"Honey, are you okay?",
@@ -37,7 +37,7 @@ static var phone_calls: Array[Dictionary] = [
 		"trigger_time": "7:00 PM"
 	},
 	{
-		"caller": "911 Emergency",
+		"caller": "Unkown Caller",
 		"skippable": false,
 		"messages": [
 			"This is an automated emergency alert.",
@@ -48,7 +48,7 @@ static var phone_calls: Array[Dictionary] = [
 		"trigger_time": "8:00 PM"
 	},
 	{
-		"caller": "News Alert",
+		"caller": "Unkown Caller",
 		"skippable": false,
 		"messages": [
 			"This is Channel 7 News with an emergency broadcast.",
@@ -60,7 +60,7 @@ static var phone_calls: Array[Dictionary] = [
 		"trigger_time": "9:00 PM"
 	},
 	{
-		"caller": "Neighbor Janet",
+		"caller": "Unkown Caller",
 		"skippable": false,
 		"messages": [
 			"Hey, it's Janet from next door.",

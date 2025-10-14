@@ -2,13 +2,18 @@ extends Node
 
 var light_knock = load("res://audio/knock1.ogg")
 var heavy_knock = load("res://audio/heavierknock.mp3")
+var doorbell = load("res://audio/doorbell.mp3")
+var low_growl = load("res://audio/growl.mp3")
+var sniffle = load("res://audio/sniff.mp3")
+var creak_wood = load("res://audio/woodcreaking.mp3")
+var music_box = load("res://audio/musicbox.mp3")
 
 
 # Multiple cues per time period - monsters get ALL, normal visitors get SOME
 var cue_periods: Array[Dictionary] = [
 	{
 		"time_start": "6:00 PM",
-		"time_end": "6:30 PM",
+		"time_end": "7:00 PM",
 		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
@@ -35,18 +40,18 @@ var cue_periods: Array[Dictionary] = [
 		]
 	},
 	{
-		"time_start": "6:31 PM",
-		"time_end": "7:00 PM",
+		"time_start": "7:01 PM",
+		"time_end": "8:00 PM",
 		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
-				"cueName": "Costume",
-				"messages": ["Wearing a spooky Halloween costume"]
+				"cueName": "Giggles",
+				"messages": ["You hear children giggling"]
 			},
 			{
 				"type": "text",
-				"cueName": "Candy Bag",
-				"messages": ["Carrying a pillow case"]
+				"cueName": "Footsteps light",
+				"messages": ["Their footsteps are light"]
 			}
 		],
 		"monster_cues": [  # ONLY monsters get these
@@ -59,6 +64,129 @@ var cue_periods: Array[Dictionary] = [
 				"type": "audio",
 				"cueName": "Heavy Knock",
 				"sound": heavy_knock #TODO replace
+			}
+		]
+	},
+	{
+		"time_start": "8:01 PM",
+		"time_end": "9:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Candy Wrappers",
+				"messages": ["A candy wrapper crinkles in their hand"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Doorbell",
+				"sound": doorbell# placeholder
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "Whispering",
+				"messages": ["Whispers slide under the door"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Growl",
+				"sound": low_growl # placeholder
+			}
+		]
+	},
+	{
+		"time_start": "9:01 PM",
+		"time_end": "10:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Rustling Leaves",
+				"messages": ["Leaves crunch under their shoes"]
+			},
+			{
+				"type": "text",
+				"cueName": "Chatter",
+				"messages": ["They’re talking excitedly about candy"]
+			},
+			{
+				"type": "text",
+				"cueName": "Whisper",
+				"messages": ["They whisper something you can’t quite catch"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "Silence",
+				"messages": ["The night outside falls unnaturally silent"]
+			},
+			{
+				"type": "text",
+				"cueName": "Stench",
+				"messages": ["A foul stench seeps through the cracks"]
+			}
+		]
+	},
+	{
+		"time_start": "10:01 PM",
+		"time_end": "11:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Hums",
+				"messages": ["They're humming a Halloween tune"]
+			},
+			{
+				"type": "text",
+				"cueName": "breathing",
+				"messages": ["The mask makes their breathing sound strange"]
+			},
+			{
+				"type": "audio",
+				"cueName": "sniffle",
+				"sound": sniffle # placeholder
+			}
+			
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "dragging",
+				"messages": ["Something drags across the porch wood"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Creak",
+				"sound": creak_wood
+			}
+		]
+	},
+	{
+		"time_start": "11:01 PM",
+		"time_end": "12:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "bad hum",
+				"messages": ["You hear them humming — the tune is off-key"]
+			},
+			{
+				"type": "text",
+				"cueName": "friend",
+				"messages": ["One of them tells the other to hurry up"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "bad whisper",
+				"messages": ["They whisper something you can’t quite catch"]
+			},
+			{
+				"type": "audio",
+				"cueName": "music box",
+				"sound": music_box
 			}
 		]
 	}

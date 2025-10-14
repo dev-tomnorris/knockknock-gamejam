@@ -61,6 +61,11 @@ func crack_door():
 				tween.tween_interval(1.4)
 				tween.tween_property(door, "rotation_degrees:z", 0.0, 0.1)
 				#TODO slam door shut noise
+				var player = AudioStreamPlayer.new()
+				add_child(player)
+				player.stream = preload("res://audio/doorslam.mp3")
+				await get_tree().create_timer(1.4).timeout
+				player.play()
 				
 	
 	if main_scene:

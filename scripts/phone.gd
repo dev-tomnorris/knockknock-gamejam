@@ -45,7 +45,7 @@ var message_pause_timer: float = 0.0
 @onready var interaction_prompt: Label = get_node("../PhoneUI/InteractionPrompt")
 @onready var message_display: Panel = get_node("../PhoneUI/MessageDisplay")
 @onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/Parentbox/Textbox/CallText")
-@onready var hangup_text: Label = get_node("../PhoneUI/MessageDisplay/Parent/Textbox/HangupText")
+
 
 # 3D Node references
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
@@ -141,18 +141,11 @@ func _on_message_complete():
 	if current_message_index >= current_messages.size() - 1:
 		# Last message - end call after brief pause
 		message_state = MessageState.DONE
-		if hangup_text:
-			hangup_text.text = "Call ending..."
 		get_tree().create_timer(2.0).timeout.connect(end_call)
 	else:
 		# More messages to come
 		message_state = MessageState.PAUSING
 		message_pause_timer = 0.0
-		if hangup_text:
-			if current_call_skippable:
-				hangup_text.text = "Press E to continue"
-			else:
-				hangup_text.text = ""
 
 func _update_call_text():
 	if call_text:
@@ -177,8 +170,6 @@ func next_message():
 	else:
 		print("No more messages, ending call")
 		message_state = MessageState.DONE
-		if hangup_text:
-			hangup_text.text = "Call ending..."
 		get_tree().create_timer(2.0).timeout.connect(end_call)
 
 func _handle_ringing(delta):
@@ -283,13 +274,6 @@ func start_message_sequence():
 	# Update UI
 	call_text.text = current_caller_name + "\n\n"
 	message_display.visible = true
-
-	# Setup hangup/continue prompt
-	if hangup_text:
-		if current_call_skippable:
-			hangup_text.text = "Press E to continue"
-		else:
-			hangup_text.text = ""
 
 
 func end_call():
