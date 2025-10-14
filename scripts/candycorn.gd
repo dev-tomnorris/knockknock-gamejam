@@ -3,7 +3,7 @@ extends Area2D
 signal collected
 
 @onready var sprite: Sprite2D = $Sprite2D
-var speed = 200.0
+var speed = 300.0
 
 func _ready():
 	sprite.texture = load("res://icons/candycorn.png")
