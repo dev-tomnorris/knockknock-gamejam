@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://uyi4khp2tmpt"]
+
+[ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="1_3wske"]
+[ext_resource type="Script" uid="uid://jvxt7epwesm4" path="res://scripts/candycorn.gd" id="1_7lnea"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7lnea"]
+radius = 23.0
+height = 54.0
+
+[node name="CandyCorn" type="Area2D"]
+script = ExtResource("1_7lnea")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3wske")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_7lnea")

@@ -23,10 +23,10 @@
 [ext_resource type="FontFile" uid="uid://djhfbswilf42a" path="res://fonts/digital-7.ttf" id="13_kwqb8"]
 [ext_resource type="Script" uid="uid://bo861h1j1nff" path="res://scripts/peephole.gd" id="15_0cxu4"]
 [ext_resource type="PackedScene" uid="uid://ddbgxa8jghwhy" path="res://models/Furniture/Bookcase/bookcase_01.tscn" id="16_4ikpr"]
+[ext_resource type="Script" uid="uid://vsw53jbiddj8" path="res://scripts/tv_controller.gd" id="16_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://bhoam0eak7kp3" path="res://models/Lighting/ceiling_lamp_mp_1_on.glb" id="16_xnxdc"]
 [ext_resource type="PackedScene" uid="uid://xbn3otib3ckc" path="res://models/Furniture/Paintings/painting.tscn" id="17_doyhq"]
 [ext_resource type="PackedScene" uid="uid://inolwnvdwi5q" path="res://models/Furniture/Paintings/painting_06.tscn" id="18_2so2y"]
-[ext_resource type="Script" uid="uid://cgw4156jh6776" path="res://scripts/testWinLose.gd" id="18_kjvyo"]
 [ext_resource type="PackedScene" uid="uid://dc1pqriaxgp77" path="res://models/Furniture/Refrigerator/refrigerator_001.tscn" id="19_7yh6i"]
 [ext_resource type="PackedScene" uid="uid://cmjsq4yy43fh1" path="res://models/Furniture/Lamps/desk_lamp_01.tscn" id="19_pwxld"]
 [ext_resource type="Texture2D" uid="uid://cafl4uni2jw1q" path="res://icons/brain.png" id="20_kjvyo"]
@@ -56,7 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://bw1fwdem8gklk" path="res://models/Furniture/Food/box_pizza.tscn" id="36_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://dm2yb7lnhf3hx" path="res://models/Furniture/Paintings/painting_01.tscn" id="37_7tuqu"]
 [ext_resource type="Texture2D" uid="uid://c1nxjc7oj5j8k" path="res://Textures/Furniture Textures/Gadgets.png" id="38_e65ta"]
-[ext_resource type="Script" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
+[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scripts/fan_switch.gd" id="40_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://dgbapv6njr7vt" path="res://models/Furniture/Paintings/painting_02.tscn" id="56_fupde"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvb8b"]
@@ -971,8 +971,11 @@ shape = SubResource("BoxShape3D_kik7w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1964014, 0.70623547, 0.48678398)
 shape = SubResource("BoxShape3D_4ikpr")
 
-[node name="Television" parent="Furniture" instance=ExtResource("1_yvb8b")]
+[node name="Television" parent="Furniture" groups=["interactable"] instance=ExtResource("1_yvb8b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4655151, 0.74572754, 0.20080566)
+script = ExtResource("16_ep2w0")
+
+[node name="tv_mp_1_1" parent="Furniture/Television" index="0" groups=["interactable"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Television"]
 
@@ -1288,9 +1291,6 @@ light_size = 0.5
 shadow_enabled = true
 shadow_reverse_cull_face = true
 shadow_blur = 2.584
-
-[node name="winlose" type="Node3D" parent="."]
-script = ExtResource("18_kjvyo")
 
 [node name="Targets" type="Node3D" parent="."]
 
