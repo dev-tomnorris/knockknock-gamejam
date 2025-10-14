@@ -16,7 +16,7 @@ enum MessageState {
 # Configuration
 @export var shake_intensity: float = 0.02
 @export var shake_frequency: float = 25.0
-@export var ring_duration: float = 15.0
+@export var ring_duration: float = 600.0
 
 # Phone state
 var current_state: PhoneState = PhoneState.IDLE
@@ -44,8 +44,8 @@ var message_pause_timer: float = 0.0
 # UI References
 @onready var interaction_prompt: Label = get_node("../PhoneUI/InteractionPrompt")
 @onready var message_display: Panel = get_node("../PhoneUI/MessageDisplay")
-@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/CallText")
-@onready var hangup_text: Label = get_node("../PhoneUI/MessageDisplay/HangupText")
+@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/Parentbox/Textbox/CallText")
+
 
 # 3D Node references
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
@@ -84,19 +84,28 @@ func _ready():
 func _process(delta):
 	if GlobalEvents.is_game_paused:
 		return
+
 	match current_state:
 		PhoneState.RINGING:
 			_handle_ringing(delta)
+			# Show prompt only while ringing and player is nearby
 			if interaction_prompt:
 				interaction_prompt.visible = player_in_range
+				if player_in_range:
+					interaction_prompt.text = "Press E to answer phone"
 		PhoneState.ANSWERED:
 			_handle_answered_state()
 			_handle_message_display(delta)
+			# Hide prompt while the player is reading/listening
+			if interaction_prompt:
+				interaction_prompt.visible = false
 		PhoneState.IDLE:
+			# Hide prompt when phone is idle or call has ended
 			if interaction_prompt:
 				interaction_prompt.visible = false
 			if message_display:
 				message_display.visible = false
+
 
 func _handle_message_display(delta):
 	match message_state:
@@ -132,18 +141,11 @@ func _on_message_complete():
 	if current_message_index >= current_messages.size() - 1:
 		# Last message - end call after brief pause
 		message_state = MessageState.DONE
-		if hangup_text:
-			hangup_text.text = "Call ending..."
 		get_tree().create_timer(2.0).timeout.connect(end_call)
 	else:
 		# More messages to come
 		message_state = MessageState.PAUSING
 		message_pause_timer = 0.0
-		if hangup_text:
-			if current_call_skippable:
-				hangup_text.text = "Press E to continue"
-			else:
-				hangup_text.text = ""
 
 func _update_call_text():
 	if call_text:
@@ -168,8 +170,6 @@ func next_message():
 	else:
 		print("No more messages, ending call")
 		message_state = MessageState.DONE
-		if hangup_text:
-			hangup_text.text = "Call ending..."
 		get_tree().create_timer(2.0).timeout.connect(end_call)
 
 func _handle_ringing(delta):
@@ -216,7 +216,9 @@ func start_phone_call(call_data: Dictionary):
 	
 	current_state = PhoneState.RINGING
 	current_caller_name = call_data.caller
-	current_messages = call_data.messages
+	# duplicate so clearing local state doesn't mutate PhoneCalls.phone_calls
+	current_messages = call_data.messages.duplicate(true)
+
 	ring_timer = 0.0
 	shake_time = 0.0
 	
@@ -227,6 +229,8 @@ func start_phone_call(call_data: Dictionary):
 	if audio_player:
 		audio_player.stream = preload("res://audio/ringtone.mp3")
 		audio_player.play()
+		
+	GlobalTimeManager.pause()
 
 func answer_phone():
 	if current_state != PhoneState.RINGING:
@@ -249,22 +253,28 @@ func answer_phone():
 	start_message_sequence()
 
 func start_message_sequence():
-	if message_display and call_text and current_messages.size() > 0:
-		current_message_index = 0
-		target_text = current_messages[0]
-		displayed_text = ""
-		char_index = 0
-		message_state = MessageState.TYPING
-		typewriter_timer = 0.0
-		
-		call_text.text = current_caller_name + "\n\n"
-		message_display.visible = true
-		
-		if hangup_text:
-			if current_call_skippable:
-				hangup_text.text = "Press E to continue"
-			else:
-				hangup_text.text = ""
+	# Validate UI references
+	if not (message_display and call_text):
+		push_warning("Phone: UI refs missing; cannot show call text.")
+		return
+	
+	# Validate message data
+	if current_messages.is_empty():
+		push_warning("Phone: current_messages is empty; was the source array mutated in a prior run?")
+		return
+
+	# Initialize typewriter/message system
+	current_message_index = 0
+	target_text = current_messages[0]
+	displayed_text = ""
+	char_index = 0
+	message_state = MessageState.TYPING
+	typewriter_timer = 0.0
+
+	# Update UI
+	call_text.text = current_caller_name + "\n\n"
+	message_display.visible = true
+
 
 func end_call():
 	print("Phone call ended")
@@ -289,6 +299,14 @@ func end_call():
 		interaction_prompt.visible = false
 	if message_display:
 		message_display.visible = false
+		
+	var main = get_tree().get_first_node_in_group("main")
+	if not main:
+		main = get_node("/root/Node3D")
+	if main and main.has_method("on_phone_call_completed"):
+		main.on_phone_call_completed()
+		
+	GlobalTimeManager.unpause()
 
 func _on_player_entered_area(body):
 	if body.name.to_lower().contains("player"):

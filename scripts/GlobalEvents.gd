@@ -5,8 +5,8 @@ var sanity = 100.0
 var max_sanity = 100.0
 #CANDY RESOURCES
 signal candy_changed(new_count)
-var candy_count = 20
-var max_candy = 20
+var candy_count = 10
+var max_candy = 10
 var is_game_paused: bool = false
 #Option setting needed
 var mouse_sensitivity: float = 1.0
@@ -38,7 +38,9 @@ func reset_sanity():
 	sanity_changed.emit(sanity)
 	
 func increase_sanity(amount):
-	sanity = max(0, sanity + amount)
+	var old_sanity = sanity
+	sanity = min(max_sanity, sanity + amount)
+	print("Sanity increased from ", old_sanity, " to ", sanity)
 	sanity_changed.emit(sanity)
 
 func decrease_sanity(amount):

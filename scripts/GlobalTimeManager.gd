@@ -2,9 +2,9 @@ extends Node
 
 signal clock_updated(time_text: String, progress: float)
 
-var start_hour_24: int = 17  # 6 PM in 24-hour format
+var start_hour_24: int = 18  # 6 PM in 24-hour format
 var real_seconds_duration: float = 600.0  # 10 minutes in real seconds 600 is 10 minutes
-var game_hours_to_simulate: float = 7
+var game_hours_to_simulate: float = 6
 
 var elapsed_real_time: float = 0.0
 var is_time_active: bool = false

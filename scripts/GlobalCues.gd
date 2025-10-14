@@ -2,13 +2,18 @@ extends Node
 
 var light_knock = load("res://audio/knock1.ogg")
 var heavy_knock = load("res://audio/heavierknock.mp3")
+var doorbell = load("res://audio/doorbell.mp3")
+var low_growl = load("res://audio/growl.mp3")
+var sniffle = load("res://audio/sniff.mp3")
+var creak_wood = load("res://audio/woodcreaking.mp3")
+var music_box = load("res://audio/musicbox.mp3")
 
 
 # Multiple cues per time period - monsters get ALL, normal visitors get SOME
 var cue_periods: Array[Dictionary] = [
 	{
 		"time_start": "6:00 PM",
-		"time_end": "6:30 PM",
+		"time_end": "7:00 PM",
 		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
@@ -35,18 +40,18 @@ var cue_periods: Array[Dictionary] = [
 		]
 	},
 	{
-		"time_start": "6:31 PM",
-		"time_end": "7:00 PM",
+		"time_start": "7:01 PM",
+		"time_end": "8:00 PM",
 		"safe_cues": [  # Normal visitors get these
 			{
 				"type": "text",
-				"cueName": "Costume",
-				"messages": ["Wearing a spooky Halloween costume"]
+				"cueName": "Giggles",
+				"messages": ["You hear children giggling"]
 			},
 			{
 				"type": "text",
-				"cueName": "Candy Bag",
-				"messages": ["Carrying a pillow case"]
+				"cueName": "Footsteps light",
+				"messages": ["Their footsteps are light"]
 			}
 		],
 		"monster_cues": [  # ONLY monsters get these
@@ -61,6 +66,129 @@ var cue_periods: Array[Dictionary] = [
 				"sound": heavy_knock #TODO replace
 			}
 		]
+	},
+	{
+		"time_start": "8:01 PM",
+		"time_end": "9:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Candy Wrappers",
+				"messages": ["A candy wrapper crinkles in their hand"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Doorbell",
+				"sound": doorbell# placeholder
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "Whispering",
+				"messages": ["Whispers slide under the door"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Growl",
+				"sound": low_growl # placeholder
+			}
+		]
+	},
+	{
+		"time_start": "9:01 PM",
+		"time_end": "10:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Rustling Leaves",
+				"messages": ["Leaves crunch under their shoes"]
+			},
+			{
+				"type": "text",
+				"cueName": "Chatter",
+				"messages": ["They’re talking excitedly about candy"]
+			},
+			{
+				"type": "text",
+				"cueName": "Whisper",
+				"messages": ["They whisper something you can’t quite catch"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "Silence",
+				"messages": ["The night outside falls unnaturally silent"]
+			},
+			{
+				"type": "text",
+				"cueName": "Stench",
+				"messages": ["A foul stench seeps through the cracks"]
+			}
+		]
+	},
+	{
+		"time_start": "10:01 PM",
+		"time_end": "11:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "Hums",
+				"messages": ["They're humming a Halloween tune"]
+			},
+			{
+				"type": "text",
+				"cueName": "breathing",
+				"messages": ["The mask makes their breathing sound strange"]
+			},
+			{
+				"type": "audio",
+				"cueName": "sniffle",
+				"sound": sniffle # placeholder
+			}
+			
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "dragging",
+				"messages": ["Something drags across the porch wood"]
+			},
+			{
+				"type": "audio",
+				"cueName": "Creak",
+				"sound": creak_wood
+			}
+		]
+	},
+	{
+		"time_start": "11:01 PM",
+		"time_end": "12:00 PM",
+		"safe_cues": [  # Normal visitors get these
+			{
+				"type": "text",
+				"cueName": "bad hum",
+				"messages": ["You hear them humming — the tune is off-key"]
+			},
+			{
+				"type": "text",
+				"cueName": "friend",
+				"messages": ["One of them tells the other to hurry up"]
+			}
+		],
+		"monster_cues": [  # ONLY monsters get these
+			{
+				"type": "text",
+				"cueName": "bad whisper",
+				"messages": ["They whisper something you can’t quite catch"]
+			},
+			{
+				"type": "audio",
+				"cueName": "music box",
+				"sound": music_box
+			}
+		]
 	}
 ]
 
@@ -68,17 +196,24 @@ var current_period_index: int = -1
 
 func _ready():
 	print("GlobalCues: Connecting to clock_updated signal")
-	
-	cue_periods.sort_custom(_sort_by_time)
-	
+	cue_periods.sort_custom(_sort_by_time)  # sort once
+
 	if GlobalTimeManager:
-		GlobalTimeManager.clock_updated.connect(_on_time_updated)
+		# Avoid duplicate connections across reloads
+		if not GlobalTimeManager.clock_updated.is_connected(_on_time_updated):
+			GlobalTimeManager.clock_updated.connect(_on_time_updated)
 		print("GlobalCues: Connected! Forcing initial update...")
-		_on_time_updated()  # Force it to run immediately
+		_on_time_updated()  # run once to set current_period_index
 	else:
 		print("GlobalCues: ERROR - GlobalTimeManager not found!")
-	cue_periods.sort_custom(_sort_by_time)
+		
+func reset() -> void:
+	current_period_index = -1
+	# Force recompute on next tick if time manager is running
+	if GlobalTimeManager and GlobalTimeManager.is_time_active:
+		_on_time_updated()
 
+#-------------End Ryan Change
 func _sort_by_time(a: Dictionary, b: Dictionary) -> bool:
 	return _time_to_minutes(a["time_start"]) < _time_to_minutes(b["time_start"])
 
@@ -120,7 +255,8 @@ func get_current_period() -> Dictionary:
 
 func get_visitor_cues(is_monster: bool) -> Array:
 	# Get ALL cues from ALL periods that have started
-	var accumulated_cues = []
+	var accumulated_safe = []
+	var accumulated_monster = []
 	var current_minutes = _time_to_minutes(GlobalTimeManager.get_current_game_time())
 	
 	# Loop through all periods that have started
@@ -128,17 +264,34 @@ func get_visitor_cues(is_monster: bool) -> Array:
 		var start_minutes = _time_to_minutes(period["time_start"])
 		
 		if current_minutes >= start_minutes:
-			# This period has started, add its cues
-			if is_monster:
-				# Monsters accumulate ALL cues (safe + monster)
-				if period.has("safe_cues"):
-					accumulated_cues.append_array(period["safe_cues"])
-				if period.has("monster_cues"):
-					accumulated_cues.append_array(period["monster_cues"])
-			else:
-				# Normal visitors only accumulate safe cues
-				if period.has("safe_cues"):
-					accumulated_cues.append_array(period["safe_cues"])
+			if period.has("safe_cues"):
+				accumulated_safe.append_array(period["safe_cues"])
+			if period.has("monster_cues"):
+				accumulated_monster.append_array(period["monster_cues"])
 	
-	print("DEBUG: Accumulated ", accumulated_cues.size(), " cues from ", current_period_index + 1, " periods")
-	return accumulated_cues
+	var final_cues = []
+	
+	if is_monster:
+		# Monsters: 2 safe cues + 1 random monster cue = 3 total
+		var max_cues = 3
+		var monster_cue_count = 1  # Always just 1 monster cue
+		var safe_cue_slots = max_cues - monster_cue_count  # = 2
+		
+		# Take 2 random safe cues
+		if accumulated_safe.size() > 0:
+			accumulated_safe.shuffle()
+			for i in range(min(safe_cue_slots, accumulated_safe.size())):
+				final_cues.append(accumulated_safe[i])
+		
+		# Add 1 random monster cue
+		if accumulated_monster.size() > 0:
+			accumulated_monster.shuffle()
+			final_cues.append(accumulated_monster[0])  # Just take the first one after shuffle
+		
+		print("DEBUG: Monster gets 2 safe + 1 monster = ", final_cues.size(), " total")
+	else:
+		# Normal visitors: Get 3 safe cues
+		final_cues = accumulated_safe
+		print("DEBUG: Normal visitor gets ", final_cues.size(), " safe cues")
+	
+	return final_cues

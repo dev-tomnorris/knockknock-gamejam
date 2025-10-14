@@ -4,6 +4,7 @@ extends Node3D
 @onready var door: MeshInstance3D = $doorway_door_mp_1/door_mp_1
 @onready var crack_prompt: Label = get_node("../../DoorUI/DoorPrompts/BoxContainer/CrackDoorPrompt")
 @onready var sendaway_prompt: Label = get_node("../../DoorUI/DoorPrompts/BoxContainer/SendAwayPrompt")
+
 var player_in_range: bool = false
 var knock_has_occurred: bool = false
 var main_scene: Node3D
@@ -44,19 +45,31 @@ func crack_door():
 	if main_scene and main_scene._active_visitor:
 		var visitor = main_scene._active_visitor
 		
+		print("=== CRACK DOOR ===")
+		print("Visitor is monster: ", visitor.is_monster)
+		print("Current sanity before: ", GlobalEvents.get_sanity())
+		
 		match visitor.is_monster:
 			true:
 				GlobalEvents.game_over()
 				return
 			false:
 				GlobalEvents.give_candy(1)
+				print("Increasing sanity by 25...")
 				GlobalEvents.increase_sanity(25)
+				print("Current sanity after: ", GlobalEvents.get_sanity())
 				tween.tween_interval(1.4)
 				tween.tween_property(door, "rotation_degrees:z", 0.0, 0.1)
 				#TODO slam door shut noise
+				var player = AudioStreamPlayer.new()
+				add_child(player)
+				player.stream = preload("res://audio/doorslam.mp3")
+				await get_tree().create_timer(1.4).timeout
+				player.play()
+				
 	
 	if main_scene:
-		main_scene._on_knock_timer_finished()
+		main_scene._on_knock_timer_finished(false)
 	
 func send_away():
 	knock_has_occurred = false
@@ -72,7 +85,7 @@ func send_away():
 				GlobalEvents.decrease_sanity(25.0)
 	
 	if main_scene:
-		main_scene._on_knock_timer_finished()
+		main_scene._on_knock_timer_finished(false)
 	
 func _show_prompts():
 	if crack_prompt:
