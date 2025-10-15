@@ -36,9 +36,12 @@ func open_minigame():
 	minigame_instance = minigame_scene.instantiate()
 	get_tree().root.add_child(minigame_instance)
 	
-	# Pause game and show cursor
-	GlobalEvents.is_game_paused = true
-	GlobalTimeManager.pause()
+	# Only pause timer if NOT during a phone call
+	if not GlobalEvents.phone_call_active:
+		GlobalTimeManager.pause()
+	else:
+		print("Phone call active - keeping timer running")
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	# Connect close signal
@@ -52,9 +55,6 @@ func close_minigame():
 	print("Closing TV minigame...")
 	minigame_instance.queue_free()
 	minigame_instance = null
-	
-	# Unpause game
-	GlobalEvents.is_game_paused = false
 	
 	# Only unpause timer if NOT during a phone call
 	if not GlobalEvents.phone_call_active:
