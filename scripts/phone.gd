@@ -44,7 +44,7 @@ var message_pause_timer: float = 0.0
 # UI References
 @onready var interaction_prompt: Label = get_node("../PhoneUI/InteractionPrompt")
 @onready var message_display: Panel = get_node("../PhoneUI/MessageDisplay")
-@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/Parentbox/Textbox/CallText")
+@onready var call_text: RichTextLabel = get_node("../PhoneUI/MessageDisplay/ParentBox/TextColumn/Textbox")
 
 
 # 3D Node references
