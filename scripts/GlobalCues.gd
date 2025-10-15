@@ -2,7 +2,7 @@ extends Node
 
 var light_knock = load("res://audio/knock1.ogg")
 var heavy_knock = load("res://audio/heavierknock.mp3")
-var doorbell = load("res://audio/doorbell.mp3")
+var doorbell = load("res://audio/new_doorbell.mp3")
 var low_growl = load("res://audio/growl.mp3")
 var sniffle = load("res://audio/sniff.mp3")
 var creak_wood = load("res://audio/woodcreaking.mp3")

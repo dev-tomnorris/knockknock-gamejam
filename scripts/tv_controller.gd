@@ -34,7 +34,7 @@ func open_minigame():
 	
 	minigame_instance = minigame_scene.instantiate()
 	get_tree().root.add_child(minigame_instance)
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	
 	if minigame_instance.has_signal("game_closed"):
 		minigame_instance.game_closed.connect(close_minigame)
