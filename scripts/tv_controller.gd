@@ -55,7 +55,13 @@ func close_minigame():
 	
 	# Unpause game
 	GlobalEvents.is_game_paused = false
-	GlobalTimeManager.unpause()
+	
+	# Only unpause timer if NOT during a phone call
+	if not GlobalEvents.phone_call_active:
+		GlobalTimeManager.unpause()
+	else:
+		print("Phone call active - keeping timer paused")
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func get_interact_prompt() -> String:
