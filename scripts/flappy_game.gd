@@ -35,7 +35,7 @@ func _process(delta):
 		player.velocity.y += gravity * delta
 	
 	# Jump on space or click
-	if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("ui_accept"):
 		player.velocity.y = jump_velocity
 	
 	player.move_and_slide()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=140 format=4 uid="uid://d3rcvd5owxb7w"]
+[gd_scene load_steps=148 format=4 uid="uid://d3rcvd5owxb7w"]
 
 [ext_resource type="Script" uid="uid://bo214vmg5ddws" path="res://scripts/main.gd" id="1_kp0ql"]
 [ext_resource type="PackedScene" uid="uid://o27ti1naobrx" path="res://models/BuildingParts/Floor & Ceiling/floor_ceiling_3.glb" id="1_uxrcv"]
@@ -32,8 +32,10 @@
 [ext_resource type="Texture2D" uid="uid://cafl4uni2jw1q" path="res://icons/brain.png" id="20_kjvyo"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="21_2phbr"]
 [ext_resource type="PackedScene" uid="uid://du7ok2qlk8qhn" path="res://models/Furniture/Kitchen/kitchen.tscn" id="21_cw1g3"]
+[ext_resource type="Script" uid="uid://bs3e10hvd860t" path="res://scripts/fridge_door.gd" id="22_d4kxf"]
 [ext_resource type="Texture2D" uid="uid://04oxbkx4otjl" path="res://icons/candycorn.png" id="22_mkg2b"]
 [ext_resource type="AudioStream" uid="uid://c2od0favxlyx4" path="res://audio/Ambience_Office.ogg" id="23_1ns3k"]
+[ext_resource type="PackedScene" path="res://scenes/oopieceofcandy.tscn" id="23_npyg8"]
 [ext_resource type="PackedScene" uid="uid://dwweauuomx8ay" path="res://models/Furniture/Stove/stove.tscn" id="23_qnen4"]
 [ext_resource type="PackedScene" uid="uid://dk5is5dmnw5qt" path="res://models/Furniture/Cupboard/cupboard_01.tscn" id="23_yc0gu"]
 [ext_resource type="PackedScene" uid="uid://dt4mschslft1j" path="res://models/Furniture/Cupboard/cupboard_02.tscn" id="24_qnen4"]
@@ -45,7 +47,6 @@
 [ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="27_qavw1"]
 [ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scripts/ceiling_fan.gd" id="27_vr51q"]
 [ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="28_i7ifx"]
-[ext_resource type="PackedScene" uid="uid://ce3de7jtt7iuc" path="res://models/Furniture/FloorFans/fan.tscn" id="28_xuwja"]
 [ext_resource type="PackedScene" uid="uid://cppcjs20fo40a" path="res://models/Furniture/Bookcase/bookcase.tscn" id="29_g8282"]
 [ext_resource type="PackedScene" uid="uid://b5eagjdjdg2m" path="res://models/Furniture/Dressers/chest_drawers_06_007.tscn" id="30_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://c64s8xe0u1cei" path="res://models/Furniture/Chairs/armchair.tscn" id="31_e65ta"]
@@ -176,6 +177,12 @@ size = Vector3(0.01953125, 0.007751465, 0.01550293)
 [sub_resource type="BoxShape3D" id="BoxShape3D_e8t1i"]
 size = Vector3(0.017017365, 0.0053100586, 0.008792877)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4kxf"]
+size = Vector3(0.0068544, 0.008636475, 0.019004822)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_npyg8"]
+size = Vector3(0.064697266, 0.0149383545, 0.020507813)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8pl8"]
 resource_name = "Trash_can"
 vertex_color_use_as_albedo = true
@@ -215,6 +222,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yc0gu")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r2n46"]
+size = Vector3(0.081329346, 0.07964325, 0.019809723)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yukq3"]
 resource_name = "Ceiling_Fan"
@@ -256,8 +266,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lm0h0")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fgeqo"]
+size = Vector3(0.035507202, 0.008377075, 0.020141602)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_pou4m"]
 size = Vector3(0.008590698, 0.0059661865, 0.009683371)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpp01"]
+size = Vector3(0.008152008, 0.011856079, 0.0032407227)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ooctw"]
 resource_name = "Chair"
@@ -298,6 +314,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_uphkv")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2fw1"]
+size = Vector3(0.0047130585, 0.0072402954, 0.005842209)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcgsl"]
 resource_name = "Books"
@@ -404,6 +423,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_iex4p")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ai8dq"]
+size = Vector3(0.028137207, 0.025619507, 0.017074585)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bbnt"]
 resource_name = "Gadgets"
@@ -923,8 +945,10 @@ script = ExtResource("8_a7pbh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5001602, 0, -1.0435734)
 shape = SubResource("SphereShape3D_a7pbh")
 
-[node name="BathroomDoor" parent="Doors" instance=ExtResource("4_5crlr")]
+[node name="BathroomDoor" parent="Doors" groups=["interactable"] instance=ExtResource("4_5crlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
+script = ExtResource("22_d4kxf")
+door_mesh = NodePath("doorway_door_mp_1/door_mp_1")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Doors/BathroomDoor/doorway_door_mp_1/door_mp_1" index="1"]
 
@@ -1036,11 +1060,32 @@ light_indirect_energy = 1.756
 light_size = 0.623
 shadow_enabled = true
 
-[node name="Refrigerator_001" parent="Furniture" instance=ExtResource("19_7yh6i")]
+[node name="Refrigerator_001" parent="Furniture" groups=["interactable"] instance=ExtResource("19_7yh6i")]
 transform = Transform3D(-100, -1.509958e-05, -6.6002363e-13, 0, -4.371139e-06, 100, -1.509958e-05, 100, 4.371139e-06, 11.569326, 1.0230213, 3.6783166)
+script = ExtResource("22_d4kxf")
+door_mesh = NodePath("Refrigerator_Door_001")
+open_angle = 90.0
+
+[node name="Refrigerator_Door_001" parent="Furniture/Refrigerator_001" index="1" groups=["interactable"]]
+transform = Transform3D(1, -2e-44, 9.576637e-23, 0, 1, 2.1175824e-22, -9.576637e-23, -2.1175824e-22, 1, 0.003972411, 0.004605692, -0.0030165869)
+
+[node name="CandyCorn" parent="Furniture/Refrigerator_001/Refrigerator_Door_001" index="0" instance=ExtResource("23_npyg8")]
+transform = Transform3D(0.0014028638, 5.0692694e-10, 0.012924085, 0.012924085, -5.649297e-10, -0.0014028638, 5.0692694e-10, 0.013, -5.649297e-10, -0.0006150454, -0.0051494613, 0.0022519934)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Refrigerator_001"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Refrigerator_001/StaticBody3D"]
+transform = Transform3D(1.08, -4.2632564e-14, 1.6940659e-21, 4.2632564e-14, 1.08, -2.4868996e-14, 0, 2.4868996e-14, 1.08, 0.00073990226, 2.5954098e-05, 0.0002595717)
+shape = SubResource("BoxShape3D_d4kxf")
 
 [node name="Kitchen" parent="Furniture" instance=ExtResource("21_cw1g3")]
 transform = Transform3D(-2.065491e-06, 47.252922, 2.065491e-06, 0, -2.065491e-06, 47.252922, 47.252922, 2.065491e-06, 9.028547e-14, 10.673245, 0.65629804, 1.3415744)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Kitchen"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Kitchen/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.3518724e-23, 1, 0.00622564, 0.01802826, -0.0034180302)
+shape = SubResource("BoxShape3D_npyg8")
 
 [node name="Stove" parent="Furniture" instance=ExtResource("23_qnen4")]
 transform = Transform3D(-1.7206929e-06, 39.364864, 1.7206929e-06, 0, -1.7206929e-06, 39.364864, 39.364864, 1.7206929e-06, 7.5213876e-14, 10.054633, 0.49107468, 0.3956244)
@@ -1067,6 +1112,12 @@ transform = Transform3D(-2.1243332e-06, 48.59907, 5.7934612e-06, 0, -5.7934612e-
 mesh = SubResource("ArrayMesh_qnen4")
 skeleton = NodePath("")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Trash_can_01"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Trash_can_01/StaticBody3D"]
+transform = Transform3D(1, 0, -5.916525e-19, 6.750156e-14, 1, 2.2774568e-22, -4.421512e-19, 2.277715e-22, 1, -0.033162184, 0.03448896, 0.0018444099)
+shape = SubResource("BoxShape3D_r2n46")
+
 [node name="Ceiling_Fan" type="MeshInstance3D" parent="Furniture"]
 transform = Transform3D(56.35594, -56.35595, -9.500902e-06, 2.3752254e-06, -9.500902e-06, 79.69934, -56.35594, -56.355938, 0, -5.8703423, 2.6401687, 2.1319149)
 mesh = SubResource("ArrayMesh_q5chl")
@@ -1085,11 +1136,14 @@ shadow_bias = 0.028
 shadow_normal_bias = 0.0
 shadow_opacity = 0.6
 
-[node name="Fan" parent="Furniture" instance=ExtResource("28_xuwja")]
-transform = Transform3D(17.807632, 60.97242, 2.6651894e-06, 1.8095158e-13, -2.7765327e-06, 63.51966, 60.972424, -17.807629, -7.7839655e-07, -23.298426, 0.051118165, 8.905772)
-
 [node name="Bookcase" parent="Furniture" instance=ExtResource("29_g8282")]
 transform = Transform3D(-2.0243385e-06, 46.311462, 2.0243383e-06, 0, -2.0243383e-06, 46.311462, 46.311466, 2.0243383e-06, 8.848664e-14, -16.264448, 0.46345055, 2.5086126)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Bookcase"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Bookcase/StaticBody3D"]
+transform = Transform3D(1, -4.7926108e-12, -2.1175824e-21, 7.1054274e-15, 1, 8.3518635e-23, 0, 8.3509566e-23, 1, -4.4301152e-05, -0.0006713569, 0.00033497345)
+shape = SubResource("BoxShape3D_fgeqo")
 
 [node name="Chest_drawers_06_007" parent="Furniture" instance=ExtResource("30_7tuqu")]
 transform = Transform3D(-1.500924, 99.98872, 4.3706464e-06, 0, -4.3711384e-06, 100, 99.98872, 1.500924, 6.560747e-08, -16.364655, 0.52842534, 9.713302)
@@ -1103,10 +1157,22 @@ shape = SubResource("BoxShape3D_pou4m")
 [node name="Armchair" parent="Furniture" instance=ExtResource("31_e65ta")]
 transform = Transform3D(61.80794, 78.61158, 3.4362215e-06, 0, -4.3711393e-06, 100.00001, 78.61159, -61.807934, -2.7017106e-06, -16.767145, 0.37528545, 0.782032)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Armchair"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Armchair/StaticBody3D"]
+transform = Transform3D(1.0000002, 0, -9.592327e-14, -2.9802322e-08, 1, -1.2256862e-13, 5.4285465e-12, 1.7763568e-15, 1, -0.00020880252, 0.0005337447, -0.0016931032)
+shape = SubResource("BoxShape3D_wpp01")
+
 [node name="Chair" type="MeshInstance3D" parent="Furniture"]
 transform = Transform3D(77.43707, 63.27323, 7.542757e-06, 2.6889686e-13, -1.1920927e-05, 100, 63.27324, -77.437065, -9.231217e-06, 5.538452, 0.5022261, 2.2255232)
 mesh = SubResource("ArrayMesh_pou4m")
 skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Chair"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Chair/StaticBody3D"]
+transform = Transform3D(1.0000021, -5.9604645e-08, -2.4868996e-14, 2.9802322e-07, 1, -2.842171e-14, 6.8780537e-12, -2.842171e-14, 1.0000005, -0.00013122708, 0.00044643506, -0.0023106318)
+shape = SubResource("BoxShape3D_h2fw1")
 
 [node name="Books_003" type="MeshInstance3D" parent="Furniture"]
 transform = Transform3D(13.202952, -18.014465, -2.1474918e-06, 7.128906e-14, -2.662504e-06, 22.3347, -18.014467, -13.202952, -1.5739146e-06, 4.761412, 1.005408, 2.2101476)
@@ -1117,6 +1183,12 @@ skeleton = NodePath("")
 transform = Transform3D(0, 47.252922, 1.4082468e-06, 1.4082468e-06, 0, 47.252922, 47.252922, 1.4082468e-06, 0, 9.076051, 0.59098655, 2.875227)
 mesh = SubResource("ArrayMesh_wu3oq")
 skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Kitchen_01"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Kitchen_01/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00021364912, -0.00046798587, -0.0007268293)
+shape = SubResource("BoxShape3D_ai8dq")
 
 [node name="Box_Pizza" parent="Furniture" instance=ExtResource("36_7tuqu")]
 transform = Transform3D(-39.171494, 52.042763, 2.2748607e-06, -1.7407133e-13, -2.8472373e-06, 65.13719, 52.04277, 39.171494, 1.71224e-06, 11.408885, 1.0931056, 0.54916465)

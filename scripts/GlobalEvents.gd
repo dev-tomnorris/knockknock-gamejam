@@ -5,8 +5,8 @@ var sanity = 100.0
 var max_sanity = 100.0
 #CANDY RESOURCES
 signal candy_changed(new_count)
-var candy_count = 10
-var max_candy = 10
+var candy_count = 3
+var max_candy = 3
 var is_game_paused: bool = false
 #Option setting needed
 var mouse_sensitivity: float = 1.0
@@ -66,10 +66,6 @@ func give_candy(amount):
 	if candy_count >= amount:
 		candy_count -= amount
 		candy_changed.emit(candy_count)
-		
-		if candy_count == 0:
-			get_tree().change_scene_to_file("res://scenes/WinScreen.tscn")
-		return true
 	return false
 
 func get_candy_count():

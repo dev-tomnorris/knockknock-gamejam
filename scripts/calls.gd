@@ -10,7 +10,7 @@ static var phone_calls: Array[Dictionary] = [
 		"messages": [
 			"Listen carefully… you don’t have long.",
 			"The only way to survive until midnight is to keep the monsters out…",
-			"or give away all your candy before they get to you.",
+			"and make sure you don't run out of candy.",
 			"They’re pretending to be children, trick-or-treaters, but don’t be fooled — if they get inside, it’s over.",
 			"I’ll try to call back if I uncover more cues that can help you spot them.",
 			"Watch your sanity — refusing to share candy will eat away at it, but giving candy can steady your mind.",

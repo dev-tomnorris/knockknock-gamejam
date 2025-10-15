@@ -151,9 +151,15 @@ func _update_call_text():
 	if call_text:
 		call_text.text = current_caller_name + "\n\n" + displayed_text
 		await get_tree().process_frame
+		await get_tree().process_frame  # Wait extra frame for layout
+		
 		if message_display:
-			var text_size = call_text.size
-			message_display.custom_minimum_size = text_size + Vector2(40, 40)
+			# Get the actual size the text needs
+			var text_min_size = call_text.get_combined_minimum_size()
+			
+			# Add padding and set minimum size
+			message_display.custom_minimum_size = text_min_size + Vector2(60, 60)
+			print("Text needs: ", text_min_size, " | Set panel to: ", message_display.custom_minimum_size)
 
 func next_message():
 	current_message_index += 1
