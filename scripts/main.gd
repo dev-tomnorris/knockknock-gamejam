@@ -70,7 +70,7 @@ func _ready():
 	#phone setup
 	var phone_instance = phone_scene.instantiate()
 	table.add_child(phone_instance)
-	phone_instance.transform.origin = Vector3(0,1,0)
+	phone_instance.transform.origin = Vector3(0,0.8,0)
 	#UI setup
 	if GlobalEvents:
 		sanity_display.value = GlobalEvents.get_sanity()

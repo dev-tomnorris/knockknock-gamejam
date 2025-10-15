@@ -986,10 +986,13 @@ shape = SubResource("BoxShape3D_y15d6")
 [node name="KitchenTable" parent="Furniture" instance=ExtResource("10_x0cd2")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 4.5929027, 0, 2.7453113)
 
+[node name="table_large_2_2" parent="Furniture/KitchenTable" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.17706788, 0)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="Furniture/KitchenTable"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/KitchenTable/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024291992, 0.5199832, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024291992, 0.3338902, 0)
 shape = SubResource("BoxShape3D_u55b3")
 
 [node name="TV_Table" parent="Furniture" instance=ExtResource("11_8s4c3")]
@@ -1100,7 +1103,7 @@ transform = Transform3D(-1.3673889e-06, 31.282211, 1.3673889e-06, 0, -1.3673889e
 transform = Transform3D(-1.3673889e-06, 31.282211, 1.3673889e-06, 0, -1.3673889e-06, 31.282211, 31.282211, 1.3673889e-06, 5.9770467e-14, 10.816888, 1.8322837, 0.37606567)
 
 [node name="Desk_lamp_02" parent="Furniture" groups=["house_light"] instance=ExtResource("19_pwxld")]
-transform = Transform3D(34.491257, 0, 0, 0, -4.111678e-06, 34.491253, 0, -34.491253, -4.111678e-06, 4.385234, 1.0624077, 2.2514646)
+transform = Transform3D(34.491257, 0, 0, 0, -4.111678e-06, 34.491253, 0, -34.491253, -4.111678e-06, 4.385234, 0.8326832, 2.2514646)
 
 [node name="OmniLight3D" parent="Furniture/Desk_lamp_02" index="0" groups=["house_light"]]
 transform = Transform3D(1, 0, 0, 0, 1, -7.658597e-15, 0, 7.658597e-15, 1, 0, -1.8626451e-09, 0.010332476)
@@ -1178,7 +1181,7 @@ transform = Transform3D(1.0000021, -5.9604645e-08, -2.4868996e-14, 2.9802322e-07
 shape = SubResource("BoxShape3D_h2fw1")
 
 [node name="Books_003" type="MeshInstance3D" parent="Furniture"]
-transform = Transform3D(13.202952, -18.014465, -2.1474918e-06, 7.128906e-14, -2.662504e-06, 22.3347, -18.014467, -13.202952, -1.5739146e-06, 4.761412, 1.005408, 2.2101476)
+transform = Transform3D(13.202952, -18.014465, -2.1474918e-06, 7.128906e-14, -2.662504e-06, 22.3347, -18.014467, -13.202952, -1.5739146e-06, 4.761412, 0.82578003, 2.2101476)
 mesh = SubResource("ArrayMesh_48gc8")
 skeleton = NodePath("")
 
