@@ -87,5 +87,19 @@ theme_override_fonts/font = ExtResource("3_f4f3g")
 theme_override_font_sizes/font_size = 20
 text = "Quit"
 
+[node name="Label2" type="Label" parent="ButtersContainer/MenuContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "PSX Packs from Pizza Doggy, Parallax Background from Admurin, Mixamo animations, Mother Suture model from TerrorTales Productions used as well as our own assets and sound bites made through blender and aesprite or recorded through fruity loops with an SM57 "
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="ButtersContainer/MenuContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_f4f3g")
+theme_override_font_sizes/font_size = 36
+text = "Thank you so much for playing our game!"
+autowrap_mode = 3
+
 [connection signal="pressed" from="ButtersContainer/MenuContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="ButtersContainer/MenuContainer/Quit" to="." method="_on_quit_pressed"]
