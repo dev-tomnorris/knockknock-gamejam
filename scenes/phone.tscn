@@ -35,7 +35,6 @@ texture = ExtResource("4_8nsb0")
 layer = 100
 
 [node name="InteractionPrompt" type="Label" parent="PhoneUI"]
-visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -56,33 +55,72 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -81.0
-offset_top = -148.0
-offset_right = 119.0
-offset_bottom = -93.0
+offset_left = -493.0
+offset_top = -205.0
+offset_right = 507.0
+offset_bottom = -55.0
 grow_horizontal = 2
 grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="Parentbox" type="HBoxContainer" parent="PhoneUI/MessageDisplay"]
+[node name="ParentBox" type="Panel" parent="PhoneUI/MessageDisplay"]
+custom_minimum_size = Vector2(800, 125)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1000.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Picturebox" type="HBoxContainer" parent="PhoneUI/MessageDisplay/Parentbox"]
+[node name="MarginContainer" type="MarginContainer" parent="PhoneUI/MessageDisplay/ParentBox"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 40.0
+grow_vertical = 2
+theme_override_constants/margin_right = 10
+
+[node name="Picture_Box" type="HBoxContainer" parent="PhoneUI/MessageDisplay/ParentBox/MarginContainer"]
 z_index = 100
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PhoneUI/MessageDisplay/Parentbox/Picturebox"]
+[node name="TextureRect" type="TextureRect" parent="PhoneUI/MessageDisplay/ParentBox/MarginContainer/Picture_Box"]
 layout_mode = 2
 texture = ExtResource("6_jmr6v")
 expand_mode = 2
+stretch_mode = 5
 
-[node name="Textbox" type="VBoxContainer" parent="PhoneUI/MessageDisplay/Parentbox"]
-layout_mode = 2
+[node name="TextColumn" type="VBoxContainer" parent="PhoneUI/MessageDisplay/ParentBox"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 3.0
+offset_right = 960.0
+offset_bottom = 148.0
 
-[node name="CallText" type="Label" parent="PhoneUI/MessageDisplay/Parentbox/Textbox"]
+[node name="Textbox" type="RichTextLabel" parent="PhoneUI/MessageDisplay/ParentBox/TextColumn"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 18
+fit_content = true
 
-[node name="HangupText" type="Label" parent="PhoneUI/MessageDisplay/Parentbox/Textbox"]
+[node name="CallText" type="Label" parent="PhoneUI/MessageDisplay/ParentBox/TextColumn/Textbox"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+horizontal_alignment = 3
+vertical_alignment = 3
+autowrap_mode = 3
+
+[node name="HangupText" type="Label" parent="PhoneUI/MessageDisplay/ParentBox/TextColumn"]
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+horizontal_alignment = 3
+vertical_alignment = 3
+autowrap_mode = 3
