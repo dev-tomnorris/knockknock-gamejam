@@ -43,13 +43,11 @@ func enter_peephole() -> void:
 
 	# remember & force OFF
 	_flashlight_was_on = GlobalEvents.flashlight_on
+	print("Enter peephole: FLASHLIGHT WAS ON?", _flashlight_was_on)
 	if _flashlight_was_on:
 		_force_flashlight(false)
 	GlobalEvents.flashlight_on = false
-	is_viewing_peephole = true
-	_flashlight_was_on = GlobalEvents.flashlight_on  # remember prior state
 	_set_flashlight_enabled(false)                   # force OFF while peeping
-	GlobalEvents.flashlight_on = false               # keep globals in sync
 
 	# hide knock label (if any), switch camera, disable player, show mouse
 	if knock_label:
@@ -64,7 +62,6 @@ func enter_peephole() -> void:
 
 	create_vignette_effect()
 	if _flashlight_controller:
-		_flashlight_was_on = _flashlight_controller.is_enabled()
 		_flashlight_controller.set_enabled(false)   # hard off while peeping
 	# update prompt to exit text while viewing
 	_update_peep_prompt()
@@ -85,12 +82,21 @@ func exit_peephole() -> void:
 
 
 	await get_tree().process_frame
+	print("EXIT PEEPHOLE: RESTORING FLASHLIGHT?", _flashlight_was_on)
 
 	# restore flashlight only if it was ON before entering
 	if _flashlight_was_on:
+		print("CALLING _SET_FLASHLIGHT_ENABLED(TRUE)")
+		_set_flashlight_enabled(true)
+		print("CALLING FORCE FLASHLIGHT(TRUE)")
 		_force_flashlight(true)
+		print("SETTING GLOBALEVENTS>FLASHLIGHT_ON = TRUE")
 		GlobalEvents.flashlight_on = true
+		if _flashlight_controller:
+			print("CALLING _FLASHLIGHT_CONTROLLER.SET_ENABLED(TRUE)")
+			_flashlight_controller.set_enabled(true)
 	else:
+		print("FLASHLIGHT WAS OFF, NOT RESTORING")
 		GlobalEvents.flashlight_on = false
 
 	# clear local cache
@@ -104,8 +110,6 @@ func exit_peephole() -> void:
 
 	# refresh prompt
 	_update_peep_prompt()
-
-
 
 func _on_player_entered_area(body):
 	if body.is_in_group("player"):

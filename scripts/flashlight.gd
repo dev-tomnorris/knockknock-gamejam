@@ -55,12 +55,11 @@ func _pick_up(hold: Node3D) -> void:
 	_configure_main_light()
 	_set_light_enabled(auto_turn_on)
 
-	if Engine.has_singleton("GlobalEvents"):
-		GlobalEvents.flashlight_owned = true
-		GlobalEvents.flashlight_on = auto_turn_on
+	GlobalEvents.flashlight_owned = true
+	GlobalEvents.flashlight_on = auto_turn_on
 
 func _input(event: InputEvent) -> void:
-	if Engine.has_singleton("GlobalEvents") and GlobalEvents.is_game_paused:
+	if GlobalEvents.is_game_paused:
 		return
 	if not _is_held:
 		return
@@ -90,8 +89,7 @@ func _drop_from_hand() -> void:
 func _toggle_light() -> void:
 	var enabled := not _is_light_enabled()
 	_set_light_enabled(enabled)
-	if Engine.has_singleton("GlobalEvents"):
-		GlobalEvents.flashlight_on = enabled
+	GlobalEvents.flashlight_on = enabled
 
 # --- helpers ---
 func _resolve_player_root(n: Node) -> Node:
