@@ -15,7 +15,7 @@ extends Node3D
 @export var fade_out_speed := 2.0
 @export var lights_return_delay := 2.0
 
-@export var drop_candy_scene: PackedScene = preload("res://scenes/candy_corn.tscn")
+@export var drop_candy_scene: PackedScene = preload("res://scenes/oopieceofcandy.tscn")
 
 # --- internals ---
 const OVERLAY_NAME := "BlackoutOverlay"

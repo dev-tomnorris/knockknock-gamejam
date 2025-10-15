@@ -42,8 +42,8 @@
 [ext_resource type="Material" uid="uid://dfjjn3rvva7tw" path="res://models/OutsideEnvironment/grass_material_3d.tres" id="26_jcw2p"]
 [ext_resource type="Texture2D" uid="uid://bqkwhk1ig42yg" path="res://Textures/Furniture Textures/Ceiling_Fan.png" id="26_pwxld"]
 [ext_resource type="PackedScene" uid="uid://cet0muqyv4f5x" path="res://models/Furniture/Ceiling Fan/ceiling_fan_blades.tscn" id="27_cw1g3"]
-[ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scenes/ceiling_fan.gd" id="27_ell2e"]
 [ext_resource type="Texture2D" uid="uid://cwqoa2fqn2ly" path="res://Textures/concrete_3.png" id="27_qavw1"]
+[ext_resource type="Script" uid="uid://dqys03nleafob" path="res://scripts/ceiling_fan.gd" id="27_vr51q"]
 [ext_resource type="Texture2D" uid="uid://cqh7vie180556" path="res://Textures/concrete_3_normal.png" id="28_i7ifx"]
 [ext_resource type="PackedScene" uid="uid://ce3de7jtt7iuc" path="res://models/Furniture/FloorFans/fan.tscn" id="28_xuwja"]
 [ext_resource type="PackedScene" uid="uid://cppcjs20fo40a" path="res://models/Furniture/Bookcase/bookcase.tscn" id="29_g8282"]
@@ -56,7 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://bw1fwdem8gklk" path="res://models/Furniture/Food/box_pizza.tscn" id="36_7tuqu"]
 [ext_resource type="PackedScene" uid="uid://dm2yb7lnhf3hx" path="res://models/Furniture/Paintings/painting_01.tscn" id="37_7tuqu"]
 [ext_resource type="Texture2D" uid="uid://c1nxjc7oj5j8k" path="res://Textures/Furniture Textures/Gadgets.png" id="38_e65ta"]
-[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scenes/fan_switch.gd" id="40_ep2w0"]
+[ext_resource type="Script" uid="uid://baoqfyxsdjibv" path="res://scripts/fan_switch.gd" id="40_ep2w0"]
 [ext_resource type="PackedScene" uid="uid://dgbapv6njr7vt" path="res://models/Furniture/Paintings/painting_02.tscn" id="56_fupde"]
 [ext_resource type="PackedScene" uid="uid://8fjgt0q2w867" path="res://scenes/flashlight.tscn" id="59_x1s54"]
 [ext_resource type="PackedScene" uid="uid://c4grhjx2dk368" path="res://scenes/CreepyLady.tscn" id="60_pou4m"]
@@ -1067,7 +1067,7 @@ skeleton = NodePath("")
 transform = Transform3D(56.35594, -56.35595, -9.500902e-06, 2.3752254e-06, -9.500902e-06, 79.69934, -56.35594, -56.355938, 0, -5.8703423, 2.6401687, 2.1319149)
 mesh = SubResource("ArrayMesh_q5chl")
 skeleton = NodePath("")
-script = ExtResource("27_ell2e")
+script = ExtResource("27_vr51q")
 
 [node name="Ceiling_Fan_Blades" parent="Furniture/Ceiling_Fan" instance=ExtResource("27_cw1g3")]
 transform = Transform3D(0.86464804, 0.50237787, 1.2293199e-08, -0.50237787, 0.8646481, -1.389457e-07, -8.565662e-08, 1.8147897e-08, 0.9999998, 0.0001398772, -1.50464475e-05, -0.0008688774)

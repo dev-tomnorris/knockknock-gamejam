@@ -11,8 +11,7 @@ func is_interaction_available() -> bool:
 	return true
 
 func interact(_interactor: Node) -> void:
-	if Engine.has_singleton("GlobalEvents") and GlobalEvents.has_method("give_candy"):
-		GlobalEvents.give_candy(-1)
+	GlobalEvents.give_candy(-1)
 	if pickup_sfx:
 		var p := AudioStreamPlayer3D.new()
 		p.stream = pickup_sfx

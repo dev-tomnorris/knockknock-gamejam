@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://8fjgt0q2w867"]
 
-[ext_resource type="Script" uid="uid://t2l3oj6h1f1" path="res://scenes/flashlight.gd" id="1_0ywi5"]
+[ext_resource type="Script" uid="uid://t2l3oj6h1f1" path="res://scripts/flashlight.gd" id="1_0ywi5"]
 [ext_resource type="PackedScene" uid="uid://cuj8vamo8r8ca" path="res://models/Flashlight/flashlight.fbx" id="1_jtt5s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fafbf"]

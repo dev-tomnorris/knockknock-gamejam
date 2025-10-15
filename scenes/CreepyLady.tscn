@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://c4grhjx2dk368"]
 
 [ext_resource type="PackedScene" uid="uid://bi5e3wlb3aux" path="res://models/MotherSuture/MotherSutureRigged.fbx" id="1_gepcs"]
-[ext_resource type="Script" uid="uid://nfrl3tik0xpn" path="res://scenes/creepy_lady.gd" id="1_oml33"]
+[ext_resource type="Script" uid="uid://nfrl3tik0xpn" path="res://scripts/creepy_lady.gd" id="1_oml33"]
 [ext_resource type="AnimationLibrary" uid="uid://bejiic7o4noif" path="res://models/MotherSuture/Animations/MotherAnimations.tres" id="2_8ea58"]
 [ext_resource type="AudioStream" uid="uid://cmv27ihg2oeic" path="res://audio/female_fake_crying-64957.mp3" id="3_8ea58"]
 [ext_resource type="AudioStream" uid="uid://caq5wxeymde5d" path="res://audio/sudden-scary-jump-scare-effect-2-294237.mp3" id="6_jl047"]
