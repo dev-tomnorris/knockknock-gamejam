@@ -33,7 +33,9 @@ static var phone_calls: Array[Dictionary] = [
 			"And the way they knock sometimes… it’s not playful anymore. It’s heavy, like they want the whole door to fall in.",
 			"Don’t confuse them with kids. A knock that makes the frame shudder is never safe.",
 			"Also I noticed you might not have enough candy to get through the night...",
-			"Try looking around the house for any you misplaced"
+			"Try looking around the house for any you misplaced.",
+			"Also for some reason the minigame on the tv gives candy",
+			"Who am I to look a gift horse in the mouth and question it"
 		],
 		"trigger_time": "7:00 PM"
 	},
