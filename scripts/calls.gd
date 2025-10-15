@@ -17,10 +17,11 @@ static var phone_calls: Array[Dictionary] = [
 			"The peephole can help, but beware: the longer you look, the more it drains you.",
 			"Remember this… the monsters are always bald.",
 			"Use the cues I give you when you’re not sure. Survive… or lose yourself before the night is done.",
-			"Trick or Treating is allowed in your town tonight from 6 to Midnight...",
-			"The state over did theirs yesterday and those folks weren't so lucky..",
 			"Oh, I just heard something on my homemade police scanner",
-			"Apparently they spotted a guy being dragged away by a trick or treater with red eyes."
+			"Apparently they spotted a guy being dragged away by a trick or treater with red eyes.",
+			"Trick or Treating is allowed in your town tonight from 6 to Midnight...",
+			"The state over did theirs yesterday and those folks weren't so lucky.."
+			
 		],
 		"trigger_time": "6:01 PM"
 	},
