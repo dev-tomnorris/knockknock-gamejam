@@ -933,6 +933,9 @@ shape = SubResource("BoxShape3D_7yh6i")
 [node name="pc_mp_12" parent="HouseParts" instance=ExtResource("12_wsqty")]
 transform = Transform3D(-0.037219256, 0, 0.9993071, 0, 1, 0, -0.9993071, 0, -0.037219256, -11.503338, 0.020931125, 2.2902875)
 
+[node name="CandyCorn" parent="HouseParts" instance=ExtResource("23_npyg8")]
+transform = Transform3D(0.018988818, 0, -1.9999099, 0, 2, 0, 1.9999099, 0, 0.018988818, -0.74018764, 0.043945313, 13.901703)
+
 [node name="Doors" type="Node3D" parent="."]
 
 [node name="FrontDoor" parent="Doors" instance=ExtResource("4_5crlr")]
@@ -1033,7 +1036,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00024414063, 0.32655466, 0.
 shape = SubResource("BoxShape3D_doyhq")
 
 [node name="Bookcase_01" parent="Furniture" instance=ExtResource("16_4ikpr")]
-transform = Transform3D(-4.3711393e-06, -100.00001, -4.3711393e-06, 0, -4.3711393e-06, 100.00001, -100.000015, 4.3711393e-06, 1.9106856e-13, -11.489791, 0.69201136, 10.12813)
+transform = Transform3D(-4.3711393e-06, -100.00001, -4.3711393e-06, 0, -4.3711393e-06, 100.00001, -100.000015, 4.3711393e-06, 1.9106856e-13, -11.489791, 0.69201136, 9.700767)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Furniture/Bookcase_01"]
 
@@ -1233,7 +1236,7 @@ shape = SubResource("BoxShape3D_ep2w0")
 transform = Transform3D(-46.16241, 4.0356463e-06, 4.810865e-13, 0, -5.5029877e-06, 46.162407, 4.0356463e-06, 46.162407, 5.5029877e-06, -2.579904, 1.7405008, 11.899617)
 
 [node name="FlashlightRoot" parent="Furniture" groups=["house_light"] instance=ExtResource("59_x1s54")]
-transform = Transform3D(0.99771035, 0, 0.0676322, 0, 1, 0, -0.0676322, 0, 0.99771035, -11.348535, 0.7891958, 9.511702)
+transform = Transform3D(0.99771035, 0, 0.0676322, 0, 1, 0, -0.0676322, 0, 0.99771035, -11.348535, 0.7891958, 9.0690565)
 hold_marker_path = NodePath("../../Player/HeadPosition/LandingAnimation/Camera3D/FlashlightHold")
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("13_kp0ql")]
@@ -1699,6 +1702,27 @@ transform = Transform3D(0.66267234, 0, 0.7489095, 0, 1, 0, -0.7489095, 0, 0.6626
 size = Vector3(2, 1.1082764, 2)
 texture_albedo = ExtResource("61_8t55c")
 texture_normal = ExtResource("62_vr51q")
+script = ExtResource("63_vr51q")
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(0.4090632, 0, -0.91250604, 0, 1, 0, 0.91250604, 0, 0.4090632, -1.3367007, 0.055416346, 13.153448)
+size = Vector3(2, 0.22613525, 2.3526611)
+texture_albedo = ExtResource("61_8t55c")
+texture_normal = ExtResource("62_vr51q")
+script = ExtResource("63_vr51q")
+
+[node name="Decal2" type="Decal" parent="."]
+transform = Transform3D(-0.24000776, 0, -0.97077096, 0, 1, 0, 0.97077096, 0, -0.24000776, -2.2127762, 0.01676786, 14.9615755)
+size = Vector3(2, 0.17080688, 2.3526611)
+texture_albedo = ExtResource("65_r2n46")
+texture_normal = ExtResource("66_fgeqo")
+script = ExtResource("63_vr51q")
+
+[node name="Decal3" type="Decal" parent="."]
+transform = Transform3D(0.6141476, 0, -0.78919137, 0, 1, 0, 0.78919137, 0, 0.6141476, -2.9812574, 0.055416346, 13.353075)
+size = Vector3(2, 0.22613525, 2.3526611)
+texture_albedo = ExtResource("69_ai8dq")
+texture_normal = ExtResource("70_ygraj")
 script = ExtResource("63_vr51q")
 
 [connection signal="pressed" from="PauseMenu/Panel/MenuBar/ResumeButton" to="." method="_on_resume_pressed"]
