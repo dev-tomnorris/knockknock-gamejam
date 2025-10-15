@@ -43,4 +43,3 @@ shadow_mesh = SubResource("ArrayMesh_b4vp2")
 [node name="Chest_drawers_06_007" type="MeshInstance3D"]
 transform = Transform3D(-1.5009212, 99.98873, 1.1919585e-05, 2.565601e-13, -1.1920929e-05, 100, 99.98873, 1.5009193, 1.7892364e-07, 0, 0, 0)
 mesh = SubResource("ArrayMesh_kdkpi")
-skeleton = NodePath("")

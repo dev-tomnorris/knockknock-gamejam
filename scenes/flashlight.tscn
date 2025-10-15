@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://8fjgt0q2w867"]
+
+[ext_resource type="Script" uid="uid://t2l3oj6h1f1" path="res://scripts/flashlight.gd" id="1_0ywi5"]
+[ext_resource type="PackedScene" uid="uid://cuj8vamo8r8ca" path="res://models/Flashlight/flashlight.fbx" id="1_jtt5s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fafbf"]
+size = Vector3(0.26698303, 0.32995605, 1.0434875)
+
+[node name="FlashlightRoot" type="RigidBody3D" groups=["interactable"]]
+script = ExtResource("1_0ywi5")
+
+[node name="FlashAsset" parent="." instance=ExtResource("1_jtt5s")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Light_001" parent="FlashAsset" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -1.6292067e-07, 0, 1.6292067e-07, 1, 0, 0, -0.3)
+visible = false
+light_energy = 5.797
+
+[node name="Light_002" type="OmniLight3D" parent="FlashAsset"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.40153205)
+visible = false
+light_indirect_energy = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0.00046539307, 0.008728027, 0.033763885)
+shape = SubResource("BoxShape3D_fafbf")
+
+[editable path="FlashAsset"]

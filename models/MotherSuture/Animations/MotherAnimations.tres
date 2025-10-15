@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3 uid="uid://bejiic7o4noif"]
+
+[ext_resource type="Animation" uid="uid://bg8023tkdmjor" path="res://models/MotherSuture/Animations/Terrified.res" id="1_elg0n"]
+[ext_resource type="Animation" uid="uid://cti07lbngb3w3" path="res://models/MotherSuture/Animations/Scream.res" id="2_6x8fa"]
+
+[resource]
+_data = {
+&"Scream": ExtResource("2_6x8fa"),
+&"Terrified": ExtResource("1_elg0n")
+}

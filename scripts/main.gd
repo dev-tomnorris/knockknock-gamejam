@@ -108,7 +108,16 @@ func reset_round_state() -> void:
 	knock_timer_started = false
 	is_paused = false
 	GlobalEvents.is_game_paused = false
-
+			# --- Flashlight cleanup at run start ---
+	if has_node("Player"):
+		var player = $Player
+		var cam: Camera3D = player.get_node_or_null("%Camera3D")
+		if cam == null:
+			cam = player.get_node_or_null("Camera3D")
+		if cam:
+			var rig := cam.get_node_or_null("FlashlightRig")
+			if rig:
+				rig.queue_free()
 	# timers/UI
 	if knock_label:
 		knock_label.visible = false
@@ -310,7 +319,9 @@ func _on_quit_pressed():
 	is_paused = false
 	GlobalEvents.is_game_paused = false
 	get_tree().paused = false
-
+	GlobalEvents.reset_flashlight()
+	get_tree().call_group("creepy_lady", "_reset_and_free")
+	get_tree().call_group("flashlight_revealables", "_force_hidden")
 	# reset clock/cues for next run
 	if GlobalTimeManager.has_method("reset"):
 		GlobalTimeManager.reset()
