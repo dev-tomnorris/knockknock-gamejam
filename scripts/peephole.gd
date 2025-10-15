@@ -9,12 +9,13 @@ extends Node3D
 var vignette_overlay: ColorRect = null
 var is_viewing_peephole: bool = false
 var player_in_range: bool = false
+@onready var _flashlight_controller := get_tree().get_first_node_in_group("flashlight_controller")
 @export var sanity_drain_rate: float = 0.0
 @export var peephole_material: ShaderMaterial = preload("res://Shaders/peephole_vignette.tres")
 @export var overlay_parent_path: NodePath = "UI"
 @export var enter_prompt_text := "Press E to look through peephole"  # text shown when not looking
 @export var exit_prompt_text  := "Exit Peephole [E]"                 # text shown while looking
-
+var _flashlight_was_on: bool = false
 func _ready():
 	peep_label.visible = false
 	peephole_camera.current = false
@@ -37,8 +38,18 @@ func _input(_event):
 		else:
 			enter_peephole()
 
-func enter_peephole():
+func enter_peephole() -> void:
 	is_viewing_peephole = true
+
+	# remember & force OFF
+	_flashlight_was_on = GlobalEvents.flashlight_on
+	if _flashlight_was_on:
+		_force_flashlight(false)
+	GlobalEvents.flashlight_on = false
+	is_viewing_peephole = true
+	_flashlight_was_on = GlobalEvents.flashlight_on  # remember prior state
+	_set_flashlight_enabled(false)                   # force OFF while peeping
+	GlobalEvents.flashlight_on = false               # keep globals in sync
 
 	# hide knock label (if any), switch camera, disable player, show mouse
 	if knock_label:
@@ -52,28 +63,48 @@ func enter_peephole():
 		crosshair.visible = false
 
 	create_vignette_effect()
-
+	if _flashlight_controller:
+		_flashlight_was_on = _flashlight_controller.is_enabled()
+		_flashlight_controller.set_enabled(false)   # hard off while peeping
 	# update prompt to exit text while viewing
 	_update_peep_prompt()
 
 
-func exit_peephole():
+func exit_peephole() -> void:
+	# leave peephole state + restore camera/UI/input
 	is_viewing_peephole = false
-
-	# restore camera, controls, and crosshair
 	peephole_camera.current = false
 	player.get_node("%Camera3D").current = true
 	player.set_physics_process(true)
 	player.set_process_input(true)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
+	# put your crosshair/UI restore here if needed
 	if crosshair:
 		crosshair.visible = true
 
+
+	await get_tree().process_frame
+
+	# restore flashlight only if it was ON before entering
+	if _flashlight_was_on:
+		_force_flashlight(true)
+		GlobalEvents.flashlight_on = true
+	else:
+		GlobalEvents.flashlight_on = false
+
+	# clear local cache
+	_flashlight_was_on = false
+
+	# avoid an instant re-toggle from buffered input
+	Input.flush_buffered_events()
+
+	# remove peephole effect(s)
 	remove_vignette_effect()
 
-	# revert prompt to enter text (or hide if not in range)
+	# refresh prompt
 	_update_peep_prompt()
+
 
 
 func _on_player_entered_area(body):
@@ -134,3 +165,56 @@ func _exit_tree() -> void:
 	if is_viewing_peephole and player:
 		player.set_physics_process(true)
 		player.set_process_input(true)
+		
+func _set_flashlight_enabled(on: bool) -> void:
+	var beams := get_tree().get_nodes_in_group("flashlight_beam")
+	if beams.is_empty():
+		return
+
+	# Beam(s)
+	for b in beams:
+		if b is Light3D:
+			b.visible = on
+
+
+	var parent := beams[0].get_parent()
+	if parent:
+		for c in parent.get_children():
+			if c is Light3D:
+				c.visible = on
+
+func _get_flashlight_root() -> Node:
+	# Finds your held flashlight by locating the beam in the "flashlight_beam" group
+	# Structure assumed: Flashlight(root RigidBody3D)
+	#   -> FlashAsset
+	#      -> Light_001 (SpotLight3D, in group "flashlight_beam")
+	var beams := get_tree().get_nodes_in_group("flashlight_beam")
+	if beams.size() == 0:
+		return null
+	var light := beams[0]
+	if light.get_parent() and light.get_parent().get_parent():
+		return light.get_parent().get_parent()
+	return null
+
+func _force_flashlight(on: bool) -> void:
+	var fl := _get_flashlight_root()
+	if fl:
+		# Prefer calling the flashlight script's method if it exists
+		if fl.has_method("_set_light_enabled"):
+			fl._set_light_enabled(on)
+		else:
+			# Fallback: flip any Light3D children under the same parent
+			for c in fl.get_children():
+				if c is Light3D:
+					c.visible = on
+	else:
+		# Last resort: toggle all beams + sibling lights directly
+		var beams := get_tree().get_nodes_in_group("flashlight_beam")
+		for b in beams:
+			if b is Light3D:
+				b.visible = on
+			var p := b.get_parent()
+			if p:
+				for s in p.get_children():
+					if s is Light3D:
+						s.visible = on
