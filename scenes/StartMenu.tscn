@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://swbeut1w25e8"]
+[gd_scene load_steps=8 format=3 uid="uid://swbeut1w25e8"]
 
 [ext_resource type="Script" uid="uid://vt7nkecqavj8" path="res://scripts/menu.gd" id="1_cp7se"]
 [ext_resource type="Script" uid="uid://dgp3x4wea1evv" path="res://scripts/menu_knock.gd" id="2_fgoeh"]
 [ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="3_kcs48"]
 [ext_resource type="AudioStream" uid="uid://c8lt7yk7f3k5a" path="res://audio/knock1.ogg" id="4_fgoeh"]
+[ext_resource type="Texture2D" uid="uid://dtalog1hhtvmi" path="res://icons/tom.png" id="5_cuvp2"]
+[ext_resource type="Texture2D" uid="uid://v7g0rufdqhbd" path="res://icons/ryan.png" id="6_frkif"]
+[ext_resource type="Texture2D" uid="uid://bc4f3gueryiwn" path="res://icons/UnkownCaller.png" id="7_sf8pk"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -87,6 +90,75 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("3_kcs48")
 theme_override_font_sizes/font_size = 20
 text = "Quit"
+
+[node name="Label" type="Label" parent="RebelContainer/MenuContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_kcs48")
+theme_override_font_sizes/font_size = 24
+text = "A Spooky Trick or Treater Game developed by"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RebelContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureRect" parent="RebelContainer/MenuContainer/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_cuvp2")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RebelContainer/MenuContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_kcs48")
+theme_override_font_sizes/font_size = 48
+text = "Tom"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="RebelContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureRect" parent="RebelContainer/MenuContainer/HBoxContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("6_frkif")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RebelContainer/MenuContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_kcs48")
+theme_override_font_sizes/font_size = 48
+text = "Ryan"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="RebelContainer/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureRect" parent="RebelContainer/MenuContainer/HBoxContainer3/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("7_sf8pk")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RebelContainer/MenuContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RebelContainer/MenuContainer/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_kcs48")
+theme_override_font_sizes/font_size = 48
+text = "Calvin"
 
 [connection signal="pressed" from="RebelContainer/MenuContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="RebelContainer/MenuContainer/Options" to="." method="_on_options_pressed"]

@@ -63,7 +63,7 @@ var cue_periods: Array[Dictionary] = [
 			{
 				"type": "audio",
 				"cueName": "Heavy Knock",
-				"sound": heavy_knock #TODO replace
+				"sound": heavy_knock 
 			}
 		]
 	},
@@ -79,7 +79,7 @@ var cue_periods: Array[Dictionary] = [
 			{
 				"type": "audio",
 				"cueName": "Doorbell",
-				"sound": doorbell# placeholder
+				"sound": doorbell
 			}
 		],
 		"monster_cues": [  # ONLY monsters get these
@@ -108,11 +108,6 @@ var cue_periods: Array[Dictionary] = [
 				"type": "text",
 				"cueName": "Chatter",
 				"messages": ["They’re talking excitedly about candy"]
-			},
-			{
-				"type": "text",
-				"cueName": "Whisper",
-				"messages": ["They whisper something you can’t quite catch"]
 			}
 		],
 		"monster_cues": [  # ONLY monsters get these
@@ -153,7 +148,7 @@ var cue_periods: Array[Dictionary] = [
 			{
 				"type": "text",
 				"cueName": "dragging",
-				"messages": ["Something drags across the porch wood"]
+				"messages": ["Something drags and scrapes across the porch wood"]
 			},
 			{
 				"type": "audio",

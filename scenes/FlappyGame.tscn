@@ -1,0 +1,74 @@
+[gd_scene load_steps=6 format=3 uid="uid://dnu8ccxxoismg"]
+
+[ext_resource type="Texture2D" uid="uid://bptdqa8v4l7wm" path="res://icons/bat.png" id="1_6nfnj"]
+[ext_resource type="Script" uid="uid://bnxvb8r1mawbo" path="res://scripts/flappy_game.gd" id="1_na0ak"]
+[ext_resource type="Texture2D" uid="uid://xd65ai1es6q2" path="res://icons/background.png" id="2_dsy46"]
+[ext_resource type="FontFile" uid="uid://f5t2plvkfekp" path="res://fonts/HelpMe.ttf" id="4_5s40x"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_na0ak"]
+radius = 22.0
+height = 74.0
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_na0ak")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dsy46")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["flappy_player"]]
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(343, 155)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_6nfnj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(343, 154)
+shape = SubResource("CapsuleShape2D_na0ak")
+
+[node name="ObstacleSpawner" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="CandyCornSpawner" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CandyCounter" type="Label" parent="UI"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.6862745, 0.08235294, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_5s40x")
+theme_override_font_sizes/font_size = 32
+
+[node name="CloseButton" type="Button" parent="UI"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="CloseLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0

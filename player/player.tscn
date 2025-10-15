@@ -24,6 +24,9 @@ unique_name_in_owner = true
 [node name="Camera3D" type="Camera3D" parent="HeadPosition/LandingAnimation"]
 unique_name_in_owner = true
 
+[node name="FlashlightHold" type="Marker3D" parent="HeadPosition/LandingAnimation/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17740178, -0.25119567, -0.39449376)
+
 [node name="CeilingDetector" type="RayCast3D" parent="."]
 target_position = Vector3(0, 2.1, 0)
 

@@ -70,7 +70,7 @@ func _ready():
 	#phone setup
 	var phone_instance = phone_scene.instantiate()
 	table.add_child(phone_instance)
-	phone_instance.transform.origin = Vector3(0,1,0)
+	phone_instance.transform.origin = Vector3(0,0.8,0)
 	#UI setup
 	if GlobalEvents:
 		sanity_display.value = GlobalEvents.get_sanity()
@@ -108,7 +108,16 @@ func reset_round_state() -> void:
 	knock_timer_started = false
 	is_paused = false
 	GlobalEvents.is_game_paused = false
-
+			# --- Flashlight cleanup at run start ---
+	if has_node("Player"):
+		var player = $Player
+		var cam: Camera3D = player.get_node_or_null("%Camera3D")
+		if cam == null:
+			cam = player.get_node_or_null("Camera3D")
+		if cam:
+			var rig := cam.get_node_or_null("FlashlightRig")
+			if rig:
+				rig.queue_free()
 	# timers/UI
 	if knock_label:
 		knock_label.visible = false
@@ -288,7 +297,9 @@ func toggle_pause():
 			# Still in peephole, keep mouse visible
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		
-		GlobalTimeManager.unpause()
+		if not GlobalEvents.phone_call_active:
+			GlobalTimeManager.unpause()
+		
 		knock_timer.paused = false
 		
 func _on_sanity_changed(new_sanity):
@@ -308,7 +319,9 @@ func _on_quit_pressed():
 	is_paused = false
 	GlobalEvents.is_game_paused = false
 	get_tree().paused = false
-
+	GlobalEvents.reset_flashlight()
+	get_tree().call_group("creepy_lady", "_reset_and_free")
+	get_tree().call_group("flashlight_revealables", "_force_hidden")
 	# reset clock/cues for next run
 	if GlobalTimeManager.has_method("reset"):
 		GlobalTimeManager.reset()

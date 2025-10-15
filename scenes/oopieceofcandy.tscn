@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8b11u1v57g5p"]
+
+[ext_resource type="PackedScene" uid="uid://dju6uf1cneowk" path="res://models/Candy/CandyCorn.glb" id="1_517b2"]
+[ext_resource type="Script" uid="uid://baej5o8is2ekt" path="res://scripts/oopieceofcandy.gd" id="2_3elky"]
+[ext_resource type="AudioStream" uid="uid://dfkgpkuxeosa7" path="res://audio/item-pickup-37089.mp3" id="3_td2km"]
+[ext_resource type="Script" uid="uid://2g28g1j7trgl" path="res://scripts/collider_candy.gd" id="4_aewj8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3elky"]
+size = Vector3(0.06680298, 0.08899689, 0.042453766)
+
+[node name="CandyCorn" node_paths=PackedStringArray("collider") groups=["interactable"] instance=ExtResource("1_517b2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("2_3elky")
+collider = NodePath("StaticBody3D")
+pickup_sfx = ExtResource("3_td2km")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" groups=["interactable"]]
+script = ExtResource("4_aewj8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004051894, 0.048495315, -0.00094795227)
+shape = SubResource("BoxShape3D_3elky")

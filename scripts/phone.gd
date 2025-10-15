@@ -44,7 +44,7 @@ var message_pause_timer: float = 0.0
 # UI References
 @onready var interaction_prompt: Label = get_node("../PhoneUI/InteractionPrompt")
 @onready var message_display: Panel = get_node("../PhoneUI/MessageDisplay")
-@onready var call_text: Label = get_node("../PhoneUI/MessageDisplay/Parentbox/Textbox/CallText")
+@onready var call_text: RichTextLabel = get_node("../PhoneUI/MessageDisplay/ParentBox/TextColumn/Textbox")
 
 
 # 3D Node references
@@ -151,9 +151,15 @@ func _update_call_text():
 	if call_text:
 		call_text.text = current_caller_name + "\n\n" + displayed_text
 		await get_tree().process_frame
+		await get_tree().process_frame  # Wait extra frame for layout
+		
 		if message_display:
-			var text_size = call_text.size
-			message_display.custom_minimum_size = text_size + Vector2(40, 40)
+			# Get the actual size the text needs
+			var text_min_size = call_text.get_combined_minimum_size()
+			
+			# Add padding and set minimum size
+			message_display.custom_minimum_size = text_min_size + Vector2(60, 60)
+			print("Text needs: ", text_min_size, " | Set panel to: ", message_display.custom_minimum_size)
 
 func next_message():
 	current_message_index += 1
@@ -213,7 +219,7 @@ func start_phone_call(call_data: Dictionary):
 		return
 	
 	print("Phone call incoming from: ", call_data.caller)
-	
+	GlobalEvents.phone_call_active = true
 	current_state = PhoneState.RINGING
 	current_caller_name = call_data.caller
 	# duplicate so clearing local state doesn't mutate PhoneCalls.phone_calls
@@ -278,7 +284,7 @@ func start_message_sequence():
 
 func end_call():
 	print("Phone call ended")
-	
+	GlobalEvents.phone_call_active = false
 	current_state = PhoneState.IDLE
 	position = original_position
 	rotation = original_rotation
