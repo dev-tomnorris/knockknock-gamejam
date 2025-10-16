@@ -188,11 +188,15 @@ func _on_visitor_reached_door(_npc) -> void:
 		_active_visitor.assigned_cues = GlobalCues.get_visitor_cues(_active_visitor.is_monster)
 		print("Got ", _active_visitor.assigned_cues.size(), " cues for visitor")
 		
+		for cue in _active_visitor.assigned_cues:
+			print(" - Cue: ", cue["cueName"])
+		 
 		var monster_cue_count = 0
 		for cue in _active_visitor.assigned_cues:
-			if cue["cueName"] in ["Red Eyesv", "Drooling", "Heavy Knock"]:
+			if cue["cueName"] in ["Red Eyes", "Drooling", "Heavy Knock", "Whispering", "Growl", "Silence", "Stench", "dragging", "Creak", "bad whisper", "music box"]:
 				monster_cue_count += 1
-			print("Of which ", monster_cue_count, " are monster-specific cues")
+
+		print("Of which ", monster_cue_count, " are monster-specific cues")
 	
 	trigger_knock()
 	
@@ -303,10 +307,12 @@ func toggle_pause():
 		knock_timer.paused = false
 		
 func _on_sanity_changed(new_sanity):
-	print(">>> _on_sanity_changed CALLED with: ", new_sanity)
-	print(">>> Setting sanity_display.value from ", sanity_display.value, " to ", new_sanity)
 	sanity_display.value = new_sanity
-	print(">>> sanity_display.value is now: ", sanity_display.value)
+	var sanity_percent = new_sanity/ 100.0
+	var low_color = Color(1.0,0.0,0.0)
+	var high_color = Color(1.0,1.0,1.0)
+	var bar_color = low_color.lerp(high_color,sanity_percent)
+	sanity_display.modulate = bar_color
 
 func _on_candy_changed(new_count):
 	candy_display.text = str(new_count)

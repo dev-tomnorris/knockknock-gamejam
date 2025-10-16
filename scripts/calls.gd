@@ -66,7 +66,7 @@ static var phone_calls: Array[Dictionary] = [
 		"caller": "Unknown Caller",
 		"skippable": false,
 		"messages": [
-			"You still there? Good. It’s almost worse now.",
+			"You still there? Good. It’s worse now.",
 			"They’re heavier… some drag themselves across the porch. You’ll hear it, a scrape that doesn’t match shoes.",
 			"Listen for the creak too — boards straining under weight no child could carry.",
 			"Those sounds mean danger is inches away from your door."

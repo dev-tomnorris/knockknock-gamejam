@@ -15,7 +15,7 @@ var gravity = 980.0
 var jump_velocity = -400.0
 var score = 0
 var candycorns_collected = 0
-var candycorns_per_candy = 3
+var candycorns_per_candy = 5
 var recent_obstacle_positions: Array = []
 
 func _ready():
@@ -31,8 +31,7 @@ func _ready():
 
 func _process(delta):
 	# Player gravity
-	if not player.is_on_floor():
-		player.velocity.y += gravity * delta
+	player.velocity.y += gravity * delta
 	
 	# Jump on space or click
 	if Input.is_action_just_pressed("ui_accept"):
@@ -41,7 +40,7 @@ func _process(delta):
 	player.move_and_slide()
 	
 	# Check if player fell off screen or hit ceiling
-	if player.position.y < 0 or player.position.y > get_viewport().size.y:
+	if player.position.y < -100 or player.position.y > get_viewport().size.y:
 		game_over()
 
 func _spawn_obstacle():
@@ -86,7 +85,7 @@ func _on_candycorn_collected():
 		print("Earned 1 candy!")
 
 func update_ui():
-	candy_counter.text = "3 Candy for 1 real Candy: " + str(candycorns_collected) + "/" + str(candycorns_per_candy)
+	candy_counter.text = "5 Candy for 1 real Candy: " + str(candycorns_collected) + "/" + str(candycorns_per_candy)
 	close_label.text = "Press 'E' again to exit"
 
 func game_over():
