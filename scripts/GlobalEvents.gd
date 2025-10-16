@@ -5,8 +5,8 @@ var sanity = 100.0
 var max_sanity = 100.0
 #CANDY RESOURCES
 signal candy_changed(new_count)
-var candy_count = 3
-var max_candy = 3
+var candy_count = 1
+var max_candy = 1
 var is_game_paused: bool = false
 #Option setting needed
 var mouse_sensitivity: float = 1.0

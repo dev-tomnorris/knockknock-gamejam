@@ -50,8 +50,8 @@ var cue_periods: Array[Dictionary] = [
 			},
 			{
 				"type": "text",
-				"cueName": "Footsteps light",
-				"messages": ["Their footsteps are light"]
+				"cueName": "TrickorTreat",
+				"messages": ["'Trick or Treat', a comforting thing to hear"]
 			}
 		],
 		"monster_cues": [  # ONLY monsters get these
@@ -286,7 +286,10 @@ func get_visitor_cues(is_monster: bool) -> Array:
 		print("DEBUG: Monster gets 2 safe + 1 monster = ", final_cues.size(), " total")
 	else:
 		# Normal visitors: Get 3 safe cues
-		final_cues = accumulated_safe
-		print("DEBUG: Normal visitor gets ", final_cues.size(), " safe cues")
+		if accumulated_safe.size() > 0:
+			accumulated_safe.shuffle()  # Randomize!
+			var num_to_take = min(3, accumulated_safe.size())
+			for i in range(num_to_take):
+				final_cues.append(accumulated_safe[i])
 	
 	return final_cues
